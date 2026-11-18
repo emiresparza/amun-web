@@ -2,8 +2,23 @@
   window.__homeReady = true;
   var root = document.documentElement;
   var hero = document.querySelector('.home-hero');
+  var stage = document.querySelector('.home-hero__stage');
   var pieces = document.querySelectorAll('.reveal, .art-reveal');
   var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // Encuadre responsive garantizado del escenario SVG
+  function adjustHeroViewBox() {
+    if (!stage) return;
+    if (window.innerWidth <= 600) {
+      stage.setAttribute('viewBox', '450 0 2110 1440');
+    } else if (window.innerWidth <= 999) {
+      stage.setAttribute('viewBox', '250 0 2310 1440');
+    } else {
+      stage.setAttribute('viewBox', '0 0 2560 1440');
+    }
+  }
+  window.addEventListener('resize', adjustHeroViewBox, { passive: true });
+  adjustHeroViewBox();
 
   if (reduced || !('IntersectionObserver' in window)) {
     root.classList.remove('home-js');
