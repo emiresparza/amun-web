@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="es" style="--mw:935">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Servicios de Amun Arquitectura: diagnóstico normativo, regularizaciones, permisos de edificación y asesoría técnica.">
+  <title>Servicios — AMUN Arquitectura</title>
+
+  <script>document.documentElement.classList.add("js-ready");setTimeout(function(){if(!window.__amunAnim)document.documentElement.classList.remove("js-ready")},3000)</script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@500;600;700;800;900&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Caveat:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/reset.css">
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/animations.css">
+
+  <!-- Coordenadas de composición del mockup de Servicios (935 px de ancho). -->
+  <style>
+    body { background: var(--bg-crema); }
+
+    .hero    { --h: 425; background-image: url("assets/img/bg-servicios-hero.webp"); }
+    .areas   { --h: 520; background-image: url("assets/img/bg-servicios-areas.webp"); }
+    .proceso { --h: 180; background-image: url("assets/img/bg-servicios-proceso.webp"); }
+    .cta     { --h: 295; background-image: url("assets/img/bg-servicios-cta.webp"); }
+    .faq     { --h: 175; background-image: url("assets/img/bg-servicios-faq.webp"); }
+
+    /* Columnas de servicio */
+    .svc-num { font-family: var(--font-heading); font-weight: 700; font-size: calc(var(--u) * 14); color: var(--velvet-rose); }
+    .svc-ico { width: calc(var(--u) * 36); height: calc(var(--u) * 36); color: #000; stroke-width: 1.9; }
+    .svc h3 { font-family: var(--font-heading); font-weight: 700; letter-spacing: -0.03em; font-size: calc(var(--u) * 22.5); line-height: 0.95; margin-bottom: calc(var(--u) * 12); }
+    .svc-more { font-weight: 600; font-size: calc(var(--u) * 12.2); color: #000; display: inline-flex; align-items: center; gap: calc(var(--u) * 8); }
+    .svc-more svg { width: calc(var(--u) * 14); height: calc(var(--u) * 14); }
+    .svc-more:hover { color: var(--velvet-rose); }
+    .areas .vdiv { height: calc(var(--u) * 372); border-color: #E2E1DC; }
+
+    /* Proceso */
+    .paso-num {
+      width: calc(var(--u) * 20); height: calc(var(--u) * 20); border-radius: 50%;
+      background: #000; color: #fff; display: flex; align-items: center; justify-content: center;
+      font-family: var(--font-heading); font-weight: 700; font-size: calc(var(--u) * 10);
+    }
+    .paso-ico { width: calc(var(--u) * 36); height: calc(var(--u) * 36); color: #000; stroke-width: 1.7; }
+    .paso-txt { font-size: calc(var(--u) * 12); line-height: 1.4; color: #333; }
+    .paso-arrow { height: calc(var(--u) * 16); color: var(--velvet-rose); stroke-width: 1.6; }
+
+    /* FAQ */
+    .faq .vdiv { height: calc(var(--u) * 120); border-color: #DEDDD7; }
+    .faq-list .faq-question { padding: 0 calc(var(--u) * 14); }
+    .faq-list .faq-answer { padding-left: calc(var(--u) * 14); padding-right: calc(var(--u) * 14); }
+
+    @media (max-width: 999px) {
+      .areas { display: grid; grid-template-columns: 1fr; }
+      .svc-num { font-size: 16px; } .svc-ico { width: 34px; height: 34px; }
+      .svc h3 { font-size: 22px; }
+      .svc-more { font-size: 15px; } .svc-more svg { width: 16px; height: 16px; }
+      .proceso { background: var(--bg-water); }
+      .pasos-m { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+      .pasos-m > div { display: flex; gap: 10px; align-items: flex-start; }
+      .paso-num { width: 24px; height: 24px; font-size: 12px; flex-shrink: 0; }
+      .paso-txt { font-size: 15px; }
+      .faq-list .faq-question { padding: 14px 0; }
+    }
+  </style>
+  <link rel="stylesheet" href="css/site-chrome.css">
+  <link rel="stylesheet" href="css/servicios.css">
+</head>
+<body class="services-page" id="top">
+
+  <!-- ═══════════ HEADER ═══════════ -->
+  <header class="site-header" id="navbar">
+    <div class="site-header__inner">
+      <a class="site-brand" href="index.html" aria-label="AMUN Arquitectura, inicio"><span class="site-brand__name">AMUN</span><span class="site-brand__sub">ARQUITECTURA</span></a>
+      <nav class="site-header__nav" aria-label="Navegación principal">
+        <a class="site-nav-link" href="index.html">Inicio</a>
+        <a class="site-nav-link active" href="servicios.html" aria-current="page">Servicios</a>
+        <a class="site-nav-link" href="nosotros.html">Nosotras</a>
+        <a class="site-nav-link" href="contacto.html">Contacto</a>
+      </nav>
+      <a class="site-cta" href="contacto.html">Hablemos de tu proyecto<span class="site-arrow-circle" aria-hidden="true"><span class="site-triangle"></span></span></a>
+      <button class="site-header__hamburger" id="hamburger" type="button" aria-label="Abrir menú" aria-controls="mobileMenu" aria-expanded="false"><span></span><span></span><span></span></button>
+    </div>
+    <nav class="site-mobile-menu" id="mobileMenu" aria-label="Navegación móvil">
+      <a class="site-nav-link" href="index.html">Inicio</a>
+        <a class="site-nav-link active" href="servicios.html" aria-current="page">Servicios</a>
+        <a class="site-nav-link" href="nosotros.html">Nosotras</a>
+        <a class="site-nav-link" href="contacto.html">Contacto</a>
+      <a class="site-cta" href="contacto.html">Hablemos de tu proyecto<span class="site-arrow-circle" aria-hidden="true"><span class="site-triangle"></span></span></a>
+    </nav>
+  </header>
+
+
+  <!-- ═══════════ HERO ═══════════ -->
+  <section class="rep hero" aria-label="Nuestros servicios">
+    <span class="abs eyebrow" style="--x:102;--y:102;--w:300">Nuestros servicios</span>
+    <h1 class="abs h" style="--x:102;--y:122;--w:415">
+      <span class="line">Soluciones para</span>
+      <span class="line accent">tu situación real.</span>
+    </h1>
+    <p class="abs p" style="--x:102;--y:212;--w:340">
+      Te ayudamos a entender, regularizar y tramitar tus proyectos de arquitectura con una mirada clara, humana y técnicamente sólida.
+    </p>
+    <div class="abs" style="--x:102;--y:278;--w:245">
+      <a href="contacto.html" class="btn btn-primary btn-u">Agendar un diagnóstico <span class="site-triangle" aria-hidden="true"></span></a>
+    </div>
+    <img class="m-only" src="assets/img/m-servicios-hero.webp" width="1040" height="734"
+         alt="Susana Ibarra con documentos frente a un edificio — Más claridad, menos trámites">
+  </section>
+
+
+  <!-- ═══════════ ÁREAS DE SERVICIO ═══════════ -->
+  <section class="rep areas" aria-label="Áreas de servicio">
+    <div class="abs" style="--x:102;--y:13;--w:520">
+      <span class="eyebrow">Áreas de servicio</span>
+      <h2 class="h"><span class="line">Te acompañamos en cada etapa,</span><span class="line">según lo que necesites.</span></h2>
+    </div>
+    <p class="abs p" style="--x:597;--y:48;--w:245">
+      Desde una evaluación inicial hasta la tramitación municipal, trabajamos con un enfoque personalizado y adaptado a tu caso.
+    </p>
+
+    <div class="abs vdiv d-only" style="--x:90;--y:133;--w:1"></div>
+    <div class="abs vdiv d-only" style="--x:280;--y:133;--w:1"></div>
+    <div class="abs vdiv d-only" style="--x:470;--y:133;--w:1"></div>
+    <div class="abs vdiv d-only" style="--x:660;--y:133;--w:1"></div>
+
+    <!-- 01 -->
+    <article class="abs svc" style="--x:105;--y:133;--w:170">
+      <div style="display:flex;align-items:center;gap:calc(var(--u)*27);margin-bottom:calc(var(--u)*16)">
+        <span class="svc-num">01.</span>
+        <svg class="ico svc-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><line x1="21" y1="21" x2="15" y2="15"/></svg>
+      </div>
+      <h3>Diagnóstico<br>Normativo</h3>
+      <p class="p">Revisamos tu caso en detalle y te explicamos de forma clara qué se puede hacer, qué antecedentes necesitas y cuáles son los próximos pasos.</p>
+      <img class="m-only" src="assets/img/m-servicio-1.webp" alt="Vivienda en blanco y negro con trazo rosa" loading="lazy" style="margin-top:14px">
+    </article>
+    <a class="abs svc-more" href="contacto.html" style="--x:105;--y:448;--w:120">Ver más <span class="site-triangle" aria-hidden="true"></span></a>
+
+    <!-- 02 -->
+    <article class="abs svc" style="--x:296;--y:133;--w:170">
+      <div style="display:flex;align-items:center;gap:calc(var(--u)*27);margin-bottom:calc(var(--u)*16)">
+        <span class="svc-num">02.</span>
+        <svg class="ico svc-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="12" x2="16" y2="12"/><line x1="8" y1="15.5" x2="16" y2="15.5"/><line x1="8" y1="19" x2="13" y2="19"/></svg>
+      </div>
+      <h3 style="margin-bottom:calc(var(--u)*31)">Regularizaciones</h3>
+      <p class="p">Te ayudamos a regularizar edificaciones existentes ante la DOM, incluyendo viviendas, ampliaciones, locales y otros.</p>
+      <img class="m-only" src="assets/img/m-servicio-2.webp" alt="Edificación existente en blanco y negro con trazo rosa" loading="lazy" style="margin-top:14px">
+    </article>
+    <a class="abs svc-more" href="contacto.html" style="--x:296;--y:448;--w:120">Ver más <span class="site-triangle" aria-hidden="true"></span></a>
+
+    <!-- 03 -->
+    <article class="abs svc" style="--x:487;--y:133;--w:170">
+      <div style="display:flex;align-items:center;gap:calc(var(--u)*27);margin-bottom:calc(var(--u)*16)">
+        <span class="svc-num">03.</span>
+        <svg class="ico svc-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="11" height="18"/><path d="M15 9h5v12h-5"/><path d="M7.5 7h1M11 7h1M7.5 10.5h1M11 10.5h1M7.5 14h1M11 14h1M17.5 13h.5M17.5 16.5h.5"/><path d="M8.5 21v-3h2v3"/></svg>
+      </div>
+      <h3>Permisos<br>de Edificación</h3>
+      <p class="p">Gestionamos permisos de obra nueva, ampliaciones, cambios de destino y otras solicitudes ante la Dirección de Obras Municipales.</p>
+      <img class="m-only" src="assets/img/m-servicio-3.webp" alt="Edificio en blanco y negro con trazo rosa" loading="lazy" style="margin-top:14px">
+    </article>
+    <a class="abs svc-more" href="contacto.html" style="--x:487;--y:448;--w:120">Ver más <span class="site-triangle" aria-hidden="true"></span></a>
+
+    <!-- 04 -->
+    <article class="abs svc" style="--x:678;--y:133;--w:165">
+      <div style="display:flex;align-items:center;gap:calc(var(--u)*27);margin-bottom:calc(var(--u)*16)">
+        <span class="svc-num">04.</span>
+        <svg class="ico svc-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7" r="3.2"/><path d="M6.5 20v-1.5A4.5 4.5 0 0 1 11 14h2a4.5 4.5 0 0 1 4.5 4.5V20z"/><circle cx="5" cy="9" r="2.4"/><path d="M1.5 19v-1a3.5 3.5 0 0 1 4-3.4"/><circle cx="19" cy="9" r="2.4"/><path d="M22.5 19v-1a3.5 3.5 0 0 0-4-3.4"/></svg>
+      </div>
+      <h3>Asesoría<br>Técnica</h3>
+      <p class="p">Te orientamos en normativa urbanística, viabilidad de proyectos y estrategias de tramitación, con una mirada práctica y actualizada.</p>
+      <img class="m-only" src="assets/img/m-servicio-4.webp" alt="Vista de ciudad del sur de Chile con trazo rosa" loading="lazy" style="margin-top:14px">
+    </article>
+    <a class="abs svc-more" href="contacto.html" style="--x:678;--y:448;--w:120">Ver más <span class="site-triangle" aria-hidden="true"></span></a>
+  </section>
+
+
+  <!-- ═══════════ PROCESO ═══════════ -->
+  <section class="rep proceso" id="proceso" aria-label="Nuestro enfoque">
+    <div class="abs" style="--x:102;--y:31;--w:295">
+      <span class="eyebrow">Nuestro enfoque</span>
+      <h2 class="h"><span class="line">Un proceso claro</span><span class="line">y acompañado.</span></h2>
+    </div>
+
+    <!-- Desktop: cada pieza en su coordenada -->
+    <span class="abs paso-num d-only" style="--x:375;--y:32;--w:20">1</span>
+    <svg class="abs ico paso-ico d-only" style="--x:405;--y:47;--w:36" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><line x1="21" y1="21" x2="15" y2="15"/></svg>
+    <span class="abs paso-txt d-only" style="--x:390;--y:84;--w:100">Entendemos<br>tu situación</span>
+    <svg class="abs ico paso-arrow d-only" style="--x:467;--y:61;--w:28" viewBox="0 0 28 16" aria-hidden="true"><line x1="1" y1="8" x2="26" y2="8"/><polyline points="20 2 26 8 20 14"/></svg>
+
+    <span class="abs paso-num d-only" style="--x:495;--y:32;--w:20">2</span>
+    <svg class="abs ico paso-ico d-only" style="--x:525;--y:47;--w:36" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+    <span class="abs paso-txt d-only" style="--x:510;--y:84;--w:100">Analizamos<br>y definimos</span>
+    <svg class="abs ico paso-arrow d-only" style="--x:587;--y:61;--w:28" viewBox="0 0 28 16" aria-hidden="true"><line x1="1" y1="8" x2="26" y2="8"/><polyline points="20 2 26 8 20 14"/></svg>
+
+    <span class="abs paso-num d-only" style="--x:615;--y:32;--w:20">3</span>
+    <svg class="abs ico paso-ico d-only" style="--x:645;--y:47;--w:36" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="12" x2="16" y2="12"/><line x1="8" y1="15.5" x2="16" y2="15.5"/><line x1="8" y1="19" x2="13" y2="19"/></svg>
+    <span class="abs paso-txt d-only" style="--x:630;--y:84;--w:100">Te explicamos<br>tus opciones</span>
+    <svg class="abs ico paso-arrow d-only" style="--x:707;--y:61;--w:28" viewBox="0 0 28 16" aria-hidden="true"><line x1="1" y1="8" x2="26" y2="8"/><polyline points="20 2 26 8 20 14"/></svg>
+
+    <span class="abs paso-num d-only" style="--x:735;--y:32;--w:20">4</span>
+    <svg class="abs ico paso-ico d-only" style="--x:765;--y:47;--w:36" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7" r="3.2"/><path d="M6.5 20v-1.5A4.5 4.5 0 0 1 11 14h2a4.5 4.5 0 0 1 4.5 4.5V20z"/><circle cx="5" cy="9" r="2.4"/><path d="M1.5 19v-1a3.5 3.5 0 0 1 4-3.4"/><circle cx="19" cy="9" r="2.4"/><path d="M22.5 19v-1a3.5 3.5 0 0 0-4-3.4"/></svg>
+    <span class="abs paso-txt d-only" style="--x:750;--y:84;--w:110">Te acompañamos<br>en la gestión</span>
+
+    <!-- Mobile: grilla de pasos -->
+    <div class="abs m-only pasos-m">
+      <div><span class="paso-num">1</span><span class="paso-txt">Entendemos tu situación</span></div>
+      <div><span class="paso-num">2</span><span class="paso-txt">Analizamos y definimos</span></div>
+      <div><span class="paso-num">3</span><span class="paso-txt">Te explicamos tus opciones</span></div>
+      <div><span class="paso-num">4</span><span class="paso-txt">Te acompañamos en la gestión</span></div>
+    </div>
+  </section>
+
+
+  <!-- ═══════════ CTA DIAGNÓSTICO ═══════════ -->
+  <section class="rep cta" aria-label="Comienza con un diagnóstico normativo">
+    <img class="m-only" src="assets/img/m-servicios-cta.webp" width="984" height="560" loading="lazy"
+         alt="Ilustración de Susana con su laptop — Tu caso también importa">
+    <div class="abs" style="--x:509;--y:37;--w:355">
+      <span class="eyebrow">¿No sabes por dónde partir?</span>
+      <h2 class="h"><span class="line">Comienza con un</span><span class="line">diagnóstico normativo.</span></h2>
+      <p class="p">Una instancia para revisar tu caso, resolver tus dudas y definir juntos el mejor camino.</p>
+      <div class="btn-row">
+        <a href="contacto.html" class="btn btn-primary btn-u">Agendar tu diagnóstico <span class="site-triangle" aria-hidden="true"></span></a>
+        <a href="#proceso" class="btn btn-secondary btn-u">Conoce el proceso <span class="site-triangle" aria-hidden="true"></span></a>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ═══════════ FAQ ═══════════ -->
+  <section class="rep faq" id="faq" aria-label="Preguntas frecuentes">
+    <div class="abs" style="--x:102;--y:21;--w:320">
+      <span class="eyebrow">Preguntas frecuentes</span>
+      <h2 class="h"><span class="line">Dudas comunes</span><span class="line">sobre nuestros servicios.</span></h2>
+    </div>
+    <div class="abs vdiv d-only" style="--x:423;--y:20;--w:1"></div>
+    <div class="abs faq-list" style="--x:457;--y:18;--w:378">
+      <details class="faq-item">
+        <summary class="faq-question">¿Qué incluye el diagnóstico normativo? <span class="faq-toggle" aria-hidden="true">+</span></summary>
+        <div class="faq-answer">Revisión normativa de tu propiedad o proyecto, evaluación de posibilidades, identificación de problemas y riesgos, requisitos necesarios, estrategia de tramitación y estimación referencial de costos y tiempos. Se realiza online por Google Meet en una sesión de 60 minutos aproximadamente.</div>
+      </details>
+      <details class="faq-item">
+        <summary class="faq-question">¿Cuánto tiempo demora un trámite municipal? <span class="faq-toggle" aria-hidden="true">+</span></summary>
+        <div class="faq-answer">Los plazos varían según el tipo de trámite, la complejidad del caso y los tiempos de revisión de la Dirección de Obras Municipales. En el diagnóstico te entregamos una estimación referencial para tu caso.</div>
+      </details>
+      <details class="faq-item">
+        <summary class="faq-question">¿Trabajan solo en Temuco o en otras comunas? <span class="faq-toggle" aria-hidden="true">+</span></summary>
+        <div class="faq-answer">Trabajamos en distintas comunas del sur de Chile: Temuco, Freire, Cholchol, Vilcún, Villarrica, Los Ángeles, Loncoche, Traiguén y Padre Las Casas.</div>
+      </details>
+      <details class="faq-item">
+        <summary class="faq-question">¿Pueden ayudarme con un proyecto social o comunitario? <span class="faq-toggle" aria-hidden="true">+</span></summary>
+        <div class="faq-answer">Sí. Atendemos viviendas, locales comerciales, edificaciones de uso público y proyectos de organizaciones comunitarias. Cuéntanos tu caso para revisar sus particularidades.</div>
+      </details>
+    </div>
+  </section>
+
+
+  <!-- ═══════════ FOOTER (crema) ═══════════ -->
+  <footer class="site-footer" aria-label="Pie de página">
+    <div class="site-footer__inner">
+      <a class="site-brand" href="index.html" aria-label="AMUN Arquitectura, inicio"><span class="site-brand__name">AMUN</span><span class="site-brand__sub">ARQUITECTURA</span></a>
+      <nav class="site-footer__nav" aria-label="Navegación del pie de página">
+        <a class="site-footer__link" href="index.html">Inicio</a>
+        <a class="site-footer__link active" href="servicios.html" aria-current="page">Servicios</a>
+        <a class="site-footer__link" href="nosotros.html">Nosotras</a>
+        <a class="site-footer__link" href="contacto.html">Contacto</a>
+      </nav>
+      <div class="site-footer__social" aria-label="Instagram, LinkedIn y YouTube">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="18" cy="6" r="1" class="social-dot"/></svg>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v11M4 4v1M10 20v-11h4v2c.7-1.3 2-2 3.5-2 2.7 0 3.5 1.8 3.5 4.4V20M10 13v-4"/></svg>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="m10 9 5 3-5 3z"/></svg>
+      </div>
+      <p>Soluciones cercanas<br>para tramitar proyectos</p>
+    </div>
+  </footer>
+  <a class="back-to-top" href="#top" aria-label="Volver arriba"><span class="site-triangle site-triangle--up" aria-hidden="true"></span></a>
+
+  <script src="js/main.js"></script>
+  <script src="js/animations.js"></script>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a5c99333bd313185',t:'MTc5NTAzMjE2OQ=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a5c99333bd313185',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
