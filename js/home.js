@@ -7,8 +7,12 @@
 
   if (reduced || !('IntersectionObserver' in window)) {
     root.classList.remove('home-js');
+    if (document.body) document.body.classList.remove('home-js');
     return;
   }
+
+  root.classList.add('home-js');
+  if (document.body) document.body.classList.add('home-js');
 
   var observer = new IntersectionObserver(function (entries) {
     entries.forEach(function (entry) {
@@ -19,7 +23,15 @@
   }, { rootMargin: '0px 0px -8% 0px', threshold: 0 });
 
   pieces.forEach(function (piece) { observer.observe(piece); });
-  if (hero) observer.observe(hero);
+
+  // Disparo garantizado del hero con doble rAF para sincronizar pintura de estilos iniciales
+  if (hero) {
+    requestAnimationFrame(function () {
+      requestAnimationFrame(function () {
+        hero.classList.add('is-visible');
+      });
+    });
+  }
 
   // Mostrar también piezas saltadas por anclas o scroll rápido.
   function sweep() {
@@ -29,7 +41,6 @@
         observer.unobserve(piece);
       }
     });
-    if (hero && hero.getBoundingClientRect().top < window.innerHeight) hero.classList.add('is-visible');
   }
   window.addEventListener('scroll', function () { requestAnimationFrame(sweep); }, { passive: true });
   window.addEventListener('pageshow', sweep);

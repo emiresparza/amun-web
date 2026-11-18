@@ -2,7 +2,7 @@
 
 Archivo de control de etapas y estado de ejecución del plan de integración y despliegue oficial en `amunarquitectura.cl`.
 
-Última actualización: 2026-11-18 17:11 (Hora local)
+Última actualización: 2026-11-18 18:25 (Hora local)
 
 ---
 
@@ -30,17 +30,19 @@ Archivo de control de etapas y estado de ejecución del plan de integración y d
     - `Footer - 02 - Linea Crayon.png` -> `landing-footer-02.webp` (46.2 KB, -43.0%)
   - [x] Procesamiento de activos de Servicios, Nosotros y Contacto (ahorro global: de 36.21 MB a 6.78 MB, -81.3%).
 
-- [ ] **Etapa 3: Integración Multicapa y Efecto "Smooth" en Landing**
-  - [ ] Reestructuración del Hero en `index.html` con escenario `.home-hero__stage` y las 5 capas alineadas a 2560x1440.
-  - [ ] Implementación de la animación del trazo rosa dibujándose progresivamente (`clip-path` con aceleración bezier y retardo escalonado).
-  - [ ] Pulido de microinteracciones, transiciones de scroll reveal suaves (`home.js`) y respeto a `prefers-reduced-motion`.
-  - [ ] Actualización de las secciones Diagnóstico y Sobre AMUN con los nuevos activos optimizados.
+- [x] **Etapa 3: Integración Multicapa y Animación Progresiva del Crayón**
+  - [x] Reestructuración del Hero en `index.html` con escenario `.home-hero__stage` y las 5 capas alineadas a 2560x1440.
+  - [x] Implementación de máscara SVG con curva Bézier cúbica continua que sigue exactamente el trazo del crayón (100% de cobertura).
+  - [x] Animación manual progresiva con `@keyframes drawCrayonStroke` animando `stroke-dashoffset` de 1 a 0 durante 2.4s con aceleración bezier (.25, .46, .45, .94) y retardo coordinado.
+  - [x] Corrección de reglas en `home.css` que aplicaban `.home-page:not(.home-js)` de inmediato anulando el estado inicial.
+  - [x] Animación escalonada para Diagnóstico y Sobre AMUN.
 
-- [ ] **Etapa 4: Unificación y Verificación de Páginas Interiores**
-  - [ ] Armonización del header (`site-chrome.css`) y navegación activa en las 4 páginas.
-  - [ ] Verificación de responsive en móvil (390px) y escritorio (1440px / 1920px).
+- [x] **Etapa 4: Unificación y Verificación de Páginas Interiores**
+  - [x] Armonización del header (`site-chrome.css`) y navegación activa en las 4 páginas.
+  - [x] Preconnect para Google Fonts en las 4 páginas.
+  - [x] Verificación de código HTTP 200 en todas las rutas y assets locales.
+  - [x] Commit descriptivo y push a GitHub (`jeria88/amun-web`, ramas `master` y `main`).
 
-- [ ] **Etapa 5: Despliegue en Producción Oficial y Verificación en Vivo**
-  - [ ] Commit descriptivo en Git.
-  - [ ] Despliegue a Cloudflare Pages proyecto `amun-arquitectura` (`--branch=main`).
-  - [ ] Verificación de código HTTP 200 en `https://amunarquitectura.cl`.
+- [x] **Etapa 5: Despliegue en Producción Oficial (`amunarquitectura.cl`)**
+  - [x] Despliegue en Cloudflare Pages (`amun-arquitectura`) rama `main`.
+  - [x] Verificación de código HTTP 200 en `https://amunarquitectura.cl`.

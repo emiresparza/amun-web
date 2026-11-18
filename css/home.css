@@ -102,14 +102,18 @@
   background: radial-gradient(ellipse 58% 35% at 47% 76%, rgba(207,231,255,.54), transparent 78%),
               radial-gradient(ellipse 52% 40% at 59% 38%, rgba(234,245,255,.55), transparent 82%);
 }
+/* Hero Layers */
 .home-page .home-hero__stage {
   position:absolute; z-index:1; inset:0; width:100%; height:100%;
   pointer-events:none; overflow:hidden;
 }
 .home-page .hero-layer {
   position:absolute; inset:0; width:100%; height:100%;
+  pointer-events:none;
+}
+.home-page img.hero-layer {
   object-fit:cover; object-position:center bottom; pointer-events:none;
-  will-change:transform, opacity, clip-path;
+  will-change:transform, opacity;
 }
 .home-page .hero-layer--bg {
   z-index:1; opacity:0;
@@ -128,23 +132,36 @@
   transition:opacity .9s cubic-bezier(.16,1,.3,1) .15s, transform .9s cubic-bezier(.16,1,.3,1) .15s;
 }
 .home-page .hero-layer--crayon {
-  z-index:5; clip-path:inset(0 100% 0 0); opacity:0;
-  transition:clip-path 1.9s cubic-bezier(.25,.46,.45,.94) .35s, opacity .3s ease .35s;
+  z-index:5; pointer-events:none;
+}
+.home-page .hero-layer--crayon .crayon-mask-path {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  opacity: 0;
+  will-change: stroke-dashoffset, opacity;
 }
 
-.home-page .home-hero.is-visible .hero-layer--bg,
-.home-page:not(.home-js) .hero-layer--bg { opacity:1; }
+.home-js .home-hero.is-visible .hero-layer--bg { opacity:1; }
+.home-js .home-hero.is-visible .hero-layer--city,
+.home-js .home-hero.is-visible .hero-layer--trees { opacity:1; transform:translateY(0); }
+.home-js .home-hero.is-visible .hero-layer--portrait { opacity:1; transform:translateY(0) scale(1); }
+.home-js .home-hero.is-visible .hero-layer--crayon .crayon-mask-path {
+  animation: drawCrayonStroke 2.4s cubic-bezier(.25,.46,.45,.94) .4s forwards;
+}
 
-.home-page .home-hero.is-visible .hero-layer--city,
-.home-page:not(.home-js) .hero-layer--city,
-.home-page .home-hero.is-visible .hero-layer--trees,
-.home-page:not(.home-js) .hero-layer--trees { opacity:1; transform:translateY(0); }
-
-.home-page .home-hero.is-visible .hero-layer--portrait,
-.home-page:not(.home-js) .hero-layer--portrait { opacity:1; transform:translateY(0) scale(1); }
-
-.home-page .home-hero.is-visible .hero-layer--crayon,
-.home-page:not(.home-js) .hero-layer--crayon { clip-path:inset(0 0% 0 0); opacity:1; }
+@keyframes drawCrayonStroke {
+  0% {
+    stroke-dashoffset: 1;
+    opacity: 0;
+  }
+  2% {
+    opacity: 1;
+  }
+  100% {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+}
 
 .home-page .home-hero__note {
   position:absolute; z-index:6; top:20%; right:12%; margin:0;
@@ -154,8 +171,7 @@
   transform:rotate(-5deg); opacity:0;
   transition:opacity .8s ease .45s, transform .8s ease .45s; pointer-events:none;
 }
-.home-page .home-hero.is-visible .home-hero__note,
-.home-page:not(.home-js) .home-hero__note { opacity:1; transform:rotate(-5deg); }
+.home-js .home-hero.is-visible .home-hero__note { opacity:1; transform:rotate(-5deg); }
 .home-page .home-hero__note span { display:inline-block; margin-top:5px; border-bottom:2px solid currentColor; }
 .home-page .home-hero__content { position:relative; z-index:5; padding-top:103px; padding-bottom:110px; }
 .home-page .home-hero__eyebrow { margin-bottom:18px; }
@@ -399,33 +415,49 @@
   .home-js .home-page .reveal, .home-page .home-hero__city, .home-page .home-hero__portrait, .home-page .art-reveal { opacity:1 !important; transform:none !important; }
   .home-page .draw-stroke path { stroke-dashoffset:0 !important; }
 }
-/* Sin JavaScript la composición permanece completa. */
-.home-page .hero-layer,
-.home-page .home-hero__note,
-.home-page .art-reveal { opacity:1; transform:none; }
+/* Fallback accesible para entornos sin JavaScript habilitado */
+html:not(.home-js) .hero-layer--bg,
+html:not(.home-js) .hero-layer--city,
+html:not(.home-js) .hero-layer--trees,
+html:not(.home-js) .hero-layer--portrait,
+html:not(.home-js) .home-hero__note,
+html:not(.home-js) .art-reveal,
+html:not(.home-js) .home-diagnosis__drawing,
+html:not(.home-js) .home-diagnosis__illustration,
+html:not(.home-js) .home-about__drawing,
+html:not(.home-js) .home-about__photo {
+  opacity: 1 !important;
+  transform: none !important;
+  clip-path: none !important;
+}
+html:not(.home-js) .crayon-mask-path {
+  stroke-dashoffset: 0 !important;
+  opacity: 1 !important;
+  animation: none !important;
+}
+
 .home-js .home-page .art-reveal:not(.is-visible) { opacity:0; transform:translateY(16px); }
 .home-js .home-page .situation.is-visible:hover,
 .home-js .home-page .home-price.is-visible:hover { transform:translateY(-3px); }
 .home-js .home-page .home-quote.is-visible:hover { transform:translateY(-2px); }
 
-/* Diagnóstico y Sobre AMUN artes */
+/* Diagnóstico y Sobre AMUN artes con dibujo progresivo */
 .home-page .home-diagnosis__art { position:relative; min-height:380px; background:none; overflow:hidden; }
 .home-page .home-diagnosis__drawing {
   position:absolute; z-index:3; inset:0; width:100%; height:100%;
   object-fit:contain; object-position:left bottom; pointer-events:none;
   clip-path:inset(0 100% 0 0); opacity:0;
-  transition:clip-path 1.5s cubic-bezier(.25,.46,.45,.94) .25s, opacity .3s ease .25s;
 }
-.home-js .home-page .home-diagnosis__art.is-visible .home-diagnosis__drawing,
-.home-page:not(.home-js) .home-diagnosis__drawing { clip-path:inset(0 0% 0 0); opacity:1; }
+.home-js .home-diagnosis__art.is-visible .home-diagnosis__drawing {
+  animation: drawClipCrayon 1.6s cubic-bezier(.25,.46,.45,.94) .25s forwards;
+}
 
 .home-page .home-diagnosis__illustration {
   position:absolute; z-index:2; inset:0; width:100%; height:100%;
   object-fit:contain; object-position:left bottom; opacity:0; transform:translateY(12px);
   transition:opacity .8s ease, transform .8s ease;
 }
-.home-js .home-page .home-diagnosis__art.is-visible .home-diagnosis__illustration,
-.home-page:not(.home-js) .home-diagnosis__illustration { opacity:1; transform:translateY(0); }
+.home-js .home-diagnosis__art.is-visible .home-diagnosis__illustration { opacity:1; transform:translateY(0); }
 .home-page .home-diagnosis__note { position:absolute; z-index:4; top:18%; right:14%; margin:0; color:var(--home-rose); font-size:clamp(22px,2.5vw,34px); line-height:.88; text-align:center; transform:rotate(-10deg); }
 
 .home-page .home-about__art { position:relative; min-height:350px; background:none; }
@@ -433,18 +465,31 @@
   position:absolute; z-index:3; inset:0; width:100%; height:100%;
   object-fit:contain; object-position:center; pointer-events:none;
   clip-path:inset(0 100% 0 0); opacity:0;
-  transition:clip-path 1.5s cubic-bezier(.25,.46,.45,.94) .25s, opacity .3s ease .25s;
 }
-.home-js .home-page .home-about__art.is-visible .home-about__drawing,
-.home-page:not(.home-js) .home-about__drawing { clip-path:inset(0 0% 0 0); opacity:1; }
+.home-js .home-about__art.is-visible .home-about__drawing {
+  animation: drawClipCrayon 1.6s cubic-bezier(.25,.46,.45,.94) .25s forwards;
+}
+
+@keyframes drawClipCrayon {
+  0% {
+    clip-path:inset(0 100% 0 0);
+    opacity:0;
+  }
+  3% {
+    opacity:1;
+  }
+  100% {
+    clip-path:inset(0 0% 0 0);
+    opacity:1;
+  }
+}
 
 .home-page .home-about__photo {
   position:absolute; z-index:2; inset:0; width:100%; height:100%;
   object-fit:contain; object-position:center; opacity:0; transform:translateY(12px);
   transition:opacity .8s ease, transform .8s ease;
 }
-.home-js .home-page .home-about__art.is-visible .home-about__photo,
-.home-page:not(.home-js) .home-about__photo { opacity:1; transform:translateY(0); }
+.home-js .home-about__art.is-visible .home-about__photo { opacity:1; transform:translateY(0); }
 .home-page .home-about__note { position:absolute; z-index:4; top:36%; right:6%; margin:0; font-size:clamp(22px,2.4vw,32px); line-height:.92; transform:rotate(-8deg); }
 
 @media (max-width:999px) {
@@ -472,5 +517,8 @@
   .home-page .home-diagnosis__drawing, .home-page .home-diagnosis__illustration,
   .home-page .home-about__drawing, .home-page .home-about__photo {
     opacity:1 !important; transform:none !important; clip-path:none !important;
+  }
+  .home-page .crayon-mask-path {
+    stroke-dashoffset:0 !important; opacity:1 !important; animation:none !important;
   }
 }
