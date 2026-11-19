@@ -79,3 +79,204 @@
   .about-page .cargo { font-size:15px; flex-wrap:wrap; }
   .about-page .btn-u { justify-content:space-between; width:100%; }
 }
+
+
+/* ═══════════ MULTICAPA NOSOTRAS V2 ═══════════ */
+.about-page .hero,
+.about-page .historia,
+.about-page .fundadora,
+.about-page .cta {
+  position: relative;
+  overflow: hidden;
+  background-image: none !important;
+}
+.about-page .hero::before,
+.about-page .hero::after,
+.about-page .historia::before,
+.about-page .historia::after,
+.about-page .fundadora::before,
+.about-page .fundadora::after,
+.about-page .cta::before,
+.about-page .cta::after {
+  display: none !important;
+}
+.about-page .nosotros-hero__stage {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+}
+.about-page .hero-layer {
+  pointer-events: none;
+}
+.about-page .hero-layer--bg {
+  opacity: 0;
+  transition: opacity .8s ease;
+}
+.about-page .hero-layer--city {
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity .85s ease .08s, transform .85s ease .08s;
+}
+.about-page .hero-layer--portrait {
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity .9s cubic-bezier(.16,1,.3,1) .15s, transform .9s cubic-bezier(.16,1,.3,1) .15s;
+}
+.about-page .crayon-mask-path {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  opacity: 0;
+  will-change: stroke-dashoffset, opacity;
+}
+
+.js-ready .about-page .hero.is-visible .hero-layer--bg { opacity: 1; }
+.js-ready .about-page .hero.is-visible .hero-layer--city { opacity: 1; transform: translateY(0); }
+.js-ready .about-page .hero.is-visible .hero-layer--portrait { opacity: 1; transform: translateY(0); }
+.js-ready .about-page .hero.is-visible .crayon-mask-path {
+  animation: drawCrayonNosotros 3.2s ease .35s forwards;
+}
+
+@keyframes drawCrayonNosotros {
+  0% { stroke-dashoffset: 1; opacity: 0; }
+  1% { opacity: 1; }
+  8% { stroke-dashoffset: 0.92; }
+  25% { stroke-dashoffset: 0.62; }
+  38% { stroke-dashoffset: 0.42; }
+  52% { stroke-dashoffset: 0.32; }
+  68% { stroke-dashoffset: 0.20; }
+  82% { stroke-dashoffset: 0.08; }
+  94% { stroke-dashoffset: 0.02; }
+  100% { stroke-dashoffset: 0; opacity: 1; }
+}
+
+.about-page .hero .rep-content {
+  position: relative;
+  z-index: 2;
+}
+
+/* Nuestra Historia (Toon) */
+.about-page .historia {
+  position: relative;
+  background-image: none !important;
+  overflow: hidden;
+}
+.about-page .historia-stage {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 50%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+}
+.about-page .historia-layer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: left center;
+}
+.about-page .historia-layer--char {
+  z-index: 1;
+}
+
+/* Nuestra Fundadora (Foto Media) */
+.about-page .fundadora {
+  position: relative;
+  background-image: none !important;
+  overflow: hidden;
+}
+.about-page .fundadora-stage {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 52%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+}
+.about-page .fundadora-layer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+.about-page .fundadora-layer--char {
+  z-index: 1;
+}
+
+/* CTA Paisaje Final */
+.about-page .cta {
+  position: relative;
+  background-image: none !important;
+  overflow: hidden;
+}
+.about-page .cta-landscape-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center bottom;
+  pointer-events: none;
+  z-index: 0;
+  opacity: .85;
+}
+
+/* Mobile & Tablet adjustments */
+@media (max-width: 1199px) {
+  .about-page .nosotros-hero__stage {
+    position: relative;
+    width: 100%;
+    height: 380px;
+    margin-bottom: 24px;
+  }
+  .about-page .historia-stage,
+  .about-page .fundadora-stage {
+    position: relative;
+    width: 100%;
+    height: 320px;
+    margin-bottom: 24px;
+  }
+  .about-page .cta-landscape-bg {
+    position: relative;
+    height: 280px;
+    margin-top: 24px;
+  }
+}
+@media (max-width: 600px) {
+  .about-page .nosotros-hero__stage {
+    height: 320px;
+  }
+  .about-page .historia-stage,
+  .about-page .fundadora-stage {
+    height: 260px;
+  }
+}
+
+/* Fallback sin JS */
+html:not(.js-ready) .about-page .hero-layer--bg,
+html:not(.js-ready) .about-page .hero-layer--city,
+html:not(.js-ready) .about-page .hero-layer--portrait {
+  opacity: 1 !important;
+  transform: none !important;
+}
+html:not(.js-ready) .about-page .crayon-mask-path {
+  stroke-dashoffset: 0 !important;
+  opacity: 1 !important;
+  animation: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .about-page .crayon-mask-path {
+    stroke-dashoffset: 0 !important;
+    opacity: 1 !important;
+    animation: none !important;
+  }
+}

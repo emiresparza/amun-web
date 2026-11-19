@@ -64,7 +64,7 @@
     }
   </style>
   <link rel="stylesheet" href="css/site-chrome.css">
-  <link rel="stylesheet" href="css/servicios.css">
+  <link rel="stylesheet" href="css/servicios.css?v=6">
 </head>
 <body class="services-page" id="top">
 
@@ -92,7 +92,23 @@
 
 
   <!-- ═══════════ HERO ═══════════ -->
-  <section class="rep hero" aria-label="Nuestros servicios">
+  <section class="rep hero is-visible" aria-label="Nuestros servicios">
+    <svg class="servicios-hero__stage hero-stage" viewBox="0 0 2560 1440" preserveAspectRatio="xMidYMax slice" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <defs>
+        <filter id="crayonRoughServicios" x="-5%" y="-5%" width="110%" height="110%">
+          <feTurbulence type="turbulence" baseFrequency="0.015 0.04" numOctaves="4" seed="11" result="noise"/>
+          <feDisplacementMap in="SourceGraphic" in2="noise" scale="18" xChannelSelector="R" yChannelSelector="G"/>
+        </filter>
+        <mask id="serviciosCrayonMask" maskUnits="userSpaceOnUse" x="0" y="0" width="2560" height="1440">
+          <path class="crayon-mask-path" filter="url(#crayonRoughServicios)"
+                d="M 962,1319 C 976.7,1312.5 1018.7,1294.8 1050,1280 C 1081.3,1265.2 1123.3,1251.7 1150,1230 C 1176.7,1208.3 1185.0,1180.0 1210,1150 C 1235.0,1120.0 1275.0,1083.3 1300,1050 C 1325.0,1016.7 1348.3,1000.0 1360,950 C 1371.7,900.0 1366.7,816.7 1370,750 C 1373.3,683.3 1380.0,616.7 1380,550 C 1380.0,483.3 1368.3,400.0 1370,350 C 1371.7,300.0 1375.0,280.0 1390,250 C 1405.0,220.0 1434.0,188.3 1460,170 C 1486.0,151.7 1516.0,140.0 1546,140 C 1576.0,140.0 1617.7,151.7 1640,170 C 1662.3,188.3 1668.3,220.0 1680,250 C 1691.7,280.0 1703.3,316.7 1710,350 C 1716.7,383.3 1708.3,421.7 1720,450 C 1731.7,478.3 1753.3,508.3 1780,520 C 1806.7,531.7 1846.7,523.3 1880,520 C 1913.3,516.7 1950.0,508.3 1980,500 C 2010.0,491.7 2033.3,483.3 2060,470 C 2086.7,456.7 2115.0,441.7 2140,420 C 2165.0,398.3 2183.3,368.3 2210,340 C 2236.7,311.7 2270.0,271.7 2300,250 C 2330.0,228.3 2360.0,211.7 2390,210 C 2420.0,208.3 2456.7,225.0 2480,240 C 2503.3,255.0 2516.8,283.3 2530,300 C 2543.2,316.7 2554.2,333.3 2559,340"
+                fill="none" stroke="#ffffff" stroke-width="200" stroke-linecap="round" stroke-linejoin="round" pathLength="1" />
+        </mask>
+      </defs>
+      <image class="hero-layer hero-layer--city" href="assets/img/servicios-head-01-fondo.webp" x="0" y="0" width="2560" height="1440" preserveAspectRatio="none" />
+      <image class="hero-layer hero-layer--portrait" href="assets/img/servicios-head-02-personaje.webp" x="0" y="0" width="2560" height="1440" preserveAspectRatio="none" />
+      <image class="hero-layer hero-layer--crayon" href="assets/img/servicios-head-03-crayon.webp" x="0" y="0" width="2560" height="1440" mask="url(#serviciosCrayonMask)" preserveAspectRatio="none" />
+    </svg>
     <span class="abs eyebrow" style="--x:102;--y:102;--w:300">Nuestros servicios</span>
     <h1 class="abs h" style="--x:102;--y:122;--w:415">
       <span class="line">Soluciones para</span>
@@ -104,8 +120,6 @@
     <div class="abs" style="--x:102;--y:278;--w:245">
       <a href="contacto.html" class="btn btn-primary btn-u">Agendar un diagnóstico <span class="site-triangle" aria-hidden="true"></span></a>
     </div>
-    <img class="m-only" src="assets/img/m-servicios-hero.webp" width="1040" height="734"
-         alt="Susana Ibarra con documentos frente a un edificio — Más claridad, menos trámites">
   </section>
 
 
@@ -213,9 +227,11 @@
 
   <!-- ═══════════ CTA DIAGNÓSTICO ═══════════ -->
   <section class="rep cta" aria-label="Comienza con un diagnóstico normativo">
-    <img class="m-only" src="assets/img/m-servicios-cta.webp" width="984" height="560" loading="lazy"
-         alt="Ilustración de Susana con su laptop — Tu caso también importa">
-    <div class="abs" style="--x:509;--y:37;--w:355">
+    <div class="servicios-cta-stage" aria-hidden="true">
+      <img class="cta-layer cta-layer--bg" src="assets/img/servicios-toon-01-fondo.webp" alt="" loading="lazy">
+      <img class="cta-layer cta-layer--char" src="assets/img/servicios-toon-01-personaje.webp" alt="Ilustración de Susana con su laptop" loading="lazy">
+    </div>
+    <div class="abs cta-content" style="--x:509;--y:37;--w:355">
       <span class="eyebrow">¿No sabes por dónde partir?</span>
       <h2 class="h"><span class="line">Comienza con un</span><span class="line">diagnóstico normativo.</span></h2>
       <p class="p">Una instancia para revisar tu caso, resolver tus dudas y definir juntos el mejor camino.</p>
@@ -275,7 +291,7 @@
   </footer>
   <a class="back-to-top" href="#top" aria-label="Volver arriba"><span class="site-triangle site-triangle--up" aria-hidden="true"></span></a>
 
-  <script src="js/main.js"></script>
-  <script src="js/animations.js"></script>
+  <script src="js/main.js?v=6"></script>
+  <script src="js/animations.js?v=6"></script>
 <script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a5c99333bd313185',t:'MTc5NTAzMjE2OQ=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a5c99333bd313185',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
 </html>

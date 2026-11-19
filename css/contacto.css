@@ -65,8 +65,7 @@
 @media (min-width:1200px) {
   .contact-page .hero { height:calc(var(--u)*420); }
   .contact-page .hero::before { inset:calc(var(--u)*38) calc(var(--u)*100) 0; background-size:100% 100%; }
-  /* El recorte anterior contiene una anotación que no aparece en el nuevo mockup. */
-  .contact-page .hero::after { content:""; position:absolute; left:calc(var(--u)*420); top:calc(var(--u)*80); width:calc(var(--u)*220); height:calc(var(--u)*165); pointer-events:none; background:linear-gradient(to right,#fff 72%,transparent); -webkit-mask-image:linear-gradient(to bottom,transparent,#000 15%,#000 72%,transparent); mask-image:linear-gradient(to bottom,transparent,#000 15%,#000 72%,transparent); }
+  .contact-page .hero::after { display: none !important; }
   .contact-page .hero > .abs { z-index:2; }
   .contact-page .form { height:clamp(920px,calc(var(--u)*660),1050px); }
   .contact-page .form::before { background-size:100% 100%; }
@@ -117,4 +116,107 @@
   .contact-page .etapa { font-size:13px; }
   .contact-page .form-btns { grid-template-columns:1fr; }
   .contact-page .contact-aside { grid-template-columns:1fr; }
+}
+
+
+/* ═══════════ MULTICAPA CONTACTO V2 ═══════════ */
+.contact-page .hero {
+  position: relative;
+  overflow: hidden;
+  background-image: none !important;
+}
+.contact-page .hero::before,
+.contact-page .hero::after {
+  display: none !important;
+}
+.contact-page .contacto-hero__stage {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+}
+.contact-page .hero-layer {
+  pointer-events: none;
+}
+.contact-page .hero-layer--bg {
+  opacity: 0;
+  transition: opacity .8s ease;
+}
+.contact-page .hero-layer--city {
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity .85s ease .08s, transform .85s ease .08s;
+}
+.contact-page .hero-layer--portrait {
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity .9s cubic-bezier(.16,1,.3,1) .15s, transform .9s cubic-bezier(.16,1,.3,1) .15s;
+}
+.contact-page .crayon-mask-path {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  opacity: 0;
+  will-change: stroke-dashoffset, opacity;
+}
+
+.js-ready .contact-page .hero.is-visible .hero-layer--bg { opacity: 1; }
+.js-ready .contact-page .hero.is-visible .hero-layer--city { opacity: 1; transform: translateY(0); }
+.js-ready .contact-page .hero.is-visible .hero-layer--portrait { opacity: 1; transform: translateY(0); }
+.js-ready .contact-page .hero.is-visible .crayon-mask-path {
+  animation: drawCrayonContacto 3.2s ease .35s forwards;
+}
+
+@keyframes drawCrayonContacto {
+  0% { stroke-dashoffset: 1; opacity: 0; }
+  1% { opacity: 1; }
+  8% { stroke-dashoffset: 0.92; }
+  25% { stroke-dashoffset: 0.62; }
+  38% { stroke-dashoffset: 0.42; }
+  52% { stroke-dashoffset: 0.32; }
+  68% { stroke-dashoffset: 0.20; }
+  82% { stroke-dashoffset: 0.08; }
+  94% { stroke-dashoffset: 0.02; }
+  100% { stroke-dashoffset: 0; opacity: 1; }
+}
+
+.contact-page .hero .rep-content {
+  position: relative;
+  z-index: 2;
+}
+
+@media (max-width: 1199px) {
+  .contact-page .contacto-hero__stage {
+    position: relative;
+    width: 100%;
+    height: 380px;
+    margin-bottom: 24px;
+  }
+}
+@media (max-width: 600px) {
+  .contact-page .contacto-hero__stage {
+    height: 320px;
+  }
+}
+
+/* Fallback sin JS */
+html:not(.js-ready) .contact-page .hero-layer--bg,
+html:not(.js-ready) .contact-page .hero-layer--city,
+html:not(.js-ready) .contact-page .hero-layer--portrait {
+  opacity: 1 !important;
+  transform: none !important;
+}
+html:not(.js-ready) .contact-page .crayon-mask-path {
+  stroke-dashoffset: 0 !important;
+  opacity: 1 !important;
+  animation: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .contact-page .crayon-mask-path {
+    stroke-dashoffset: 0 !important;
+    opacity: 1 !important;
+    animation: none !important;
+  }
 }

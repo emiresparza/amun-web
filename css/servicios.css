@@ -38,12 +38,6 @@
 
 @media (min-width: 1000px) {
   .services-page .hero { height: calc(var(--u) * 365); }
-  .services-page .hero,
-  .services-page .cta { background-image: url('../assets/img/mockup-servicios-v2.jpg'); }
-  .services-page .hero::before { top: calc(var(--u) * 40); left: calc(var(--u) * 54); right: calc(var(--u) * 54); background-size: calc(var(--u) * 935) calc(var(--u) * 1458); background-position: calc(var(--u) * -54) calc(var(--u) * -40); }
-  .services-page .hero::after,
-  .services-page .cta::after { content: ""; position: absolute; z-index: 1; pointer-events: none; background: #fdfcf9; }
-  .services-page .hero::after { left: calc(var(--u) * 54); top: calc(var(--u) * 40); width: calc(var(--u) * 400); height: calc(var(--u) * 292); background: linear-gradient(to right,#fdfcf9 83%,transparent); -webkit-mask-image: linear-gradient(to bottom,#000 88%,transparent); mask-image: linear-gradient(to bottom,#000 88%,transparent); }
   .services-page .hero > .abs,
   .services-page .cta > .abs { z-index: 2; }
   .services-page .areas { height: calc(var(--u) * 480); }
@@ -62,8 +56,6 @@
   .services-page .paso-ico { width: 39px; height: 39px; }
   .services-page .paso-txt { color: #222; font-size: 15px; line-height: 1.35; }
   .services-page .cta { height: calc(var(--u) * 245); }
-  .services-page .cta::before { left: calc(var(--u) * 54); right: calc(var(--u) * 54); background-size: calc(var(--u) * 935) calc(var(--u) * 1458); background-position: calc(var(--u) * -54) calc(var(--u) * -1000); }
-  .services-page .cta::after { left: calc(var(--u) * 480); top: 0; width: calc(var(--u) * 395); height: 100%; background: linear-gradient(to right,transparent,#fdfcf9 6%); -webkit-mask-image: linear-gradient(to bottom,transparent,#000 7%,#000 92%,transparent); mask-image: linear-gradient(to bottom,transparent,#000 7%,#000 92%,transparent); }
   .services-page .cta .p { margin-top: 15px; }
   .services-page .cta .btn-row { gap: 12px; margin-top: 18px; }
   .services-page .faq { height: calc(var(--u) * 145); }
@@ -120,4 +112,145 @@
   .services-page .btn-row { flex-direction: column; align-items: stretch; }
   .services-page .btn-u { justify-content: space-between; font-size: 16px; }
   .services-page .pasos-m { grid-template-columns: 1fr 1fr; }
+}
+
+
+/* ═══════════ MULTICAPA SERVICIOS V2 ═══════════ */
+.services-page .hero,
+.services-page .cta {
+  position: relative;
+  overflow: hidden;
+  background-image: none !important;
+}
+.services-page .hero::before,
+.services-page .hero::after,
+.services-page .cta::before,
+.services-page .cta::after {
+  display: none !important;
+}
+
+/* Hero Head (3 capas: Fondo + Personaje + Crayón) */
+.services-page .servicios-hero__stage {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+}
+.services-page .hero-layer {
+  pointer-events: none;
+}
+.services-page .hero-layer--city {
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity .85s ease .08s, transform .85s ease .08s;
+}
+.services-page .hero-layer--portrait {
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity .9s cubic-bezier(.16,1,.3,1) .15s, transform .9s cubic-bezier(.16,1,.3,1) .15s;
+}
+.services-page .crayon-mask-path {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  opacity: 0;
+  will-change: stroke-dashoffset, opacity;
+}
+
+.js-ready .services-page .hero.is-visible .hero-layer--city { opacity: 1; transform: translateY(0); }
+.js-ready .services-page .hero.is-visible .hero-layer--portrait { opacity: 1; transform: translateY(0); }
+.js-ready .services-page .hero.is-visible .crayon-mask-path {
+  animation: drawCrayonServicios 3.2s ease .35s forwards;
+}
+
+@keyframes drawCrayonServicios {
+  0% { stroke-dashoffset: 1; opacity: 0; }
+  1% { opacity: 1; }
+  8% { stroke-dashoffset: 0.92; }
+  25% { stroke-dashoffset: 0.62; }
+  38% { stroke-dashoffset: 0.42; }
+  52% { stroke-dashoffset: 0.32; }
+  68% { stroke-dashoffset: 0.20; }
+  82% { stroke-dashoffset: 0.08; }
+  94% { stroke-dashoffset: 0.02; }
+  100% { stroke-dashoffset: 0; opacity: 1; }
+}
+
+.services-page .hero .hero-content {
+  position: relative;
+  z-index: 2;
+}
+
+/* CTA Toon (2 capas: Fondo + Personaje) */
+.services-page .servicios-cta-stage {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 50%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+}
+.services-page .cta-layer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: left center;
+}
+.services-page .cta-layer--char {
+  z-index: 1;
+}
+.services-page .cta .cta-content {
+  position: relative;
+  z-index: 2;
+}
+
+@media (max-width: 1199px) {
+  .services-page .servicios-hero__stage {
+    position: relative;
+    width: 100%;
+    height: 380px;
+    margin-bottom: 24px;
+  }
+  .services-page .servicios-cta-stage {
+    position: relative;
+    width: 100%;
+    height: 320px;
+    margin: 0 auto 24px;
+    max-width: 760px;
+  }
+  .services-page .cta-layer {
+    object-position: center;
+  }
+}
+@media (max-width: 600px) {
+  .services-page .servicios-hero__stage {
+    height: 320px;
+  }
+  .services-page .servicios-cta-stage {
+    height: 240px;
+  }
+}
+
+/* Fallback sin JS */
+html:not(.js-ready) .services-page .hero-layer--city,
+html:not(.js-ready) .services-page .hero-layer--portrait {
+  opacity: 1 !important;
+  transform: none !important;
+}
+html:not(.js-ready) .services-page .crayon-mask-path {
+  stroke-dashoffset: 0 !important;
+  opacity: 1 !important;
+  animation: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .services-page .crayon-mask-path {
+    stroke-dashoffset: 0 !important;
+    opacity: 1 !important;
+    animation: none !important;
+  }
 }

@@ -8,7 +8,7 @@ import os
 import sys
 from PIL import Image
 
-SOURCE_ROOT = '/home/nikka/Descargas/amun v2/assets/AMUN - ASSETS (a)'
+SOURCE_ROOT = '/home/nikka/Descargas/AMUN - ASSETS (a)/AMUN - ASSETS (a)'
 DEST_DIR = '/home/nikka/Proyectos/amun-web/assets/img'
 
 MAPPINGS = [
@@ -42,6 +42,10 @@ MAPPINGS = [
     ('3 - Nosotros/2 - Toon/Toon - Nosotros - 01 - Fondo (a).png', 'nosotros-toon-01-fondo.webp', 85, False),
     ('3 - Nosotros/2 - Toon/Toon - Nosotros - 01 - Personaje (a).png', 'nosotros-toon-01-personaje.webp', 88, False),
     ('3 - Nosotros/4 - Footer Paisaje/Footer - 01 - Paisaje Nosotros.png', 'nosotros-footer-paisaje.webp', 85, False),
+
+    # 3 - Nosotros Foto Media (2560x1440)
+    ('3 - Nosotros/3 - Foto Media/Foto - 01 - BG (a).png', 'nosotros-foto-01-bg.webp', 85, False),
+    ('3 - Nosotros/3 - Foto Media/Foto - 02 - Personaje (a).png', 'nosotros-foto-02-personaje.webp', 88, False),
 
     # 4 - Contacto Head
     ('4 - Contacto/1 - Head/Head - 01 - BG (a).png', 'contacto-head-01-bg.webp', 85, False),
