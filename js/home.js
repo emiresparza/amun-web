@@ -10,7 +10,7 @@
   function adjustHeroViewBox() {
     if (!stage) return;
     if (window.innerWidth <= 600) {
-      stage.setAttribute('viewBox', '450 0 2110 1440');
+      stage.setAttribute('viewBox', '900 0 1400 1440');
     } else if (window.innerWidth <= 999) {
       stage.setAttribute('viewBox', '250 0 2310 1440');
     } else {
@@ -44,6 +44,9 @@
     requestAnimationFrame(function () {
       requestAnimationFrame(function () {
         hero.classList.add('is-visible');
+        hero.querySelectorAll('.reveal').forEach(function (p) {
+          p.classList.add('is-visible');
+        });
       });
     });
   }
