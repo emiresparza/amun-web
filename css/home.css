@@ -393,9 +393,10 @@
     opacity:1;
   }
   .home-page .home-hero__content {
-    padding-top:300px;
-    padding-bottom:32px;
-    max-width:54%;
+    padding-top:340px;
+    padding-left:18px;
+    padding-bottom:28px;
+    max-width:58%;
     margin-left:0;
     margin-right:auto;
     text-align:left;
@@ -412,7 +413,7 @@
     z-index:6;
     top:55px;
     bottom:auto;
-    left:16px;
+    left:18px;
     right:auto;
     color:var(--home-rose);
     font-family:var(--font-script, 'Caveat', cursive) !important;
