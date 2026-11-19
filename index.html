@@ -12,7 +12,7 @@
   <link rel="stylesheet" href="css/variables.css">
   <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/components.css">
-  <link rel="stylesheet" href="css/home.css?v=4">
+  <link rel="stylesheet" href="css/home.css?v=5">
   <script>document.documentElement.classList.add('home-js');setTimeout(function(){if(!window.__homeReady)document.documentElement.classList.remove('home-js')},3000)</script>
   <link rel="stylesheet" href="css/site-chrome.css">
 </head>
@@ -43,8 +43,12 @@
       <div class="home-hero__sky" aria-hidden="true"></div>
       <svg class="home-hero__stage" viewBox="0 0 2560 1440" preserveAspectRatio="xMidYMax slice" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
         <defs>
+          <filter id="crayonRough" x="-5%" y="-5%" width="110%" height="110%">
+            <feTurbulence type="turbulence" baseFrequency="0.015 0.04" numOctaves="4" seed="3" result="noise"/>
+            <feDisplacementMap in="SourceGraphic" in2="noise" scale="18" xChannelSelector="R" yChannelSelector="G"/>
+          </filter>
           <mask id="heroCrayonMask" maskUnits="userSpaceOnUse" x="0" y="0" width="2560" height="1440">
-            <path class="crayon-mask-path"
+            <path class="crayon-mask-path" filter="url(#crayonRough)"
                   d="M 0,825 C 25.0,827.2 100.0,832.8 150,838 C 200.0,843.2 250.0,850.0 300,856 C 350.0,862.0 400.0,868.3 450,874 C 500.0,879.7 550.0,884.3 600,890 C 650.0,895.7 700.0,902.2 750,908 C 800.0,913.8 850.0,919.3 900,925 C 950.0,930.7 1000.0,936.2 1050,942 C 1100.0,947.8 1154.7,955.0 1200,960 C 1245.3,965.0 1285.3,969.0 1322,972 C 1358.7,975.0 1393.7,979.2 1420,978 C 1446.3,976.8 1475.0,978.0 1480,965 C 1485.0,952.0 1460.8,922.5 1450,900 C 1439.2,877.5 1428.3,855.0 1415,830 C 1401.7,805.0 1376.7,778.3 1370,750 C 1363.3,721.7 1369.2,688.3 1375,660 C 1380.8,631.7 1396.7,608.3 1405,580 C 1413.3,551.7 1409.2,513.3 1425,490 C 1440.8,466.7 1475.0,455.0 1500,440 C 1525.0,425.0 1551.7,425.0 1575,400 C 1598.3,375.0 1617.5,322.5 1640,290 C 1662.5,257.5 1690.0,217.5 1710,205 C 1730.0,192.5 1741.7,197.5 1760,215 C 1778.3,232.5 1800.8,265.8 1820,310 C 1839.2,354.2 1856.7,432.5 1875,480 C 1893.3,527.5 1910.8,562.5 1930,595 C 1949.2,627.5 1968.3,649.2 1990,675 C 2011.7,700.8 2041.7,715.8 2060,750 C 2078.3,784.2 2086.7,840.0 2100,880 C 2113.3,920.0 2123.3,960.0 2140,990 C 2156.7,1020.0 2176.7,1044.2 2200,1060 C 2223.3,1075.8 2250.0,1078.7 2280,1085 C 2310.0,1091.3 2348.3,1094.2 2380,1098 C 2411.7,1101.8 2440.0,1105.0 2470,1108 C 2500.0,1111.0 2545.0,1114.7 2560,1116"
                   fill="none"
                   stroke="#ffffff"
@@ -178,6 +182,6 @@
   </footer>
   <a class="back-to-top" href="#top" aria-label="Volver arriba"><span class="site-triangle site-triangle--up" aria-hidden="true"></span></a>
   <script src="js/main.js"></script>
-  <script src="js/home.js?v=4"></script>
+  <script src="js/home.js?v=5"></script>
 <script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a5c993320b76b9b5',t:'MTc5NTAzMjE2OQ=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a5c993320b76b9b5',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
 </html>

@@ -138,7 +138,7 @@
 .home-js .home-hero.is-visible .hero-layer--trees { opacity:1; transform:translateY(0); }
 .home-js .home-hero.is-visible .hero-layer--portrait { opacity:1; transform:translateY(0); }
 .home-js .home-hero.is-visible .crayon-mask-path {
-  animation: drawCrayonStroke 2.4s cubic-bezier(.25,.46,.45,.94) .4s forwards;
+  animation: drawCrayonStroke 3.2s ease .4s forwards;
 }
 
 @keyframes drawCrayonStroke {
@@ -146,8 +146,36 @@
     stroke-dashoffset: 1;
     opacity: 0;
   }
-  2% {
+  1% {
     opacity: 1;
+  }
+  /* Arranca lento — la mano apoya el crayón */
+  8% {
+    stroke-dashoffset: 0.92;
+  }
+  /* Toma velocidad en el tramo recto largo */
+  25% {
+    stroke-dashoffset: 0.62;
+  }
+  /* Cruza rápido la diagonal */
+  38% {
+    stroke-dashoffset: 0.42;
+  }
+  /* Frena al entrar en el bucle alrededor de Susana */
+  52% {
+    stroke-dashoffset: 0.32;
+  }
+  /* Curva lenta y deliberada rodeando la figura */
+  68% {
+    stroke-dashoffset: 0.20;
+  }
+  /* Sale del bucle — la mano acelera de nuevo */
+  82% {
+    stroke-dashoffset: 0.08;
+  }
+  /* Desacelera suavemente al soltar el crayón */
+  94% {
+    stroke-dashoffset: 0.02;
   }
   100% {
     stroke-dashoffset: 0;
