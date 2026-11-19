@@ -222,12 +222,10 @@
   grid-template-columns:42% 29% 25%; column-gap:2%; align-items:center;
 }
 .home-page .home-diagnosis__art {
-  position:absolute; z-index:1; left:calc((1160px - 100vw)/2); top:0;
-  width:43vw; height:100%; background-image:url('../assets/img/m-inicio-diag.webp'); background-repeat:no-repeat;
-  background-size:contain; background-position:left bottom;
-  -webkit-mask-image:linear-gradient(to right,black 83%,transparent);
-  mask-image:linear-gradient(to right,black 83%,transparent);
-  opacity:0; transform:translateY(16px); transition:opacity .85s ease,transform .85s ease;
+  position:relative; z-index:1; grid-column:1;
+  width:100%; height:100%; min-height:440px;
+  display:flex; align-items:flex-end; justify-content:flex-start;
+  pointer-events:none;
 }
 .home-page .home-diagnosis__copy { grid-column:2; padding:34px 0; }
 .home-page .home-diagnosis__copy .home-section-title { font-size:clamp(38px,3.1vw,45px); line-height:.98; }
@@ -438,15 +436,17 @@ html:not(.home-js) .hero-layer--trees,
 html:not(.home-js) .hero-layer--portrait,
 html:not(.home-js) .home-hero__note,
 html:not(.home-js) .art-reveal,
-html:not(.home-js) .home-diagnosis__drawing,
-html:not(.home-js) .home-diagnosis__illustration,
-html:not(.home-js) .home-about__drawing,
-html:not(.home-js) .home-about__photo {
+html:not(.home-js) .diagnosis-layer,
+html:not(.home-js) .home-diagnosis__note,
+html:not(.home-js) .about-layer,
+html:not(.home-js) .home-about__note {
   opacity: 1 !important;
   transform: none !important;
   clip-path: none !important;
 }
-html:not(.home-js) .crayon-mask-path {
+html:not(.home-js) .crayon-mask-path,
+html:not(.home-js) .diagnosis-crayon-path,
+html:not(.home-js) .about-crayon-path {
   stroke-dashoffset: 0 !important;
   opacity: 1 !important;
   animation: none !important;
@@ -458,23 +458,49 @@ html:not(.home-js) .crayon-mask-path {
 .home-js .home-page .home-quote.is-visible:hover { transform:translateY(-2px); }
 
 /* Diagnóstico y Sobre AMUN artes con dibujo progresivo */
-.home-page .home-diagnosis__art { position:relative; min-height:380px; background:none; overflow:hidden; }
-.home-page .home-diagnosis__drawing {
-  position:absolute; z-index:3; inset:0; width:100%; height:100%;
-  object-fit:contain; object-position:left bottom; pointer-events:none;
-  clip-path:inset(0 100% 0 0); opacity:0;
+.home-page .home-diagnosis__art {
+  background:none; -webkit-mask-image:none; mask-image:none;
 }
-.home-js .home-diagnosis__art.is-visible .home-diagnosis__drawing {
-  animation: drawClipCrayon 1.6s cubic-bezier(.25,.46,.45,.94) .25s forwards;
+.home-page .home-diagnosis__stage {
+  width:100%; height:100%; max-height:460px; display:block; overflow:visible;
+  pointer-events:none;
+}
+.home-page .diagnosis-layer {
+  pointer-events:none;
+}
+.home-page .diagnosis-layer--fondo {
+  opacity:0; transform:translateY(12px);
+  transition:opacity .85s ease, transform .85s ease;
+}
+.home-js .home-diagnosis__art.is-visible .diagnosis-layer--fondo {
+  opacity:1; transform:translateY(0);
+}
+.home-page .diagnosis-crayon-path {
+  fill:none;
+  stroke:#fff;
+  stroke-dasharray:1;
+  stroke-dashoffset:1;
+  opacity:0;
+  transition:none;
+}
+.home-js .home-diagnosis__art.is-visible .diagnosis-crayon-path {
+  opacity:1;
+  animation: drawCrayonDiagnosis 2.8s cubic-bezier(.22,.08,.24,1) .35s forwards;
 }
 
-.home-page .home-diagnosis__illustration {
-  position:absolute; z-index:2; inset:0; width:100%; height:100%;
-  object-fit:contain; object-position:left bottom; opacity:0; transform:translateY(12px);
-  transition:opacity .8s ease, transform .8s ease;
+@keyframes drawCrayonDiagnosis {
+  0% { stroke-dashoffset:1; }
+  22% { stroke-dashoffset:.76; }
+  55% { stroke-dashoffset:.38; }
+  82% { stroke-dashoffset:.12; }
+  100% { stroke-dashoffset:0; }
 }
-.home-js .home-diagnosis__art.is-visible .home-diagnosis__illustration { opacity:1; transform:translateY(0); }
-.home-page .home-diagnosis__note { position:absolute; z-index:4; top:18%; right:14%; margin:0; color:var(--home-rose); font-size:clamp(22px,2.5vw,34px); line-height:.88; text-align:center; transform:rotate(-10deg); }
+
+.home-page .home-diagnosis__note {
+  position:absolute; z-index:4; top:16%; right:8%; margin:0;
+  color:var(--home-rose); font-size:clamp(22px,2.5vw,34px); line-height:.88;
+  text-align:center; transform:rotate(-10deg); pointer-events:none;
+}
 
 .home-page .home-about__art {
   background:none; -webkit-mask-image:none; mask-image:none;
@@ -554,11 +580,12 @@ html:not(.home-js) .crayon-mask-path {
     scroll-behavior:auto !important; transition:none !important; animation:none !important;
   }
   .home-page .hero-layer, .home-page .home-hero__note,
-  .home-page .home-diagnosis__drawing, .home-page .home-diagnosis__illustration,
+  .home-page .diagnosis-layer, .home-page .home-diagnosis__note,
   .home-page .about-layer {
     opacity:1 !important; transform:none !important; clip-path:none !important;
   }
   .home-page .crayon-mask-path,
+  .home-page .diagnosis-crayon-path,
   .home-page .about-crayon-path {
     stroke-dashoffset:0 !important; opacity:1 !important; animation:none !important;
   }

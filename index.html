@@ -12,7 +12,7 @@
   <link rel="stylesheet" href="css/variables.css">
   <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/components.css">
-  <link rel="stylesheet" href="css/home.css?v=8">
+  <link rel="stylesheet" href="css/home.css?v=9">
   <script>document.documentElement.classList.add('home-js');setTimeout(function(){if(!window.__homeReady)document.documentElement.classList.remove('home-js')},3000)</script>
   <link rel="stylesheet" href="css/site-chrome.css">
 </head>
@@ -109,7 +109,29 @@
     <section class="home-diagnosis dotted" aria-labelledby="diagnostico-title">
       <div class="home-diagnosis__sky" aria-hidden="true"></div>
       <div class="home-container home-diagnosis__layout">
-        <div class="home-diagnosis__art art-reveal"><img class="home-diagnosis__drawing" src="assets/img/landing-toon-02.webp" alt="" aria-hidden="true" loading="lazy"><img class="home-diagnosis__illustration" src="assets/img/landing-toon-01.webp" alt="Susana atendiendo consultas de arquitectura" loading="lazy"><p class="home-diagnosis__note script-note-rose">Arquitectura<br>sin complicaciones</p></div>
+        <div class="home-diagnosis__art art-reveal">
+          <svg class="home-diagnosis__stage" viewBox="0 0 1672 941" preserveAspectRatio="xMidYMax meet" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <defs>
+              <filter id="crayonRoughDiagnosis" x="-5%" y="-5%" width="110%" height="110%">
+                <feTurbulence type="turbulence" baseFrequency="0.015 0.04" numOctaves="4" seed="4" result="noise"/>
+                <feDisplacementMap in="SourceGraphic" in2="noise" scale="14" xChannelSelector="R" yChannelSelector="G"/>
+              </filter>
+              <mask id="diagnosisCrayonMask" maskUnits="userSpaceOnUse" x="0" y="0" width="1672" height="941">
+                <path class="crayon-mask-path diagnosis-crayon-path" filter="url(#crayonRoughDiagnosis)"
+                      d="M -20,800 Q 0,800 40,805 Q 80,810 130,815 Q 180,820 240,825 Q 300,830 375,840 Q 450,850 525,862 Q 600,875 675,885 Q 750,895 825,900 Q 900,905 975,902 Q 1050,900 1100,890 Q 1150,880 1195,845 Q 1240,810 1265,765 Q 1290,720 1300,660 Q 1310,600 1305,540 Q 1300,480 1280,430 Q 1260,380 1225,345 Q 1190,310 1150,285 Q 1110,260 1070,237 Q 1030,215 1010,215 L 990,215"
+                      fill="none"
+                      stroke="#ffffff"
+                      stroke-width="210"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      pathLength="1" />
+              </mask>
+            </defs>
+            <image class="diagnosis-layer diagnosis-layer--fondo" href="assets/img/landing-toon-01-fondo.webp" x="0" y="0" width="1672" height="941" preserveAspectRatio="none" />
+            <image class="diagnosis-layer diagnosis-layer--crayon" href="assets/img/landing-toon-02-crayon.webp" x="0" y="0" width="1672" height="941" mask="url(#diagnosisCrayonMask)" preserveAspectRatio="none" />
+          </svg>
+          <p class="home-diagnosis__note script-note-rose">Arquitectura<br>sin complicaciones</p>
+        </div>
         <div class="home-diagnosis__copy">
           <p class="home-eyebrow reveal">Diagnóstico de tu caso</p>
           <h2 class="home-title home-section-title reveal" id="diagnostico-title">Entiende tu caso antes de tramitar</h2>
@@ -204,6 +226,6 @@
   </footer>
   <a class="back-to-top" href="#top" aria-label="Volver arriba"><span class="site-triangle site-triangle--up" aria-hidden="true"></span></a>
   <script src="js/main.js"></script>
-  <script src="js/home.js?v=8"></script>
+  <script src="js/home.js?v=9"></script>
 <script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a5c993320b76b9b5',t:'MTc5NTAzMjE2OQ=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a5c993320b76b9b5',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
 </html>
