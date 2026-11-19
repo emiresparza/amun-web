@@ -37,7 +37,7 @@
 .services-page .faq-question:focus-visible { outline: 3px solid var(--svc-rose); outline-offset: 3px; }
 
 @media (min-width: 1000px) {
-  .services-page .hero { height: calc(var(--u) * 365); }
+  .services-page .hero { height:auto !important; min-height:max(600px,56.25vw); max-height:90vh; aspect-ratio:16/9; }
   .services-page .hero > .abs,
   .services-page .cta > .abs { z-index: 2; }
   .services-page .areas { height: calc(var(--u) * 480); }

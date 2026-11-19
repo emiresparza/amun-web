@@ -63,7 +63,7 @@
 .contact-page .side-hours svg { width:24px; height:24px; color:#384D95; }
 
 @media (min-width:1200px) {
-  .contact-page .hero { height:calc(var(--u)*420); }
+  .contact-page .hero { height:auto !important; min-height:max(600px,56.25vw); max-height:90vh; aspect-ratio:16/9; padding-bottom:0; }
   .contact-page .hero::before { inset:calc(var(--u)*38) calc(var(--u)*100) 0; background-size:100% 100%; }
   .contact-page .hero::after { display: none !important; }
   .contact-page .hero > .abs { z-index:2; }

@@ -27,7 +27,7 @@
 .about-page .cta .p { margin-top:10px; }
 
 @media (min-width:1200px) {
-  .about-page .hero { height:calc(var(--u)*382); }
+  .about-page .hero { height:auto !important; min-height:max(600px,56.25vw); max-height:90vh; aspect-ratio:16/9; }
   .about-page .hero::before { top:calc(var(--u)*38); left:calc(var(--u)*51); right:calc(var(--u)*52); }
   .about-page .historia { height:calc(var(--u)*350); }
   .about-page .historia::before,
