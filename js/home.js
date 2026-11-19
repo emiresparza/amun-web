@@ -10,11 +10,14 @@
   function adjustHeroViewBox() {
     if (!stage) return;
     if (window.innerWidth <= 600) {
-      stage.setAttribute('viewBox', '0 0 2560 1440');
+      stage.setAttribute('viewBox', '520 -80 2050 1600');
+      stage.setAttribute('preserveAspectRatio', 'xMidYMax slice');
     } else if (window.innerWidth <= 999) {
       stage.setAttribute('viewBox', '250 0 2310 1440');
+      stage.setAttribute('preserveAspectRatio', 'xMidYMax slice');
     } else {
       stage.setAttribute('viewBox', '0 0 2560 1440');
+      stage.setAttribute('preserveAspectRatio', 'xMidYMax slice');
     }
   }
   window.addEventListener('resize', adjustHeroViewBox, { passive: true });
