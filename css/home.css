@@ -257,19 +257,15 @@
 .home-page .home-metric span { display:block; }
 
 /* Sobre AMUN */
-.home-page .home-about { min-height:390px; isolation:isolate; }
-.home-page .home-about__layout { position:relative; min-height:390px; display:grid; grid-template-columns:35% 40% 25%; align-items:center; gap:0; }
+.home-page .home-about { min-height:440px; isolation:isolate; }
+.home-page .home-about__layout { position:relative; min-height:440px; display:grid; grid-template-columns:35% 40% 25%; align-items:center; gap:0; }
 .home-page .home-about__copy { z-index:4; padding:35px 0; }
 .home-page .home-about__copy .home-section-title { font-size:clamp(36px,3.15vw,46px); line-height:.98; }
 .home-page .home-about__copy .home-body { margin:13px 0 20px; max-width:370px; }
 .home-page .home-about__copy .home-action { min-height:45px; font-size:15px; }
 .home-page .home-about__art {
-  position:absolute; z-index:2; top:0; left:35%; width:40%; height:100%;
-  background-image:url('../assets/img/bg-inicio-sobre.webp'); background-repeat:no-repeat;
-  background-size:auto 100%; background-position:center;
-  -webkit-mask-image:linear-gradient(to right,transparent,black 13%,black 87%,transparent);
-  mask-image:linear-gradient(to right,transparent,black 13%,black 87%,transparent);
-  opacity:0; transform:translateY(16px); transition:opacity .85s ease,transform .85s ease;
+  position:absolute; z-index:2; top:0; bottom:0; left:28%; width:48%; height:100%;
+  display:flex; align-items:flex-end; justify-content:center; pointer-events:none;
 }
 .home-page .home-quote { position:relative; z-index:4; grid-column:3; margin-left:12px; padding:22px 22px 19px; background:rgba(255,255,255,.91); border:1px solid rgba(56,77,149,.16); border-radius:3px; box-shadow:0 3px 10px rgba(56,77,149,.04); transition:transform .22s ease,box-shadow .22s ease; }
 .home-page .home-quote:hover { transform:translateY(-2px); box-shadow:0 6px 14px rgba(56,77,149,.09); }
@@ -480,46 +476,68 @@ html:not(.home-js) .crayon-mask-path {
 .home-js .home-diagnosis__art.is-visible .home-diagnosis__illustration { opacity:1; transform:translateY(0); }
 .home-page .home-diagnosis__note { position:absolute; z-index:4; top:18%; right:14%; margin:0; color:var(--home-rose); font-size:clamp(22px,2.5vw,34px); line-height:.88; text-align:center; transform:rotate(-10deg); }
 
-.home-page .home-about__art { background:none; -webkit-mask-image:none; mask-image:none; }
-.home-page .home-about__drawing {
-  position:absolute; z-index:1; left:-2%; top:16%; width:55%; height:auto; pointer-events:none;
-  clip-path:inset(0 100% 0 0); opacity:0;
+.home-page .home-about__art {
+  background:none; -webkit-mask-image:none; mask-image:none;
 }
-.home-js .home-about__art.is-visible .home-about__drawing {
-  animation: drawClipCrayon 1.6s cubic-bezier(.25,.46,.45,.94) .25s forwards;
+.home-page .home-about__stage {
+  width:100%; height:100%; max-height:440px; display:block; overflow:visible;
+  pointer-events:none;
 }
-
-@keyframes drawClipCrayon {
-  0% {
-    clip-path:inset(0 100% 0 0);
-    opacity:0;
-  }
-  3% {
-    opacity:1;
-  }
-  100% {
-    clip-path:inset(0 0% 0 0);
-    opacity:1;
-  }
+.home-page .about-layer {
+  pointer-events:none;
 }
-
-.home-page .home-about__photo {
-  position:absolute; z-index:2; left:0; bottom:0; width:92%; height:auto;
+.home-page .about-layer--fondo {
   opacity:0; transform:translateY(12px);
-  transition:opacity .8s ease, transform .8s ease;
+  transition:opacity .85s ease, transform .85s ease;
 }
-.home-js .home-about__art.is-visible .home-about__photo { opacity:1; transform:translateY(0); }
-.home-page .home-about__note { position:absolute; z-index:3; top:38%; right:5%; margin:0; font-size:clamp(23px,2.5vw,35px); line-height:.9; transform:rotate(-8deg); }
+.home-js .home-about__art.is-visible .about-layer--fondo {
+  opacity:1; transform:translateY(0);
+}
+.home-page .about-crayon-path {
+  fill:none;
+  stroke:#fff;
+  stroke-dasharray:1;
+  stroke-dashoffset:1;
+  opacity:0;
+  transition:none;
+}
+.home-js .home-about__art.is-visible .about-crayon-path {
+  opacity:1;
+  animation: drawCrayonAbout 2.8s cubic-bezier(.22,.08,.24,1) .35s forwards;
+}
+
+@keyframes drawCrayonAbout {
+  0% { stroke-dashoffset:1; }
+  22% { stroke-dashoffset:.76; }
+  55% { stroke-dashoffset:.38; }
+  82% { stroke-dashoffset:.12; }
+  100% { stroke-dashoffset:0; }
+}
+
+.home-page .home-about__note {
+  position:absolute; z-index:4; top:12%; right:4%; margin:0;
+  font-size:clamp(20px,2.2vw,30px); line-height:.92; transform:rotate(-8deg);
+  pointer-events:none;
+}
 
 @media (max-width:1160px) {
-  .home-page .home-about__drawing { left:8%; width:50%; }
+  .home-page .home-about__art { left:26%; width:50%; }
+  .home-page .home-about__note { top:8%; right:2%; font-size:22px; }
 }
 @media (max-width:999px) {
   .home-page .home-hero { min-height:max(700px,58vw); }
   .home-page .hero-layer { object-position:62% bottom; }
   .home-page .home-hero__note { top:18%; right:4%; }
   .home-page .home-diagnosis__note { right:8%; }
-  .home-page .home-about__note { top:28%; right:12%; }
+  .home-page .home-about__layout { min-height:480px; }
+  .home-page .home-about__art { left:25%; width:52%; }
+  .home-page .home-about__note { top:6%; right:2%; }
+}
+@media (max-width:820px) {
+  .home-page .home-about__layout { grid-template-columns:1fr 1fr; min-height:560px; align-items:start; padding-top:40px; }
+  .home-page .home-about__copy { grid-column:1; padding:0; }
+  .home-page .home-about__art { position:relative; left:auto; top:auto; bottom:auto; width:100%; height:320px; grid-column:1 / -1; margin:20px 0; }
+  .home-page .home-quote { grid-column:1 / -1; width:min(440px, 100%); justify-self:center; margin:0 0 35px; }
 }
 @media (max-width:600px) {
   .home-page .home-hero { min-height:640px; padding-bottom:200px; }
@@ -528,10 +546,8 @@ html:not(.home-js) .crayon-mask-path {
   .home-page .home-hero__note { top:auto; bottom:220px; left:auto; right:16px; font-size:20px; }
   .home-page .home-diagnosis__art { min-height:280px; width:calc(100% + 36px); margin-left:-18px; }
   .home-page .home-diagnosis__note { top:12%; right:8%; font-size:24px; }
-  .home-page .home-about__art { background:none; }
-  .home-page .home-about__drawing { left:-2%; width:55%; }
-  .home-page .home-about__photo { left:4%; width:85%; }
-  .home-page .home-about__note { right:4%; top:30%; font-size:25px; }
+  .home-page .home-about__art { width:calc(100% + 36px); margin-left:-18px; height:270px; margin-top:12px; margin-bottom:18px; }
+  .home-page .home-about__note { right:4%; top:4%; font-size:20px; }
 }
 @media (prefers-reduced-motion:reduce) {
   .home-page *, .home-page *::before, .home-page *::after {
@@ -539,10 +555,11 @@ html:not(.home-js) .crayon-mask-path {
   }
   .home-page .hero-layer, .home-page .home-hero__note,
   .home-page .home-diagnosis__drawing, .home-page .home-diagnosis__illustration,
-  .home-page .home-about__drawing, .home-page .home-about__photo {
+  .home-page .about-layer {
     opacity:1 !important; transform:none !important; clip-path:none !important;
   }
-  .home-page .crayon-mask-path {
+  .home-page .crayon-mask-path,
+  .home-page .about-crayon-path {
     stroke-dashoffset:0 !important; opacity:1 !important; animation:none !important;
   }
 }

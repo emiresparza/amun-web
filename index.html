@@ -12,7 +12,7 @@
   <link rel="stylesheet" href="css/variables.css">
   <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/components.css">
-  <link rel="stylesheet" href="css/home.css?v=7">
+  <link rel="stylesheet" href="css/home.css?v=8">
   <script>document.documentElement.classList.add('home-js');setTimeout(function(){if(!window.__homeReady)document.documentElement.classList.remove('home-js')},3000)</script>
   <link rel="stylesheet" href="css/site-chrome.css">
 </head>
@@ -153,7 +153,29 @@
           <p class="home-body reveal">Soy Susana, arquitecta, y creo que la buena arquitectura también se trata de escuchar, explicar y acompañar.</p>
           <a class="home-action home-action--outline reveal" href="nosotros.html">Conoce más sobre mí<span class="triangle" aria-hidden="true"></span></a>
         </div>
-        <div class="home-about__art art-reveal"><img class="home-about__drawing" src="assets/img/landing-drawing-soy-susana.png" alt="" aria-hidden="true" loading="lazy"><img class="home-about__photo" src="assets/img/landing-soy-susana.png" alt="Susana, arquitecta de AMUN" loading="lazy"><p class="home-about__note script-note">Proyectos reales,<br>personas reales</p></div>
+        <div class="home-about__art art-reveal">
+          <svg class="home-about__stage" viewBox="0 0 1672 941" preserveAspectRatio="xMidYMax meet" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <defs>
+              <filter id="crayonRoughAbout" x="-5%" y="-5%" width="110%" height="110%">
+                <feTurbulence type="turbulence" baseFrequency="0.015 0.04" numOctaves="4" seed="7" result="noise"/>
+                <feDisplacementMap in="SourceGraphic" in2="noise" scale="14" xChannelSelector="R" yChannelSelector="G"/>
+              </filter>
+              <mask id="aboutCrayonMask" maskUnits="userSpaceOnUse" x="0" y="0" width="1672" height="941">
+                <path class="crayon-mask-path about-crayon-path" filter="url(#crayonRoughAbout)"
+                      d="M 180,855 Q 302,822 345,835 Q 389,848 425,825 Q 462,803 469,762 Q 476,722 468,682 Q 461,642 484,598 Q 507,554 548,506 Q 590,459 619,413 Q 648,368 661,325 Q 674,282 688,237 Q 702,193 714,150 Q 727,108 773,76 Q 819,45 858,53 Q 898,61 930,89 Q 962,118 983,161 Q 1005,204 1018,245 Q 1032,287 1055,330 Q 1078,373 1122,417 Q 1166,461 1162,506 Q 1159,552 1156,600 Q 1154,648 1178,692 Q 1202,736 1243,753 Q 1285,770 1333,768 Q 1382,766 1427,774 Q 1472,782 1512,765 Q 1552,749 1580,742"
+                      fill="none"
+                      stroke="#ffffff"
+                      stroke-width="110"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      pathLength="1" />
+              </mask>
+            </defs>
+            <image class="about-layer about-layer--fondo" href="assets/img/landing-footer-01-fondo.webp" x="0" y="0" width="1672" height="941" preserveAspectRatio="none" />
+            <image class="about-layer about-layer--crayon" href="assets/img/landing-footer-02-crayon.webp" x="0" y="0" width="1672" height="941" mask="url(#aboutCrayonMask)" preserveAspectRatio="none" />
+          </svg>
+          <p class="home-about__note script-note">Proyectos reales,<br>personas reales</p>
+        </div>
         <blockquote class="home-quote reveal">
           <span class="home-quote__mark" aria-hidden="true">“</span>
           <p>Mi trabajo es traducir lo técnico a algo simple, para que tomes decisiones con confianza.</p>
@@ -182,6 +204,6 @@
   </footer>
   <a class="back-to-top" href="#top" aria-label="Volver arriba"><span class="site-triangle site-triangle--up" aria-hidden="true"></span></a>
   <script src="js/main.js"></script>
-  <script src="js/home.js?v=7"></script>
+  <script src="js/home.js?v=8"></script>
 <script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a5c993320b76b9b5',t:'MTc5NTAzMjE2OQ=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a5c993320b76b9b5',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
 </html>
