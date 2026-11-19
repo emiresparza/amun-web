@@ -372,42 +372,53 @@
   .home-page .home-section-lead { font-size:17px; }
   .home-page .home-body { font-size:17px; }
   .home-page .home-hero {
-    min-height:1040px;
-    padding-bottom:480px;
+    min-height:820px;
+    padding-bottom:0;
     position:relative;
     overflow:hidden;
     background-color:#fff;
   }
-  .home-page .home-hero__sky { background:radial-gradient(ellipse 70% 36% at 65% 71%,rgba(207,231,255,.66),transparent 85%); }
+  .home-page .home-hero__sky { display:none; }
   .home-page .home-hero__stage {
     position:absolute;
+    inset:0;
+    top:0;
     left:0;
     right:0;
     bottom:0;
-    top:auto;
     width:100%;
-    height:480px;
+    height:100%;
     z-index:1;
     pointer-events:none;
     opacity:1;
   }
-  .home-page .home-hero__content { padding-top:40px; padding-bottom:16px; position:relative; z-index:3; }
-  .home-page .home-hero__title { max-width:100%; font-size:clamp(38px,10vw,48px); line-height:.98; }
-  .home-page .home-hero__lead { max-width:100%; margin:16px 0 22px; font-size:16px; line-height:1.45; }
-  .home-page .home-hero__actions { width:100%; display:flex; flex-direction:column; gap:12px; }
-  .home-page .home-hero__actions .home-action { font-size:14px; min-height:48px; width:100%; justify-content:space-between; }
+  .home-page .home-hero__content {
+    padding-top:300px;
+    padding-bottom:32px;
+    max-width:54%;
+    margin-left:0;
+    margin-right:auto;
+    text-align:left;
+    position:relative;
+    z-index:5;
+  }
+  .home-page .home-hero__eyebrow { font-size:9.5px; letter-spacing:.06em; margin-bottom:6px; font-weight:700; }
+  .home-page .home-hero__title { max-width:100%; font-size:26px; line-height:1.02; }
+  .home-page .home-hero__lead { max-width:100%; font-size:12.5px; line-height:1.35; margin:10px 0 14px; }
+  .home-page .home-hero__actions { width:100%; display:flex; flex-direction:column; gap:8px; }
+  .home-page .home-hero__actions .home-action { font-size:11px; min-height:38px; padding:0 10px; width:100%; justify-content:space-between; }
   .home-page .home-hero__note {
     position:absolute;
-    z-index:10;
-    top:585px;
+    z-index:6;
+    top:55px;
     bottom:auto;
-    left:20px;
+    left:16px;
     right:auto;
     color:var(--home-rose);
     font-family:var(--font-script, 'Caveat', cursive) !important;
     font-style:normal;
     font-weight:700;
-    font-size:26px;
+    font-size:22px;
     line-height:1.05;
     text-shadow:0 0 10px #fff, 0 0 4px #fff;
     transform:rotate(-6deg);

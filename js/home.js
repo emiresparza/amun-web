@@ -10,7 +10,7 @@
   function adjustHeroViewBox() {
     if (!stage) return;
     if (window.innerWidth <= 600) {
-      stage.setAttribute('viewBox', '900 0 1400 1440');
+      stage.setAttribute('viewBox', '0 0 2560 1440');
     } else if (window.innerWidth <= 999) {
       stage.setAttribute('viewBox', '250 0 2310 1440');
     } else {
