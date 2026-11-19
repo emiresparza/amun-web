@@ -3,7 +3,7 @@
 Archivo de control y recuperación de estado para la integración de assets multicapa en `amunarquitectura.cl`.
 Si la sesión se interrumpe, se puede retomar exactamente desde el paso pendiente.
 
-Última actualización: 2026-11-18 22:38 (Hora local)
+Última actualización: 2026-11-18 22:42 (Hora local) — **COMPLETADO AL 100%**
 
 ---
 
@@ -26,7 +26,7 @@ Si la sesión se interrumpe, se puede retomar exactamente desde el paso pendient
   - [x] Hero Head: Escenario SVG unificado de 4 capas con máscara y animación del trazo rosa.
   - [x] CSS (`css/contacto.css`): Estilos para el escenario SVG del Head y animación.
   - [x] Mantener formulario y sidebar de WhatsApp completamente intactos.
-  - [x] Verificación local de `contacto.html` en Chrome DevTools.
+  - [x] Verificación local de `contacto.html` en Chrome DevTools y corrección de artefacto `::after` antiguo.
 
 - [x] **Fase 4: Integración en Servicios (`servicios.html`)**
   - [x] Hero Head: Escenario SVG unificado de 3 capas con máscara y animación del trazo rosa.
@@ -35,10 +35,10 @@ Si la sesión se interrumpe, se puede retomar exactamente desde el paso pendient
   - [x] CSS (`css/servicios.css`): Estilos del escenario SVG y animación.
   - [x] Verificación local de `servicios.html` en Chrome DevTools.
 
-- [ ] **Fase 5: Sincronización, Git y Despliegue Oficial en Producción**
+- [x] **Fase 5: Sincronización, Git y Despliegue Oficial en Producción**
   - [x] Actualizar versionado de caché (`?v=6`) en las 3 páginas interiores.
   - [x] Confirmar códigos HTTP 200 en todas las rutas locales y assets.
-  - [ ] Git commit descriptivo y push a ramas `main` y `master` de `jeria88/amun-web`.
-  - [ ] Despliegue con `wrangler pages deploy` hacia `amun-arquitectura` (Cloudflare Pages).
-  - [ ] Verificación en vivo en `https://amunarquitectura.cl/` (las 4 páginas).
-  - [ ] Registro final en la bitácora del proyecto.
+  - [x] Git commit descriptivo y push a ramas `main` y `master` de `jeria88/amun-web`.
+  - [x] Despliegue con `wrangler pages deploy` hacia `amun-arquitectura` (Cloudflare Pages: `https://41d20500.amun-arquitectura.pages.dev`).
+  - [x] Verificación en vivo en `https://amunarquitectura.cl/` (todas las rutas responden HTTP 200).
+  - [x] Registro final en la bitácora del proyecto.
