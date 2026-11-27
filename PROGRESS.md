@@ -84,3 +84,4 @@ Servidor local: `python3 -m http.server 8765 --bind 127.0.0.1` (desde `amun-web/
 - Confirmar que contacto@amunarquitectura.cl recibe correo (MX Google; no probado).
 - Recepción real de casos/adjuntos = backend aparte, a cotizar.
 - 2026-11-27 ajuste: cuadro «¿Tu situación es diferente…?» → fondo blanco + sombra (home.css?v=19)
+- [x] Ajuste cuadro desplegado: commit 5aa9dd3, deploy e40e9529; producción sirve home.css?v=19 con la sombra.
