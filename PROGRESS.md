@@ -83,3 +83,4 @@ Servidor local: `python3 -m http.server 8765 --bind 127.0.0.1` (desde `amun-web/
 - Foto profesional real de Susana para «Detrás de Amun» (la actual parece no ser ella — inferido).
 - Confirmar que contacto@amunarquitectura.cl recibe correo (MX Google; no probado).
 - Recepción real de casos/adjuntos = backend aparte, a cotizar.
+- 2026-11-27 ajuste: cuadro «¿Tu situación es diferente…?» → fondo blanco + sombra (home.css?v=19)
