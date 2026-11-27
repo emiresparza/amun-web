@@ -72,3 +72,14 @@ Servidor local: `python3 -m http.server 8765 --bind 127.0.0.1` (desde `amun-web/
 - Móvil (iframe 390px; resize de ventana no achica viewport): index OK sin desborde; servicios OK (trámites 1 col, proceso 2x2, flujo, FAQ).
 - FIX móvil angosto: título hero min(32px,8.2vw). Contacto desktop/móvil y menú hamburguesa (6 ítems) OK.
 - [x] Verificación visual desktop y móvil completa (320/390/1468px). Sin errores de consola.
+- [x] Commit 13b1580 + push a main y master
+- [x] Deploy `wrangler pages deploy` → https://c118b509.amun-arquitectura.pages.dev ; amunarquitectura.cl: 5 rutas 200 y HTML igual al local (asesoria solo difiere por la ofuscación de email de Cloudflare).
+- [x] Bitácora port-arq
+
+### Pendientes de la clienta (vía Emir)
+- Cifras, logos, testimonios, mapa de comunas (sección «Amun en cifras» no construida a propósito).
+- Las 3 tarifas tienen la misma descripción (contradice el título de las 2 primeras).
+- «Planos existentes … (solicítalo en el SII)»: probablemente es la DOM.
+- Foto profesional real de Susana para «Detrás de Amun» (la actual parece no ser ella — inferido).
+- Confirmar que contacto@amunarquitectura.cl recibe correo (MX Google; no probado).
+- Recepción real de casos/adjuntos = backend aparte, a cotizar.
