@@ -42,3 +42,33 @@ Si la sesión se interrumpe, se puede retomar exactamente desde el paso pendient
   - [x] Despliegue con `wrangler pages deploy` hacia `amun-arquitectura` (Cloudflare Pages: `https://41d20500.amun-arquitectura.pages.dev`).
   - [x] Verificación en vivo en `https://amunarquitectura.cl/` (todas las rutas responden HTTP 200).
   - [x] Registro final en la bitácora del proyecto.
+
+---
+
+## Revisión de la clienta (pptx `Descargas/revision de pagina web.pptx`) — 2026-11-27
+
+Plan: `~/.claude/plans/home-nikka-proyectos-amun-web-flickering-creek-of-bae94ebc-1218-428c-b544-9a74f49eb811.md`
+Servidor local: `python3 -m http.server 8765 --bind 127.0.0.1` (desde `amun-web/`).
+
+- [x] Etapa 1 — menú (6 ítems) + barra 100px + botón WhatsApp (`site-chrome.css?v=2`, 4 páginas)
+- [x] Etapa 2 — Inicio: hero, «¿Cuál es tu problema?» (6 tarjetas), «Analicemos», quitada «Sobre Amun» (`home.css?v=17`)
+- [x] Etapa 3 — Servicios: hero, «¿Qué tramitamos?» (10), proceso grande, esquema permiso→recepción, FAQ 10+13 (`flow.css`)
+- [x] Etapa 4 — Quiénes somos: 5 secciones nuevas (`flow.css`)
+- [x] Etapa 5 — `asesoria.html` nueva (`asesoria.css`, `js/asesoria.js`)
+- [x] Validación estructural: etiquetas y anclas OK en las 5 páginas
+- [ ] Verificación visual desktop (~1600px) — index / servicios / nosotros / contacto / asesoria
+- [ ] Verificación visual móvil (390px) — idem
+- [ ] Correcciones visuales encontradas
+- [ ] Commit + push `jeria88/amun-web`
+- [ ] Deploy wrangler `amun-arquitectura` rama main + curl 200 en 5 rutas
+- [ ] Bitácora `bitacora_port_arq.md`
+
+### Log de verificación
+- Desktop index: OK (hero, situaciones 3x2, Analicemos). Solapamiento texto/foto del hero es preexistente (igual en vivo). Título de pestaña actualizado.
+- Desktop servicios: hero OK; trámites pasado a 5 columnas; FIX conflicto de clase .etapas (renombrada a .permiso-flujo); título proceso ensanchado a 380px. flow.css?v=3.
+- Desktop nosotros: 5 secciones OK; foto Detrás de Amun agrandada (1.45fr).
+- Desktop asesoria: hero, incluye, valores, 6 pasos (3+3), documentos+Importante, formulario OK. Prueba JS: mensaje WhatsApp arma los 11 campos rellenados.
+- [x] Verificación desktop completa (contacto pendiente de mirada rápida: solo cambió menú)
+- Móvil (iframe 390px; resize de ventana no achica viewport): index OK sin desborde; servicios OK (trámites 1 col, proceso 2x2, flujo, FAQ).
+- FIX móvil angosto: título hero min(32px,8.2vw). Contacto desktop/móvil y menú hamburguesa (6 ítems) OK.
+- [x] Verificación visual desktop y móvil completa (320/390/1468px). Sin errores de consola.

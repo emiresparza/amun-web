@@ -254,3 +254,8 @@ html:not(.js-ready) .services-page .crayon-mask-path {
     animation: none !important;
   }
 }
+
+/* Revisión 2026-11: titular largo del hero */
+.services-page .hero .h.hero-h--long { font-size: clamp(38px,3.5vw,54px); line-height: .98; }
+@media (max-width: 1199px) { .services-page .hero .h.hero-h--long { font-size: clamp(34px,5.4vw,48px); } }
+@media (max-width: 600px) { .services-page .hero .h.hero-h--long { font-size: 34px !important; } }

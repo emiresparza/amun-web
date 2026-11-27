@@ -1,0 +1,138 @@
+/* Secciones en flujo normal (revisión 2026-11): no usan el sistema de coordenadas .rep/.abs.
+   Compartido por servicios, nosotros y asesoria. */
+.flow { --f-blue:#384D95; --f-rose:#E63E88; --f-ink:#111; --f-body:rgba(0,0,0,.76); position:relative; padding:72px 0; background:#fff; color:var(--f-ink); }
+.flow--sky { background:#EAF5FF; }
+.flow--cream { background:#FAF9F5; }
+.flow--blue { background:var(--f-blue); color:#fff; }
+.flow__inner { width:min(1160px,calc(100% - 56px)); margin:0 auto; }
+.flow__eyebrow { display:block; margin-bottom:10px; color:var(--f-rose); font:700 14px/1.25 'DM Sans',Arial,sans-serif; letter-spacing:.08em; text-transform:uppercase; }
+.flow--blue .flow__eyebrow { color:#FFB3D3; }
+.flow__title { font:700 clamp(36px,3.6vw,52px)/1 'League Spartan',Arial,sans-serif; letter-spacing:-.035em; }
+.flow__lead { margin-top:14px; max-width:640px; color:var(--f-body); font:400 18px/1.45 'DM Sans',Arial,sans-serif; }
+.flow--blue .flow__lead { color:rgba(255,255,255,.88); }
+.flow p { font-family:'DM Sans',Arial,sans-serif; }
+.flow .btn-u { width:auto; min-height:50px; height:auto; padding:11px 18px; gap:18px; border-radius:6px; font:600 16px/1.2 'DM Sans',Arial,sans-serif; }
+
+/* ¿Qué tramitamos? */
+.tramites__grid { display:grid; grid-template-columns:repeat(5,1fr); gap:16px; margin-top:34px; }
+@media (max-width:1199px) { .tramites__grid { grid-template-columns:repeat(3,1fr); } }
+@media (max-width:999px) { .tramites__grid { grid-template-columns:repeat(2,1fr); } }
+.tramite { padding:20px 18px 22px; border:1px solid #E4E5E8; border-radius:12px; background:#fff; transition:transform .2s, box-shadow .2s, border-color .2s; scroll-margin-top:120px; }
+.tramite:hover, .tramite:target { transform:translateY(-3px); border-color:var(--f-rose); box-shadow:0 8px 20px rgba(56,77,149,.1); }
+.tramite__top { display:flex; align-items:center; gap:16px; margin-bottom:14px; }
+.tramite__num { color:var(--f-rose); font:700 16px/1 'League Spartan',Arial,sans-serif; }
+.tramite__ico { width:34px; height:34px; fill:none; stroke:#000; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
+.tramite h3 { margin-bottom:10px; font:700 21px/1.05 'League Spartan',Arial,sans-serif; letter-spacing:-.025em; }
+.tramite p { color:var(--f-body); font-size:15px; line-height:1.45; }
+.tramites__cta { margin-top:30px; }
+
+/* Proceso (4 pasos, más grande) */
+.proceso-v2 { background:#EAF5FF; }
+.proceso-v2__inner { display:grid; grid-template-columns:380px 1fr; gap:40px; align-items:center; }
+.pasos { display:grid; grid-template-columns:repeat(4,1fr); gap:18px; list-style:none; counter-reset:none; }
+.paso { position:relative; display:flex; flex-direction:column; align-items:center; text-align:center; gap:12px; }
+.paso + .paso::before { content:""; position:absolute; top:58px; left:-22%; width:26%; height:2px; background:var(--f-rose); }
+.paso__num { display:grid; place-items:center; width:30px; height:30px; border-radius:50%; background:#000; color:#fff; font:700 15px/1 'League Spartan',Arial,sans-serif; }
+.paso__ico { width:58px; height:58px; fill:none; stroke:#000; stroke-width:1.6; stroke-linecap:round; stroke-linejoin:round; }
+.paso__txt { font:500 19px/1.3 'DM Sans',Arial,sans-serif; color:#222; }
+
+/* Del permiso a la recepción definitiva */
+.etapas__inner { display:grid; grid-template-columns:1fr minmax(320px,420px); gap:56px; align-items:start; }
+.etapas__def { margin-top:26px; padding:20px 22px; border-left:4px solid var(--f-blue); border-radius:0 10px 10px 0; background:#EEF2FB; }
+.etapas__def--green { border-color:#1E9E6A; background:#E7F6EF; }
+.etapas__def h3 { margin-bottom:8px; font:700 21px/1.1 'League Spartan',Arial,sans-serif; }
+.etapas__def p { color:var(--f-body); font-size:16px; line-height:1.5; }
+.flujo { list-style:none; display:flex; flex-direction:column; align-items:stretch; }
+.flujo__step { position:relative; padding:14px 18px; text-align:center; font-family:'DM Sans',Arial,sans-serif; }
+.flujo__step + .flujo__step { margin-top:26px; }
+.flujo__step + .flujo__step::before { content:"↓"; position:absolute; top:-24px; left:50%; transform:translateX(-50%); color:#555; font-size:18px; line-height:20px; }
+.flujo__step strong { display:block; font:700 17px/1.2 'League Spartan',Arial,sans-serif; text-transform:uppercase; letter-spacing:.01em; }
+.flujo__step span { display:block; margin-top:4px; color:#555; font-size:14px; line-height:1.35; }
+.flujo__step--n, .flujo__step--ok { border-radius:10px; background:#E3ECFB; }
+.flujo__step--n2, .flujo__step--ok2 { border-radius:10px; background:#DDF3E8; }
+.flujo__step--ok, .flujo__step--ok2 { box-shadow:inset 0 0 0 2px currentColor; }
+.flujo__step--ok { color:var(--f-blue); }
+.flujo__step--ok2 { color:#1E7A55; }
+.flujo__step--ok span, .flujo__step--ok2 span { color:#444; }
+.flujo__step--s { padding:4px 18px; }
+.flujo__step--s strong { font:500 14px/1.3 'DM Sans',Arial,sans-serif; text-transform:none; color:#444; }
+.flujo__step--q { border:1px dashed #C9CDD6; border-radius:10px; background:#fff; }
+
+/* FAQ en dos grupos */
+.faq-groups { display:grid; grid-template-columns:1fr 1fr; gap:48px; margin-top:34px; align-items:start; }
+.faq-group__title { margin-bottom:8px; padding-bottom:10px; border-bottom:2px solid var(--f-rose); font:700 24px/1.1 'League Spartan',Arial,sans-serif; }
+.faq-v2 .faq-question { height:auto; padding:16px 0; gap:14px; font:500 16px/1.35 'DM Sans',Arial,sans-serif; color:#111; cursor:pointer; }
+.faq-v2 .faq-answer { padding:0 0 16px; color:var(--f-body); font-size:15px; line-height:1.55; }
+.faq-v2 .faq-answer ul { margin:8px 0 0 18px; list-style:disc; }
+.faq-v2 .faq-answer li { margin-bottom:4px; }
+
+@media (max-width:999px) {
+  .flow { padding:52px 0; }
+  .flow__inner { width:calc(100% - 40px); }
+  .proceso-v2__inner, .etapas__inner, .faq-groups { grid-template-columns:1fr; gap:30px; }
+  .pasos { grid-template-columns:1fr 1fr; gap:26px 18px; }
+  .paso + .paso::before { display:none; }
+}
+@media (max-width:600px) {
+  .flow { padding:40px 0; }
+  .flow__inner { width:calc(100% - 36px); }
+  .flow__title { font-size:36px; }
+  .tramites__grid { grid-template-columns:1fr; }
+  .paso__ico { width:46px; height:46px; }
+  .paso__txt { font-size:16px; }
+}
+
+/* ── Quiénes somos (nosotros.html) ── */
+.quienes__inner, .detras__inner { display:grid; grid-template-columns:1fr 1fr; gap:56px; align-items:center; }
+.quienes__art { position:relative; aspect-ratio:1420/1108; }
+.quienes__art img, .detras__photo img { position:absolute; inset:0; width:100%; height:100%; object-fit:contain; }
+.quienes__quote { margin-top:18px; color:var(--f-blue); font:600 22px/1.3 'DM Sans',Arial,sans-serif; font-style:italic; }
+.detras__inner { grid-template-columns:1.45fr 1fr; gap:40px; }
+.detras__fig { margin:0; }
+.detras__photo { position:relative; aspect-ratio:16/9; }
+.detras__chips { display:flex; flex-wrap:wrap; justify-content:center; gap:8px; margin-top:14px; }
+.detras__chips span { padding:7px 12px; border-radius:999px; background:var(--f-rose); color:#fff; font:600 13.5px/1.2 'DM Sans',Arial,sans-serif; }
+.detras__role { margin:8px 0 16px; color:var(--f-rose); font:600 16px/1.3 'DM Sans',Arial,sans-serif; }
+.detras__copy p:not(.detras__role):not(.detras__tagline) { color:var(--f-body); font-size:16.5px; line-height:1.55; }
+.detras__copy p + p { margin-top:12px; }
+.detras__tagline { margin-top:18px !important; padding-left:14px; border-left:3px solid var(--f-rose); font:700 20px/1.25 'League Spartan',Arial,sans-serif; color:var(--f-blue); }
+.porque__inner { display:grid; grid-template-columns:1.3fr 1fr; gap:56px; align-items:center; }
+.porque__quote { margin:0; font:700 clamp(28px,2.8vw,40px)/1.12 'League Spartan',Arial,sans-serif; letter-spacing:-.02em; color:#fff; }
+.porque__quote::before { content:"“"; display:block; height:44px; color:#FFB3D3; font-size:90px; line-height:1; }
+.linea { position:relative; display:grid; grid-template-columns:repeat(5,1fr); gap:20px; margin-top:44px; list-style:none; }
+.linea::before { content:""; position:absolute; top:34px; left:10%; right:10%; height:6px; border-radius:3px; background:linear-gradient(90deg,#CFE7FF,#384D95); }
+.linea__step { position:relative; display:flex; flex-direction:column; align-items:center; text-align:center; }
+.linea__node { display:grid; place-items:center; width:74px; height:74px; border-radius:50%; background:#fff; border:3px solid var(--f-blue); }
+.linea__step:nth-child(1) .linea__node { border-color:#9FC6EE; }
+.linea__step:nth-child(2) .linea__node { border-color:#7C9BD6; }
+.linea__step:nth-child(3) .linea__node { border-color:#5E7CC0; }
+.linea__step:nth-child(5) .linea__node { background:var(--f-blue); }
+.linea__step:nth-child(5) .linea__node svg { stroke:#fff; }
+.linea__node svg { width:34px; height:34px; fill:none; stroke:var(--f-blue); stroke-width:1.7; stroke-linecap:round; stroke-linejoin:round; }
+.linea__num { margin-top:12px; color:var(--f-rose); font:700 15px/1 'League Spartan',Arial,sans-serif; }
+.linea__step h3 { margin:6px 0 8px; font:700 19px/1.1 'League Spartan',Arial,sans-serif; }
+.linea__step p { color:var(--f-body); font-size:14.5px; line-height:1.45; }
+.como__cta { margin-top:36px; text-align:center; }
+.mueve__grid { display:grid; grid-template-columns:repeat(4,1fr); gap:18px; margin-top:32px; }
+.principio { padding:22px; border-radius:12px; background:#fff; }
+.principio__num { color:var(--f-rose); font:700 15px/1 'League Spartan',Arial,sans-serif; }
+.principio h3 { margin:8px 0 10px; font:700 23px/1.05 'League Spartan',Arial,sans-serif; color:var(--f-blue); }
+.principio p { color:var(--f-body); font-size:15px; line-height:1.5; }
+@media (max-width:999px) {
+  .quienes__inner, .detras__inner, .porque__inner { grid-template-columns:1fr; gap:28px; }
+  .quienes__art { max-width:520px; }
+  .linea { grid-template-columns:1fr; gap:22px; }
+  .linea::before { top:10px; bottom:10px; left:36px; right:auto; width:6px; height:auto; background:linear-gradient(180deg,#CFE7FF,#384D95); }
+  .linea__step { display:grid; grid-template-columns:74px 1fr; column-gap:18px; text-align:left; align-items:start; }
+  .linea__node { grid-row:1 / span 3; }
+  .linea__num { margin-top:6px; }
+  .mueve__grid { grid-template-columns:1fr 1fr; }
+}
+@media (max-width:600px) {
+  .linea__step { grid-template-columns:60px 1fr; column-gap:14px; }
+  .linea__node { width:60px; height:60px; }
+  .linea::before { left:29px; }
+  .linea__node svg { width:28px; height:28px; }
+  .mueve__grid { grid-template-columns:1fr; }
+  .quienes__quote { font-size:19px; }
+}

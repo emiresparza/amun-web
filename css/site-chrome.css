@@ -1,11 +1,11 @@
 /* Navegación y pie compartidos por las cuatro páginas. */
-.site-header { position:relative; z-index:50; height:76px; color:#fff; background:#384D95; border-radius:0 0 10px 10px; }
+.site-header { position:relative; z-index:50; height:100px; color:#fff; background:#384D95; border-radius:0 0 10px 10px; }
 body:not(.home-page) .site-header { position:absolute; top:0; left:0; right:0; }
-.site-header__inner, .site-footer__inner { width:min(1160px,calc(100% - 56px)); height:100%; margin:auto; display:flex; align-items:center; justify-content:space-between; gap:30px; }
+.site-header__inner, .site-footer__inner { width:min(1320px,calc(100% - 56px)); height:100%; margin:auto; display:flex; align-items:center; justify-content:space-between; gap:30px; }
 .site-brand { position:static; display:inline-flex; flex-direction:column; align-items:center; flex:none; width:max-content; color:#fff; text-decoration:none; line-height:1; }
 .site-brand__name { font:800 38px/.82 'League Spartan',Arial,sans-serif; letter-spacing:-.045em; }
 .site-brand__sub { display:block; width:100%; margin-top:6px; text-align:center; font:500 8px/1 'DM Sans',Arial,sans-serif; letter-spacing:.32em; padding-left:.32em; }
-.site-header__nav, .site-footer__nav { display:flex; align-items:center; gap:clamp(20px,3vw,45px); }
+.site-header__nav, .site-footer__nav { display:flex; align-items:center; gap:clamp(16px,1.9vw,34px); }
 .site-nav-link, .site-footer__link { position:relative; color:#fff; font:600 14px/1.2 'DM Sans',Arial,sans-serif; text-transform:uppercase; text-decoration:none; white-space:nowrap; }
 .site-nav-link { padding:16px 2px; }
 .site-nav-link::after { content:""; position:absolute; left:50%; bottom:4px; width:5px; height:5px; border-radius:50%; background:#E63E88; opacity:0; transform:translateX(-50%) scale(.5); transition:opacity .2s,transform .2s; }
@@ -15,6 +15,8 @@ body:not(.home-page) .site-header { position:absolute; top:0; left:0; right:0; }
 .site-arrow-circle { display:grid; place-items:center; width:32px; height:32px; border:1.5px solid rgba(255,255,255,.8); border-radius:50%; flex:none; }
 .site-triangle { display:block; width:10px; height:12px; background:currentColor; clip-path:polygon(0 0,100% 50%,0 100%); }
 .site-triangle--up { transform:rotate(-90deg); }
+.site-arrow-circle--wa { border:0; }
+.site-wa-icon { width:28px; height:28px; display:block; }
 .site-header__hamburger, .site-mobile-menu { display:none; }
 .site-footer { position:relative; min-height:108px; color:#fff; background:#384D95; border-radius:10px 10px 0 0; }
 .site-footer__inner { min-height:108px; }
@@ -28,6 +30,12 @@ body:not(.home-page) .site-header { position:absolute; top:0; left:0; right:0; }
 .back-to-top:hover { background:#E63E88; transform:translateY(-2px); }
 .site-header a:focus-visible, .site-header button:focus-visible, .site-footer a:focus-visible, .back-to-top:focus-visible { outline:3px solid #E63E88; outline-offset:3px; }
 html { scroll-behavior:smooth; }
+@media (min-width:1000px) and (max-width:1279px) {
+  .site-header__inner { gap:18px; }
+  .site-header__nav { gap:14px; }
+  .site-nav-link { font-size:12.5px; }
+  .site-cta { font-size:12px; gap:8px; padding-left:12px; }
+}
 @media (max-width:999px) {
   .site-header, body:not(.home-page) .site-header { position:sticky; top:0; left:auto; right:auto; height:70px; }
   .site-header__inner { width:calc(100% - 40px); }
