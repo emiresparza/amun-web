@@ -49,4 +49,19 @@ Rama local: `design/homepage-final-refinement` (creada desde `chore/repository-c
 
 ## 3. P03 — Sección de asesoría online
 
+- **Estado:** Completado y verificado visualmente (1920px, 1440px, 1280px, 1024px, 768px, 390px)
+- **Correcciones implementadas:**
+  - **Aumento del asset ilustrado (`.home-diagnosis__art` / `.home-diagnosis__stage`):** Expandido desde el borde izquierdo del viewport (`margin-left: calc((1160px - 100vw)/2)`, `width: min(calc(100% + (100vw - 1160px)/2), 43vw, 780px)`, `preserveAspectRatio="xMinYMax meet"`, `aspect-ratio: 1672 / 941`), alcanzando ~41–43% del ancho desktop sin deformación ni recortes, conservando la figura humana, edificios, vegetación y la animación progresiva del trazo magenta.
+  - **Reposicionamiento de `"Arquitectura sin complicaciones"` (`.home-diagnosis__note`):** Al ajustar `.home-diagnosis__art` al `aspect-ratio` exacto del SVG (`align-self: end; height: auto`), el texto manuscrito quedó anclado en `top: 4%; left: 54%` sobre la zona superior derecha junto a la cabeza del personaje y el arco magenta, manteniendo consistencia en todas las resoluciones.
+  - **Simplificación del contenido central:** Eliminado el bloque introductorio `"¿No sabes por dónde empezar?"`, su línea vertical magenta y las reglas CSS asociadas (`.home-diagnosis__kicker`) exclusivamente en `index.html`.
+  - **Jerarquía tipográfica:** Agregadas etiquetas `<strong>` selectivas en **situación actual**, **requisitos que aplican** y **próximos pasos** dentro del párrafo de `"Analicemos"`.
+  - **Tarjeta de precio (`.home-price`):** Aumentado tamaño y presencia de la etiqueta `"Valor desde"` (`padding: 9px 24px`, `font-size: 17px`, `font-weight: 700`), ajustada proporción de `$50.000 + IVA` (`clamp(34px, 2.9vw, 42px)`) para mantenerlo como elemento dominante, y refinados espaciados/CTA en 1024px. Conservados todos los ítems, precio, borde magenta, funcionalidad del botón, indicadores inferiores y footer.
+- **Archivos modificados:** `index.html`, `css/home.css` (versionado a `?v=22`)
+- **Commit P02:** `69b30c7`
+- **Verificación:** 0 errores en consola, 0 desbordamientos horizontales en 6 viewports. Capturas en `scratch/p03/`.
+
+---
+
+## 4. P04 — Control de calidad integral
+
 - **Estado:** En progreso...
