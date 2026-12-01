@@ -64,8 +64,6 @@
 
 @media (min-width:1200px) {
   .contact-page .hero { height:auto !important; min-height:max(600px,56.25vw); max-height:90vh; aspect-ratio:16/9; padding-bottom:0; }
-  .contact-page .hero::before { inset:calc(var(--u)*38) calc(var(--u)*100) 0; background-size:100% 100%; }
-  .contact-page .hero::after { display: none !important; }
   .contact-page .hero > .abs { z-index:2; }
   .contact-page .form { height:clamp(920px,calc(var(--u)*660),1050px); }
   .contact-page .form::before { background-size:100% 100%; }
@@ -179,11 +177,6 @@
   82% { stroke-dashoffset: 0.08; }
   94% { stroke-dashoffset: 0.02; }
   100% { stroke-dashoffset: 0; opacity: 1; }
-}
-
-.contact-page .hero .rep-content {
-  position: relative;
-  z-index: 2;
 }
 
 @media (max-width: 1199px) {

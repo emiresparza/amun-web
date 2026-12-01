@@ -15,51 +15,6 @@
   <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/components.css">
   <link rel="stylesheet" href="css/animations.css">
-
-  <!-- Coordenadas de composición del mockup de Servicios (935 px de ancho). -->
-  <style>
-    body { background: var(--bg-crema); }
-
-    .hero    { --h: 425; }
-    .cta     { --h: 295; }
-
-    /* Columnas de servicio */
-    .svc-num { font-family: var(--font-heading); font-weight: 700; font-size: calc(var(--u) * 14); color: var(--velvet-rose); }
-    .svc-ico { width: calc(var(--u) * 36); height: calc(var(--u) * 36); color: #000; stroke-width: 1.9; }
-    .svc h3 { font-family: var(--font-heading); font-weight: 700; letter-spacing: -0.03em; font-size: calc(var(--u) * 22.5); line-height: 0.95; margin-bottom: calc(var(--u) * 12); }
-    .svc-more { font-weight: 600; font-size: calc(var(--u) * 12.2); color: #000; display: inline-flex; align-items: center; gap: calc(var(--u) * 8); }
-    .svc-more svg { width: calc(var(--u) * 14); height: calc(var(--u) * 14); }
-    .svc-more:hover { color: var(--velvet-rose); }
-    .areas .vdiv { height: calc(var(--u) * 372); border-color: #E2E1DC; }
-
-    /* Proceso */
-    .paso-num {
-      width: calc(var(--u) * 20); height: calc(var(--u) * 20); border-radius: 50%;
-      background: #000; color: #fff; display: flex; align-items: center; justify-content: center;
-      font-family: var(--font-heading); font-weight: 700; font-size: calc(var(--u) * 10);
-    }
-    .paso-ico { width: calc(var(--u) * 36); height: calc(var(--u) * 36); color: #000; stroke-width: 1.7; }
-    .paso-txt { font-size: calc(var(--u) * 12); line-height: 1.4; color: #333; }
-    .paso-arrow { height: calc(var(--u) * 16); color: var(--velvet-rose); stroke-width: 1.6; }
-
-    /* FAQ */
-    .faq .vdiv { height: calc(var(--u) * 120); border-color: #DEDDD7; }
-    .faq-list .faq-question { padding: 0 calc(var(--u) * 14); }
-    .faq-list .faq-answer { padding-left: calc(var(--u) * 14); padding-right: calc(var(--u) * 14); }
-
-    @media (max-width: 999px) {
-      .areas { display: grid; grid-template-columns: 1fr; }
-      .svc-num { font-size: 16px; } .svc-ico { width: 34px; height: 34px; }
-      .svc h3 { font-size: 22px; }
-      .svc-more { font-size: 15px; } .svc-more svg { width: 16px; height: 16px; }
-      .proceso { background: var(--bg-water); }
-      .pasos-m { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
-      .pasos-m > div { display: flex; gap: 10px; align-items: flex-start; }
-      .paso-num { width: 24px; height: 24px; font-size: 12px; flex-shrink: 0; }
-      .paso-txt { font-size: 15px; }
-      .faq-list .faq-question { padding: 14px 0; }
-    }
-  </style>
   <link rel="stylesheet" href="css/site-chrome.css?v=2">
   <link rel="stylesheet" href="css/servicios.css?v=7">
   <link rel="stylesheet" href="css/flow.css?v=4">

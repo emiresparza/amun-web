@@ -9,18 +9,7 @@
 .about-page .p { color:rgba(0,0,0,.78); font:400 18px/1.45 'DM Sans',Arial,sans-serif; }
 .about-page .hero .h { font-size:clamp(48px,5vw,72px); line-height:.95; }
 .about-page .hero .p { font-size:20px; line-height:1.4; }
-.about-page .historia .h,
-.about-page .enfoque .h { font-size:clamp(40px,3.6vw,52px); }
 .about-page .cta .h { font-size:clamp(40px,3.9vw,56px); }
-.about-page .fundadora .h { font-size:clamp(40px,3.6vw,52px); }
-.about-page .historia .p + .p,
-.about-page .fundadora .p + .p { margin-top:24px; }
-.about-page .historia .h + .p { margin-top:16px; }
-.about-page .cargo { gap:9px; margin:6px 0 16px; font-size:16px; line-height:1.35; }
-.about-page .pilar .ico { width:42px; height:38px; margin-bottom:14px; }
-.about-page .pilar .spark { color:var(--about-rose); }
-.about-page .pilar h3 { margin-bottom:7px; font-size:clamp(23px,1.8vw,27px); line-height:1; }
-.about-page .pilar .p { font-size:16px; line-height:1.38; }
 .about-page .btn-u { width:auto; min-width:0; min-height:50px; height:auto; margin-top:16px; padding:11px 18px; gap:18px; border-radius:6px; background:var(--about-rose); color:#fff; font:600 16px/1.2 'DM Sans',Arial,sans-serif; box-shadow:0 3px 8px rgba(230,62,136,.16); }
 .about-page .btn-u:hover { background:var(--about-rose); filter:brightness(.94); transform:translateY(-2px); box-shadow:0 5px 13px rgba(24,36,78,.16); }
 .about-page .btn-u:focus-visible { outline:3px solid var(--about-rose); outline-offset:3px; }
@@ -28,18 +17,7 @@
 
 @media (min-width:1200px) {
   .about-page .hero { height:auto !important; min-height:max(600px,56.25vw); max-height:90vh; aspect-ratio:16/9; }
-  .about-page .hero::before { top:calc(var(--u)*38); left:calc(var(--u)*51); right:calc(var(--u)*52); }
-  .about-page .historia { height:calc(var(--u)*350); }
-  .about-page .historia::before,
-  .about-page .enfoque::before,
-  .about-page .fundadora::before,
-  .about-page .cta::before { left:calc(var(--u)*51); right:calc(var(--u)*52); }
-  .about-page .enfoque { height:calc(var(--u)*180); }
-  .about-page .enfoque .vdiv { height:calc(var(--u)*128); }
-  .about-page .fundadora { height:calc(var(--u)*270); }
-  .about-page .fundadora .p { font-size:16px; }
   .about-page .cta { height:calc(var(--u)*224); }
-  .about-page .cta::after { content:""; position:absolute; z-index:1; pointer-events:none; left:calc(var(--u)*51); top:calc(var(--u)*16); width:calc(var(--u)*365); height:calc(var(--u)*165); background:linear-gradient(to right,#fdfcf9 77%,transparent); -webkit-mask-image:linear-gradient(to bottom,#000 82%,transparent); mask-image:linear-gradient(to bottom,#000 82%,transparent); }
   .about-page .cta > .abs { z-index:2; }
 }
 
@@ -50,41 +28,23 @@
   .about-page .rep { height:auto; padding:42px max(20px,5vw); }
   .about-page .rep::before { display:none; }
   .about-page .rep > .abs { position:static; width:auto; margin-bottom:24px; }
-  .about-page .d-only { display:none !important; }
-  .about-page .m-only { display:block !important; width:100%; height:auto; max-width:760px; margin:0 auto 24px; }
   .about-page .h .line { white-space:normal; clip-path:none !important; }
   .about-page .h .line > .li { transform:none !important; }
   .about-page .hero { padding-top:46px; }
   .about-page .hero .h { font-size:clamp(44px,6vw,60px); }
   .about-page .hero .p { max-width:590px; font-size:18px; }
-  .about-page .hero .m-only { margin-top:28px; }
-  .about-page .historia .m-only { margin-bottom:32px; }
-  .about-page .historia .p,
-  .about-page .fundadora .p { max-width:650px; }
-  .about-page .enfoque { display:grid; grid-template-columns:repeat(3,1fr); gap:22px; }
-  .about-page .enfoque > .abs:first-child { grid-column:1/-1; }
-  .about-page .enfoque .pilar { position:relative; left:auto; top:auto; margin-bottom:0; }
-  .about-page .pilar .ico { width:40px; height:36px; }
-  .about-page .pilar .spark { left:46px; top:-10px; width:22px; height:22px; }
-  .about-page .cta .m-only { margin-top:28px; }
 }
 @media (max-width:600px) {
   .about-page .rep { padding:36px 20px; }
   .about-page .h { font-size:clamp(34px,8.6vw,42px) !important; }
   .about-page .hero .h { font-size:clamp(44px,11vw,52px) !important; }
   .about-page .p { font-size:16px; }
-  .about-page .enfoque { grid-template-columns:1fr; }
-  .about-page .enfoque > .abs:first-child { grid-column:auto; }
-  .about-page .enfoque .pilar { padding-top:20px; border-top:1px solid #e4e5e8; }
-  .about-page .cargo { font-size:15px; flex-wrap:wrap; }
   .about-page .btn-u { justify-content:space-between; width:100%; }
 }
 
 
 /* ═══════════ MULTICAPA NOSOTRAS V2 ═══════════ */
 .about-page .hero,
-.about-page .historia,
-.about-page .fundadora,
 .about-page .cta {
   position: relative;
   overflow: hidden;
@@ -92,10 +52,6 @@
 }
 .about-page .hero::before,
 .about-page .hero::after,
-.about-page .historia::before,
-.about-page .historia::after,
-.about-page .fundadora::before,
-.about-page .fundadora::after,
 .about-page .cta::before,
 .about-page .cta::after {
   display: none !important;
@@ -152,71 +108,7 @@
   100% { stroke-dashoffset: 0; opacity: 1; }
 }
 
-.about-page .hero .rep-content {
-  position: relative;
-  z-index: 2;
-}
-
-/* Nuestra Historia (Toon) */
-.about-page .historia {
-  position: relative;
-  background-image: none !important;
-  overflow: hidden;
-}
-.about-page .historia-stage {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 50%;
-  height: 100%;
-  pointer-events: none;
-  z-index: 0;
-}
-.about-page .historia-layer {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-  object-position: left center;
-}
-.about-page .historia-layer--char {
-  z-index: 1;
-}
-
-/* Nuestra Fundadora (Foto Media) */
-.about-page .fundadora {
-  position: relative;
-  background-image: none !important;
-  overflow: hidden;
-}
-.about-page .fundadora-stage {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 52%;
-  height: 100%;
-  pointer-events: none;
-  z-index: 0;
-}
-.about-page .fundadora-layer {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center;
-}
-.about-page .fundadora-layer--char {
-  z-index: 1;
-}
-
 /* CTA Paisaje Final */
-.about-page .cta {
-  position: relative;
-  background-image: none !important;
-  overflow: hidden;
-}
 .about-page .cta-landscape-bg {
   position: absolute;
   inset: 0;
@@ -237,13 +129,6 @@
     height: 380px;
     margin-bottom: 24px;
   }
-  .about-page .historia-stage,
-  .about-page .fundadora-stage {
-    position: relative;
-    width: 100%;
-    height: 320px;
-    margin-bottom: 24px;
-  }
   .about-page .cta-landscape-bg {
     position: relative;
     height: 280px;
@@ -253,10 +138,6 @@
 @media (max-width: 600px) {
   .about-page .nosotros-hero__stage {
     height: 320px;
-  }
-  .about-page .historia-stage,
-  .about-page .fundadora-stage {
-    height: 260px;
   }
 }
 

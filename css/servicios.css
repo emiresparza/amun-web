@@ -13,10 +13,7 @@
 .services-page .p { color: rgba(0,0,0,.78); font: 400 18px/1.45 'DM Sans',Arial,sans-serif; }
 .services-page .hero .h { font-size: clamp(48px,5vw,72px); line-height: .95; }
 .services-page .hero .p { font-size: 20px; line-height: 1.4; }
-.services-page .areas > .abs .h,
-.services-page .proceso .h,
-.services-page .cta .h,
-.services-page .faq .h { font-size: clamp(40px,3.9vw,56px); }
+.services-page .cta .h { font-size: clamp(40px,3.9vw,56px); }
 .services-page .btn-u {
   width: auto; min-width: 0; min-height: 50px; height: auto;
   padding: 11px 18px; gap: 18px; border-radius: 6px;
@@ -28,81 +25,32 @@
 .services-page .btn-secondary { color: var(--svc-blue); border: 1.5px solid var(--svc-blue); box-shadow: none; }
 .services-page .btn-secondary:hover { background: var(--svc-blue); color: #fff; }
 .services-page .btn .site-triangle { flex: none; }
-.services-page .svc-more:hover { color: var(--svc-rose); }
-.services-page .svc-more:hover .site-triangle { transform: translateX(3px); }
-.services-page .svc-more .site-triangle { transition: transform .2s ease; }
-.services-page .paso-arrow { color: var(--svc-rose); }
 .services-page .btn:focus-visible,
-.services-page .svc-more:focus-visible,
 .services-page .faq-question:focus-visible { outline: 3px solid var(--svc-rose); outline-offset: 3px; }
 
 @media (min-width: 1000px) {
   .services-page .hero { height:auto !important; min-height:max(600px,56.25vw); max-height:90vh; aspect-ratio:16/9; }
   .services-page .hero > .abs,
   .services-page .cta > .abs { z-index: 2; }
-  .services-page .areas { height: calc(var(--u) * 480); }
-  .services-page .areas::before { background-size: 100% calc(100% - var(--u) * 22); }
-  .services-page .areas .vdiv { height: calc(var(--u) * 320); }
-  .services-page .areas > .abs .p { font-size: 16px; line-height: 1.45; }
-  .services-page .svc-num { color: var(--svc-rose); font-size: 16px; }
-  .services-page .svc-ico { width: 37px; height: 37px; }
-  .services-page .svc > div { gap: 20px !important; margin-bottom: 13px !important; }
-  .services-page .svc h3 { min-height: 56px; margin-bottom: 8px !important; font-size: clamp(23px,1.9vw,28px); line-height: .98; }
-  .services-page .svc .p { font-size: 16px; line-height: 1.35; }
-  .services-page .svc-more { gap: 9px; color: #000; font-size: 16px; }
-  .services-page .svc-more .site-triangle { width: 9px; height: 11px; }
-  .services-page .proceso { height: calc(var(--u) * 155); }
-  .services-page .paso-num { width: 22px; height: 22px; font-size: 12px; }
-  .services-page .paso-ico { width: 39px; height: 39px; }
-  .services-page .paso-txt { color: #222; font-size: 15px; line-height: 1.35; }
   .services-page .cta { height: calc(var(--u) * 245); }
   .services-page .cta .p { margin-top: 15px; }
   .services-page .cta .btn-row { gap: 12px; margin-top: 18px; }
-  .services-page .faq { height: calc(var(--u) * 145); }
-  .services-page .faq::before { left: calc(var(--u) * 54); right: calc(var(--u) * 54); }
-  .services-page .faq .vdiv { height: calc(var(--u) * 104); }
-  .services-page .faq .h { font-size: clamp(38px,3.05vw,44px); }
-  .services-page .faq-question { height: calc(var(--u) * 27); font-size: 15px; }
-  .services-page .faq-answer { font-size: 14px; }
 }
 
 @media (min-width: 1000px) and (max-width: 1199px) {
   .services-page .site-header { position: relative !important; }
 }
 @media (max-width: 1199px) {
-  .services-page .rep { height: auto; }
+  .services-page .rep { height: auto; padding: 42px max(20px,5vw); }
   .services-page .rep::before { display: none; }
-  .services-page .rep > .abs { position: static; width: auto; }
-  .services-page .d-only { display: none !important; }
-  .services-page .m-only { display: block !important; width: 100%; height: auto; margin: 0 auto 24px; max-width: 760px; }
-  .services-page .h .line { clip-path: none !important; }
+  .services-page .rep > .abs { position: static; width: auto; margin-bottom: 24px; }
+  .services-page .h .line { white-space: normal; clip-path: none !important; }
   .services-page .h .line > .li { transform: none !important; }
-  .services-page .hero::after,
-  .services-page .cta::after { display: none; }
-  .services-page .rep { padding: 42px max(20px,5vw); }
-  .services-page .rep > .abs { margin-bottom: 24px; }
-  .services-page .h .line { white-space: normal; }
   .services-page .hero { padding-top: 46px; }
   .services-page .hero .h { font-size: clamp(44px,6vw,60px); }
   .services-page .hero .p { max-width: 590px; font-size: 18px; }
-  .services-page .hero .m-only { max-width: 760px; margin-top: 28px; }
-  .services-page .areas { display: block; }
-  .services-page .areas > .abs .p { max-width: 570px; }
-  .services-page .svc { padding: 24px 0; border-top: 1px solid #e4e5e8; }
-  .services-page .svc > div { gap: 20px !important; margin-bottom: 13px !important; }
-  .services-page .svc h3 { font-size: 28px; margin-bottom: 8px !important; }
-  .services-page .svc .p { max-width: 580px; font-size: 16px; }
-  .services-page .svc .m-only { max-width: 580px; margin: 22px 0 0; }
-  .services-page .svc-more { margin-top: -12px; font-size: 16px; }
-  .services-page .svc-more .site-triangle { width: 9px; height: 11px; }
-  .services-page .proceso { background: #eaf5ff; }
-  .services-page .pasos-m { display: grid !important; grid-template-columns: 1fr 1fr; gap: 22px; margin-top: 32px; }
-  .services-page .pasos-m > div { display: flex; gap: 10px; align-items: flex-start; }
-  .services-page .cta .m-only { max-width: 760px; }
   .services-page .cta .p { max-width: 600px; margin-top: 16px; }
   .services-page .cta .btn-row { gap: 12px; margin-top: 20px; }
-  .services-page .faq .faq-list { margin-bottom: 0; }
-  .services-page .faq-question { height: auto; padding: 14px 0; gap: 12px; font-size: 16px; }
 }
 @media (max-width: 600px) {
   .services-page .rep { padding: 36px 20px; }
@@ -111,7 +59,6 @@
   .services-page .hero .p { font-size: 17px; }
   .services-page .btn-row { flex-direction: column; align-items: stretch; }
   .services-page .btn-u { justify-content: space-between; font-size: 16px; }
-  .services-page .pasos-m { grid-template-columns: 1fr 1fr; }
 }
 
 
@@ -175,11 +122,6 @@
   82% { stroke-dashoffset: 0.08; }
   94% { stroke-dashoffset: 0.02; }
   100% { stroke-dashoffset: 0; opacity: 1; }
-}
-
-.services-page .hero .hero-content {
-  position: relative;
-  z-index: 2;
 }
 
 /* CTA Toon (2 capas: Fondo + Personaje) */

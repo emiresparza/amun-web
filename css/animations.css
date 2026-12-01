@@ -53,12 +53,6 @@
 }
 .js-ready [data-a="up"].on { opacity: 1; transform: none; }
 
-.js-ready [data-a="fade"] {
-  opacity: 0;
-  transition: opacity var(--dur) var(--ease) var(--d, 0ms);
-}
-.js-ready [data-a="fade"].on { opacity: 1; }
-
 /* ── Titulares línea por línea ── */
 @media (min-width: 1000px) {
   .js-ready .h .line {
@@ -93,50 +87,15 @@
 .js-ready .on [data-draw] :is(path, line, polyline, circle, rect, polygon),
 .js-ready [data-draw].on :is(path, line, polyline, circle, rect, polygon) { stroke-dashoffset: 0; }
 
-/* ── Divisores que crecen ── */
-.js-ready .vdiv {
-  transform: scaleY(0);
-  transform-origin: top;
-  transition: transform 1100ms var(--ease) var(--d, 0ms);
-}
-.js-ready .vdiv.on { transform: none; }
-
-/* ── Nota manuscrita que se escribe ── */
-.js-ready [data-a="write"] {
-  clip-path: inset(-20% 100% -20% -5%);
-  transition: clip-path 1600ms cubic-bezier(.45, .05, .35, 1) var(--d, 0ms);
-}
-.js-ready [data-a="write"].on { clip-path: inset(-20% -5% -20% -5%); }
-
-/* ── Comillas de la cita ── */
-.js-ready .quote-mark {
-  opacity: 0;
-  transform: scale(.7) translateY(6px);
-  transform-origin: left bottom;
-  transition: opacity 700ms var(--ease) var(--d, 0ms), transform 900ms var(--ease) var(--d, 0ms);
-}
-.js-ready .quote-mark.on { opacity: 1; transform: none; }
-
-/* ── Header ── */
-.js-ready .navbar__inner > * { opacity: 0; transition: opacity 900ms var(--ease) var(--d, 0ms); }
-.js-ready .navbar.in .navbar__inner > * { opacity: 1; }
-
-/* ── Hover: la flecha avanza ── */
-.svc-more svg { transition: transform .25s var(--ease); }
-.svc-more:hover svg { transform: translateX(3px); }
-
 /* ── Movimiento reducido: todo en su estado final ── */
 @media (prefers-reduced-motion: reduce) {
   .js-ready *, .js-ready *::before {
     transition: none !important;
   }
   .js-ready .rep[data-bloom]::before { filter: none; transform: none; opacity: 1; }
-  .js-ready [data-a], .js-ready .m-only, .js-ready .h, .js-ready .quote-mark,
-  .js-ready .navbar__inner > * { opacity: 1 !important; transform: none !important; filter: none !important; }
+  .js-ready [data-a], .js-ready .m-only, .js-ready .h { opacity: 1 !important; transform: none !important; filter: none !important; }
   .js-ready .h .line { clip-path: none; }
   .js-ready .h .line > .li { transform: none !important; }
   .js-ready .h .accent { color: var(--velvet-rose); }
   .js-ready [data-draw] :is(path, line, polyline, circle, rect, polygon) { stroke-dashoffset: 0 !important; }
-  .js-ready .vdiv { transform: none !important; }
-  .js-ready [data-a="write"] { clip-path: none !important; }
 }

@@ -54,47 +54,8 @@
 .home-page .home-action--rose:hover { background: var(--home-rose); filter: brightness(.94); }
 .home-page .home-action--blue { color: #fff; background: var(--home-blue); box-shadow: 0 3px 8px rgba(56,77,149,.15); }
 .home-page .home-action--blue:hover { background: var(--home-blue); filter: brightness(.94); }
-.home-page .home-action--outline { color: var(--home-blue); background: #fff; border: 1.5px solid var(--home-blue); }
-.home-page .home-action--outline:hover { color: #fff; background: var(--home-blue); }
 .home-page .triangle { display:block; width: 12px; height: 14px; flex: 0 0 12px; background: currentColor; clip-path: polygon(0 0, 100% 50%, 0 100%); }
 
-/* Header */
-.home-page .home-header {
-  position: relative;
-  height: 76px;
-  z-index: 40;
-  background: var(--home-blue);
-  border-radius: 0 0 10px 10px;
-}
-.home-page .home-header__inner {
-  width: min(1160px, calc(100% - 56px));
-  margin-inline: auto;
-  height: 100%;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 32px;
-}
-.home-page .home-brand { position: static; display: inline-flex; flex-direction: column; flex: 0 0 auto; color:#fff; line-height:1; }
-.home-page .home-brand .brand__name { font-size: 38px; line-height: .82; letter-spacing: -.045em; }
-.home-page .home-brand .brand__sub { margin-top: 6px; font-size: 8px; letter-spacing: .39em; }
-.home-page .home-header__nav { position: static; display:flex; align-items:center; gap:clamp(24px,3.2vw,52px); }
-.home-page .home-header__nav .navbar__link {
-  color:#fff; font-size:14px; font-weight:600; letter-spacing:.015em; padding:8px 0; text-transform:uppercase;
-}
-.home-page .home-header__nav .navbar__link.active { color:#fff; }
-.home-page .home-header__nav .navbar__link.active::after { display:none; }
-.home-page .home-header__nav .navbar__link:hover { text-decoration:underline; text-underline-offset:5px; }
-.home-page .home-header__cta { min-height: 46px; padding-inline: 15px; font-size: 13px; text-transform: uppercase; white-space: nowrap; }
-.home-page .navbar__mobile-menu { display:none; }
-
-/* Hero */
-.home-page .home-hero { min-height:max(770px,50vw); isolation:isolate; }
-.home-page .home-hero__sky {
-  position:absolute; z-index:0; inset:0;
-  background: radial-gradient(ellipse 58% 35% at 47% 76%, rgba(207,231,255,.54), transparent 78%),
-              radial-gradient(ellipse 52% 40% at 59% 38%, rgba(234,245,255,.55), transparent 82%);
-}
 /* Hero Multicapa 2560x1440 */
 .home-page .home-hero { min-height:max(770px,50vw); isolation:isolate; position:relative; overflow:hidden; }
 .home-page .home-hero__sky {
@@ -211,7 +172,6 @@
 .home-page .situation + .situation { border-left:1px solid rgba(56,77,149,.16); padding-left:27px; }
 .home-page .situation:hover { transform:translateY(-3px); background-color:var(--home-sky-1); }
 .home-page .situation__icon { width:46px; height:46px; margin-bottom:13px; fill:none; stroke:var(--home-blue); stroke-width:2.2; stroke-linecap:round; stroke-linejoin:round; }
-.home-page .situation__icon--rose { stroke:var(--home-rose); }
 .home-page .situation h3 { font:700 25px/1 'League Spartan',Arial,sans-serif; letter-spacing:-.025em; margin:0 0 10px; }
 .home-page .situation p { max-width:215px; font:400 17px/1.38 'DM Sans',Arial,sans-serif; color:rgba(0,0,0,.76); }
 
@@ -255,25 +215,10 @@
 .home-page .home-metric:first-child strong { font:700 27px/1 'League Spartan',Arial,sans-serif; }
 .home-page .home-metric span { display:block; }
 
-/* Sobre AMUN */
-
-/* Footer */
-.home-page .home-footer { min-height:106px; background:var(--home-blue); color:#fff; border-radius:10px 10px 0 0; }
-.home-page .home-footer__inner { min-height:106px; display:flex; align-items:center; justify-content:space-between; gap:34px; }
-.home-page .home-footer .home-brand .brand__name { font-size:37px; }
-.home-page .home-footer__nav { display:flex; gap:clamp(20px,3vw,44px); }
-.home-page .home-footer__nav a { font:600 14px/1.2 'DM Sans',Arial,sans-serif; text-transform:uppercase; white-space:nowrap; }
-.home-page .home-footer__nav a:hover { text-decoration:underline; text-underline-offset:5px; }
-.home-page .home-footer__social { display:flex; align-items:center; gap:12px; }
-.home-page .home-footer__social svg { width:20px; height:20px; fill:none; stroke:#fff; stroke-width:1.6; stroke-linejoin:round; stroke-linecap:round; }
-.home-page .home-footer__social .social-dot { fill:#fff; stroke:none; }
-.home-page .home-footer p { color:#fff; font:400 14px/1.2 'DM Sans',Arial,sans-serif; min-width:168px; }
-
 /* Entrada por capas; contenido visible sin JS o con movimiento reducido. */
 .home-js .home-page .reveal { opacity:0; transform:translateY(12px); transition:opacity .7s ease, transform .7s ease; }
 .home-js .home-page .reveal.is-visible { opacity:1; transform:none; }
-.home-js .home-page .art-reveal.is-visible, .home-js .home-page .home-hero.is-visible .home-hero__city, .home-js .home-page .home-hero.is-visible .home-hero__portrait { opacity:1; transform:none; }
-.home-js .home-page .home-hero.is-visible .draw-stroke path { stroke-dashoffset:0; }
+.home-js .home-page .art-reveal.is-visible { opacity:1; transform:none; }
 .home-js .home-page .home-hero__eyebrow { transition-delay:.1s; }
 .home-js .home-page .home-hero__title { transition-delay:.17s; }
 .home-js .home-page .home-hero__lead { transition-delay:.24s; }
@@ -291,26 +236,12 @@
   .home-page .home-price { padding-inline:15px; }
   .home-page .home-price__amount { font-size:32px; }
 }
-@media (max-width:1400px) {
-  .home-page .home-hero__city { display:none; }
-}
 @media (max-width:999px) {
-  .home-page .home-header { position:sticky; top:0; height:70px; background:var(--home-blue); box-shadow:none; }
-  .home-page .home-header__inner { width:calc(100% - 40px); }
-  .home-page .home-header__nav, .home-page .home-header__cta { display:none; }
-  .home-page .navbar__hamburger { display:flex; position:static; padding:8px; margin-left:auto; }
-  .home-page .navbar__hamburger span { background:#fff; }
-  .home-page .navbar__mobile-menu.open { display:flex; position:absolute; top:70px; background:var(--home-blue); padding:18px 24px 24px; gap:4px; box-shadow:0 8px 18px rgba(0,0,0,.15); }
-  .home-page .navbar__mobile-menu .navbar__link { color:#fff; border-color:rgba(255,255,255,.25); font-size:15px; }
-  .home-page .navbar__mobile-menu .navbar__link.active { color:#fff; }
-  .home-page .navbar__mobile-menu .home-action { margin-top:12px; justify-content:space-between; }
   .home-page .home-hero { min-height:690px; }
   .home-page .home-hero__content { padding-top:80px; }
   .home-page .home-hero__title { font-size:clamp(52px,6.2vw,67px); max-width:58%; }
   .home-page .home-hero__lead { max-width:48%; font-size:18px; }
   .home-page .home-hero__actions { width:min(380px,46%); }
-  .home-page .home-hero__portrait { width:49%; }
-  .home-page .home-hero__stroke { height:100%; }
   .home-page .home-diagnosis__layout { min-height:520px; }
   .home-page .home-diagnosis__copy .home-section-title { font-size:38px; }
   .home-page .home-price__amount { font-size:29px; }
@@ -337,21 +268,9 @@
   .home-page .home-metric svg { width:42px; height:42px; flex-basis:42px; }
   .home-page .home-metric p { font-size:14px; }
   .home-page .home-metric strong { font-size:16px; }
-  .home-page .home-footer__inner { flex-wrap:wrap; justify-content:space-between; padding-block:24px; }
 }
 @media (max-width:600px) {
   .home-page .home-container { width:calc(100% - 36px); }
-  .home-page .home-header {
-    position:relative;
-    z-index:40;
-    height:64px;
-    background:var(--home-blue);
-    border-radius:0 0 10px 10px;
-  }
-  .home-page .home-header__inner { width:calc(100% - 36px); }
-  .home-page .home-brand .brand__name { font-size:31px; }
-  .home-page .home-brand .brand__sub { font-size:7px; margin-top:5px; }
-  .home-page .navbar__mobile-menu.open { top:64px; }
   .home-page .home-eyebrow { font-size:12px; letter-spacing:.075em; }
   .home-page .home-section-title { font-size:clamp(34px,8.6vw,42px); }
   .home-page .home-section-lead { font-size:17px; }
@@ -478,17 +397,10 @@
   .home-page .home-metric + .home-metric { border-top:1px solid rgba(56,77,149,.21); }
   .home-page .home-metric p { font-size:16px; }
   .home-page .home-metric strong { font-size:18px; }
-  .home-page .home-footer__inner { display:grid; grid-template-columns:1fr 1fr; gap:20px 14px; padding-block:28px; }
-  .home-page .home-footer .home-brand .brand__name { font-size:34px; }
-  .home-page .home-footer__nav { grid-column:1 / -1; grid-row:2; flex-wrap:wrap; gap:14px 22px; }
-  .home-page .home-footer__nav a { font-size:13px; }
-  .home-page .home-footer__social { grid-column:1; grid-row:3; }
-  .home-page .home-footer p { grid-column:2; grid-row:3; min-width:0; font-size:12px; }
 }
 @media (prefers-reduced-motion:reduce) {
   .home-page *, .home-page *::before, .home-page *::after { scroll-behavior:auto !important; transition:none !important; animation:none !important; }
-  .home-js .home-page .reveal, .home-page .home-hero__city, .home-page .home-hero__portrait, .home-page .art-reveal { opacity:1 !important; transform:none !important; }
-  .home-page .draw-stroke path { stroke-dashoffset:0 !important; }
+  .home-js .home-page .reveal, .home-page .art-reveal { opacity:1 !important; transform:none !important; }
 }
 /* Fallback accesible para entornos sin JavaScript habilitado */
 html:not(.home-js) .hero-layer--bg,
@@ -568,15 +480,6 @@ html:not(.home-js) .diagnosis-crayon-path {
 @media (max-width:600px) {
   .home-page .home-diagnosis__art { min-height:280px; width:calc(100% + 36px); margin-left:-18px; }
   .home-page .home-diagnosis__note { top:12%; right:8%; font-size:24px; }
-}
-@media (prefers-reduced-motion:reduce) {
-  .home-page *, .home-page *::before, .home-page *::after {
-    scroll-behavior:auto !important; transition:none !important; animation:none !important;
-  }
-  .home-page .hero-layer, .home-page .home-hero__note,
-  .home-page .diagnosis-layer, .home-page .home-diagnosis__note,
-  .home-page .crayon-mask-path,
-  .home-page .diagnosis-crayon-path,
 }
 
 /* ── Revisión 2026-11: «¿Cuál es tu problema?» destacado (fondo sólido) ── */
