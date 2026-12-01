@@ -1,3 +1,8 @@
 .wrangler
 _backup_previo
 .DS_Store
+Thumbs.db
+*.log
+.env
+.env.*
+node_modules/
