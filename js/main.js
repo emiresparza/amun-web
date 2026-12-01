@@ -4,30 +4,10 @@
  */
 
 document.addEventListener('DOMContentLoaded', () => {
-  initNavbar();
   initMobileMenu();
   initFormInteractions();
   initBackToTop();
 });
-
-/**
- * Control del navbar al hacer scroll (sticky elevation)
- */
-function initNavbar() {
-  const navbar = document.getElementById('navbar');
-  if (!navbar) return;
-
-  const handleScroll = () => {
-    if (window.scrollY > 20) {
-      navbar.classList.add('scrolled');
-    } else {
-      navbar.classList.remove('scrolled');
-    }
-  };
-
-  window.addEventListener('scroll', handleScroll, { passive: true });
-  handleScroll();
-}
 
 /**
  * Menú móvil hamburguesa

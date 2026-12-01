@@ -16,10 +16,8 @@
   var root = document.documentElement;
 
   // Sub-piezas que se animan por separado dentro de un bloque .abs
-  var SUB = '.eyebrow, .h, .p, .btn, .btn-row, .cargo, .faq-item, .f-row, .f-group, .f-check, ' +
-            '.form-btns, .f-note, .side-card, .side-step, .side-title, .side-wa, .side-num, .side-hours, ' +
-            '.price-card__tag, .price-card__amount, .price-card li, cite, .quote-card p, ' +
-            '.situ-col > *, .svc > *, .pilar > *, .metric, .trust-item, .pasos-m > div';
+  var SUB = '.eyebrow, .h, .p, .btn, .btn-row, .f-row, .f-group, .f-check, ' +
+            '.form-btns, .f-note, .side-card, .side-step, .side-title, .side-wa, .side-num, .side-hours';
 
   function ready(fn) {
     if (document.readyState !== 'loading') fn(); else document.addEventListener('DOMContentLoaded', fn);
@@ -31,7 +29,7 @@
     var units = [];
 
     // 1. Titulares: envolver cada línea para la máscara
-    document.querySelectorAll('.h .line').forEach(function (line, i, all) {
+    document.querySelectorAll('.h .line').forEach(function (line) {
       var span = document.createElement('span');
       span.className = 'li';
       while (line.firstChild) span.appendChild(line.firstChild);
@@ -41,8 +39,8 @@
       h.querySelectorAll('.line > .li').forEach(function (li, i) { li.style.setProperty('--li', i); });
     });
 
-    // 2. Trazos: todos los íconos de línea, destellos y flechas
-    document.querySelectorAll('svg.ico, svg.spark, .paso-arrow').forEach(function (svg) {
+    // 2. Trazos: todos los íconos de línea y destellos
+    document.querySelectorAll('svg.ico, svg.spark').forEach(function (svg) {
       svg.setAttribute('data-draw', '');
       svg.querySelectorAll('path, line, polyline, circle, rect, polygon').forEach(function (s) {
         s.setAttribute('pathLength', '1');
@@ -50,17 +48,15 @@
     });
 
     // 3. Secciones y piezas
-    var sections = document.querySelectorAll('.rep, footer.footer');
+    var sections = document.querySelectorAll('.rep');
     sections.forEach(function (sec) {
       if (getComputedStyle(sec).backgroundImage !== 'none') sec.setAttribute('data-bloom', '');
 
       Array.prototype.forEach.call(sec.children, function (el) {
         if (el.matches('.m-only')) { units.push(el); return; }
-        if (sec.tagName === 'FOOTER') { el.setAttribute('data-a', 'fade'); units.push(el); return; }
         if (!el.matches('.abs')) return;
 
-        if (el.matches('.vdiv, .h, .nota, .quote-mark, svg')) {
-          if (el.matches('.nota')) el.setAttribute('data-a', 'write');
+        if (el.matches('.h, svg')) {
           units.push(el);
           return;
         }
@@ -70,7 +66,6 @@
           var p = s.parentElement.closest(SUB);
           return !p || !el.contains(p) || p === el;
         });
-        if (el.matches('.situ-col, .svc, .pilar, .metric, .trust-item')) picked = [el];
         if (!picked.length) picked = [el];
         picked.forEach(function (s) {
           if (!s.matches('.h')) s.setAttribute('data-a', 'up');
@@ -100,22 +95,13 @@
       rowIdx++;
     });
 
-    // 5. Header
-    var nav = document.querySelector('.navbar');
-    if (nav) {
-      Array.prototype.forEach.call(nav.querySelectorAll('.navbar__inner > *'), function (el, i) {
-        el.style.setProperty('--d', (80 + i * 70) + 'ms');
-      });
-      requestAnimationFrame(function () { nav.classList.add('in'); });
-    }
-
     if (reduced) {
       sections.forEach(function (s) { s.classList.add('in'); });
       units.forEach(function (u) { u.classList.add('on'); });
       return;
     }
 
-    // 6. Observadores
+    // 5. Observadores
     var opts = { rootMargin: '0px 0px -12% 0px', threshold: 0 };
     var secObs = new IntersectionObserver(function (entries) {
       entries.forEach(function (e) {
@@ -124,19 +110,13 @@
     }, opts);
     var unitObs = new IntersectionObserver(function (entries) {
       entries.forEach(function (e) {
-        if (e.isIntersecting) { show(e.target); unitObs.unobserve(e.target); }
+        if (e.isIntersecting) { e.target.classList.add('on'); unitObs.unobserve(e.target); }
       });
     }, opts);
     sections.forEach(function (s) { secObs.observe(s); });
     units.forEach(function (u) { unitObs.observe(u); });
 
-    function show(u) {
-      u.classList.add('on');
-      var c = u.querySelector('[data-count]');
-      if (c) animateCount(c, parseInt(c.getAttribute('data-count'), 10) || 0, 1400, parseFloat(getComputedStyle(u).getPropertyValue('--d')) || 0);
-    }
-
-    // 7. Red de seguridad: lo que quedó por encima del viewport (saltos de ancla, scroll rápido) se muestra
+    // 6. Red de seguridad: lo que quedó por encima del viewport (saltos de ancla, scroll rápido) se muestra
     var ticking = false;
     function sweep() {
       ticking = false;
@@ -144,7 +124,7 @@
       var atEnd = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 4;
       var limit = atEnd ? window.innerHeight : 0;
       units.forEach(function (u) {
-        if (!u.classList.contains('on') && u.getBoundingClientRect().top < limit) { show(u); unitObs.unobserve(u); }
+        if (!u.classList.contains('on') && u.getBoundingClientRect().top < limit) { u.classList.add('on'); unitObs.unobserve(u); }
       });
       sections.forEach(function (s) {
         if (!s.classList.contains('in') && s.getBoundingClientRect().top < limit) { s.classList.add('in'); secObs.unobserve(s); }
@@ -155,16 +135,4 @@
     }, { passive: true });
     sweep();
   });
-
-  function animateCount(el, target, duration, delay) {
-    el.textContent = '0';
-    setTimeout(function () {
-      var start = performance.now();
-      (function step() {
-        var p = Math.max(0, Math.min((performance.now() - start) / duration, 1));
-        el.textContent = Math.round((1 - Math.pow(1 - p, 3)) * target);
-        if (p < 1) requestAnimationFrame(step);
-      })();
-    }, delay);
-  }
 })();
