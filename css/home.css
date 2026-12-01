@@ -508,27 +508,59 @@ html:not(.home-js) .diagnosis-crayon-path {
   .home-page .home-diagnosis__note { top:12%; right:8%; font-size:24px; }
 }
 
-/* ── Revisión 2026-11: «¿Cuál es tu problema?» destacado (fondo sólido) ── */
-.home-page .home-situations { padding:56px 0 60px; background:var(--home-blue); }
+/* ── Revisión 2026-11 / P02: «¿Cuál es tu problema?» destacado (fondo azul con textura de puntos) ── */
+.home-page .home-situations {
+  padding:48px 0 60px;
+  background-color:var(--home-blue);
+  background-image:
+    linear-gradient(to bottom, var(--home-blue) 0%, rgba(56,77,149,0) 42px),
+    radial-gradient(circle, rgba(255,255,255,.15) 1px, transparent 1.2px);
+  background-size:100% 42px, 18px 18px;
+  background-repeat:no-repeat, repeat;
+}
 .home-page .home-situations__panel { background:none; padding:0; }
 .home-page .home-situations .home-eyebrow { color:#FFB3D3; }
 .home-page .home-situations .home-section-title { color:#fff; }
-.home-page .home-situations .home-section-lead { color:rgba(255,255,255,.88); font-size:19px; margin:10px 0 30px; max-width:640px; }
-.home-page .home-situations__grid { grid-template-columns:repeat(3,minmax(0,1fr)); gap:20px; }
+.home-page .home-situations .home-section-lead {
+  color:rgba(255,255,255,.92); font-size:19px; margin:14px auto 30px; max-width:none; text-align:center;
+}
+.home-page .home-situations__grid {
+  display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); column-gap:20px; row-gap:20px;
+}
 .home-page .situation, .home-page .situation + .situation {
-  display:flex; flex-direction:column; min-height:0; padding:24px 24px 20px; border:0; border-radius:12px;
+  display:grid; grid-row:span 5; grid-template-rows:subgrid; row-gap:0;
+  min-height:0; padding:26px 24px 22px; border:0; border-radius:12px;
   background:#fff; color:#000; box-shadow:0 6px 18px rgba(10,20,60,.18);
 }
 .home-page .situation:hover { background:#fff; transform:translateY(-3px); }
-.home-page .situation__icon { width:40px; height:40px; margin-bottom:12px; stroke:var(--home-rose); }
-.home-page .situation h3 { font-size:23px; line-height:1.05; color:var(--home-blue); margin:0 0 10px; }
-.home-page .situation p { max-width:none; font-size:15.5px; line-height:1.42; }
-.home-page .situation__problem { color:rgba(0,0,0,.72); font-style:italic; }
-.home-page .situation__answer { margin-top:10px; color:#000; font-weight:500; }
-.home-page .situation__links { display:flex; flex-wrap:wrap; gap:10px; margin-top:auto; padding-top:16px; }
-.home-page .situation__link { display:inline-flex; align-items:center; gap:8px; min-height:38px; padding:0 14px; border-radius:7px; font:600 14px/1 'DM Sans',Arial,sans-serif; text-decoration:none; color:#fff; background:var(--home-rose); }
-.home-page .situation__link .triangle { width:7px; height:9px; }
-.home-page .situation__link--wa { color:var(--home-blue); background:#fff; border:1.5px solid var(--home-blue); }
+.home-page .situation__icon {
+  width:54px; height:54px; margin:0 auto 14px; display:block;
+  stroke:var(--home-rose); stroke-width:2; justify-self:center; align-self:center;
+}
+.home-page .situation h3 {
+  font-size:23px; line-height:1.1; color:var(--home-blue); text-align:center;
+  margin:0 0 16px; align-self:start;
+}
+.home-page .situation p { max-width:none; font-size:15.5px; line-height:1.45; text-align:left; }
+.home-page .situation p strong { font-weight:700; color:#000; }
+.home-page .situation__problem { color:rgba(0,0,0,.78); font-style:normal; margin:0 0 12px; align-self:start; }
+.home-page .situation__answer { margin:0; color:rgba(0,0,0,.86); font-weight:400; align-self:start; }
+.home-page .situation__links {
+  display:flex; flex-wrap:nowrap; align-items:stretch; gap:10px;
+  padding-top:20px; align-self:end;
+}
+.home-page .situation__link {
+  flex:1 1 auto; display:inline-flex; align-items:center; justify-content:space-between; gap:10px;
+  min-height:48px; padding:0 18px; border-radius:8px;
+  font:700 16px/1.1 'DM Sans',Arial,sans-serif; text-decoration:none;
+  color:#fff; background:var(--home-rose); transition:filter .2s ease;
+}
+.home-page .situation__link .triangle { width:10px; height:12px; flex:0 0 10px; }
+.home-page .situation__link--wa {
+  flex:0 0 48px; width:48px; min-height:48px; padding:0; justify-content:center;
+  color:#fff; background:var(--home-blue); border:0;
+}
+.home-page .situation__wa-icon { width:26px; height:26px; display:block; }
 .home-page .situation__link:hover { filter:brightness(.94); }
 .home-page .situation-other { display:flex; align-items:center; justify-content:space-between; gap:24px; margin-top:26px; padding:22px 26px; border:0; border-radius:12px; background:#fff; color:#000; box-shadow:0 10px 24px rgba(10,20,60,.28), 0 2px 6px rgba(10,20,60,.14); }
 .home-page .situation-other p { font-size:18px; line-height:1.4; }
@@ -546,10 +578,15 @@ html:not(.home-js) .diagnosis-crayon-path {
 @media (max-width:600px) {
   .home-page .home-situations { padding:36px 0 40px; }
   .home-page .home-situations__panel { padding:0; }
-  .home-page .home-situations__grid { grid-template-columns:1fr; gap:14px; }
-  .home-page .situation, .home-page .situation + .situation, .home-page .situation:nth-child(3) { display:flex; padding:20px 18px 18px; border:0; }
-  .home-page .situation__icon { width:34px; height:34px; margin:0 0 10px; }
-  .home-page .situation h3 { font-size:21px; }
+  .home-page .home-situations .home-section-lead { font-size:16.5px; margin:12px auto 22px; }
+  .home-page .home-situations__grid { grid-template-columns:1fr; row-gap:16px; }
+  .home-page .situation, .home-page .situation + .situation, .home-page .situation:nth-child(3) {
+    display:flex; flex-direction:column; grid-row:auto; grid-template-rows:none;
+    padding:22px 18px 20px; border:0;
+  }
+  .home-page .situation__icon { width:48px; height:48px; margin:0 auto 12px; }
+  .home-page .situation h3 { font-size:21px; margin:0 0 12px; }
+  .home-page .situation__links { padding-top:18px; margin-top:auto; align-self:stretch; }
   .home-page .situation-other { padding:18px; }
   .home-page .situation-other__actions { flex-direction:column; width:100%; }
 }

@@ -32,4 +32,21 @@ Rama local: `design/homepage-final-refinement` (creada desde `chore/repository-c
 
 ## 2. P02 — Sección de problemas y servicios
 
+- **Estado:** Completado y verificado visualmente (1440px, 1024px, 768px, 390px)
+- **Correcciones implementadas:**
+  - **Encabezado:** Antetítulo y título conservados alineados a la izquierda; bajada reemplazada por `"Te ayudamos a entenderlo y encontrar el camino para resolverlo."` y centrada horizontalmente respecto del bloque de tarjetas.
+  - **Textura de fondo:** Aplicado patrón CSS `radial-gradient` de puntos sutiles blancos (`rgba(255,255,255,.15)`, `18px 18px`, mismo ritmo gráfico que `.dotted`) sobre `--home-blue`, con transición superior suave de `42px` para eliminar cualquier corte visible con el Hero.
+  - **Iconografía y títulos:** Iconos ampliados a `54x54px` (`48x48px` en móvil), grosor uniforme `stroke-width: 2`, centrados en magenta corporativo; títulos centrados en azul corporativo.
+  - **Alineación uniforme sin alturas fijas:** Implementado mediante CSS `subgrid` de 5 pistas (`icon`, `h3`, `situation__problem`, `situation__answer`, `situation__links`) en desktop/tablet y `flex` en móvil. Verificado por DOM: las 3 tarjetas por fila comparten exactamente la misma coordenada Y en cada nivel (Fila 1: `icon 1097 / h3 1165 / problem 1232 / answer 1289 / links 1356`; Fila 2: `icon 1492 / h3 1560 / problem 1627 / answer 1728 / links 1796`).
+  - **Redacción y jerarquía tipográfica:** Aplicados ajustes exactos de contenido en Tarjeta 01 y Tarjeta 03, e incorporadas etiquetas semánticas `<strong>` en 1–2 conceptos clave por párrafo en las 6 tarjetas.
+  - **Rediseño de botones:** Botón principal `"Ver servicio"` expandido (`flex: 1`, `min-height: 48px`, `16px` bold, flecha alineada a la derecha) y botón secundario WhatsApp convertido a botón cuadrado compacto (`48x48px`, fondo azul corporativo, ícono SVG blanco reutilizado del header) con `aria-label` descriptivo único en cada tarjeta.
+  - **Tarjeta horizontal inferior:** Conservada sin alteraciones sustanciales.
+- **Archivos modificados:** `index.html`, `css/home.css` (versionado a `?v=21`)
+- **Commit P01:** `cb7c920`
+- **Verificación:** 0 errores en consola, 0 desbordamientos horizontales, alineación verificada por coordenadas DOM y capturas en `scratch/p02/`.
+
+---
+
+## 3. P03 — Sección de asesoría online
+
 - **Estado:** En progreso...
