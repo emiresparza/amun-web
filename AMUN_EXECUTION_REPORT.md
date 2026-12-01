@@ -64,4 +64,52 @@ Rama local: `design/homepage-final-refinement` (creada desde `chore/repository-c
 
 ## 4. P04 — Control de calidad integral
 
-- **Estado:** En progreso...
+- **Estado:** Completado y validado integralmente
+- **Correcciones implementadas en QA:**
+  - **Posicionamiento Hero en rango 1000–1240px (1024px):** Durante la auditoría visual a `1024px` se detectó que `.home-hero__note` ("Susana Ibarra Villena / Arquitecta UM") rozaba el rostro de Susana y `.home-hero__box` quedaba muy cerca del borde del trazo magenta. Se agregó un ajuste específico `@media (min-width:1000px) and (max-width:1240px)` para ubicar la firma en el cielo despejado (`top: 6%; right: 3%`) y equilibrar el ancho del contenedor semitransparente (`max-width: min(490px, 50%)`). Verificado visualmente en nueva captura `1024px`.
+- **Resultados de pruebas responsive (`index.html`):**
+
+| Viewport | Overflow horizontal | Imágenes rotas | Fuentes cargadas | Errores consola | Estado |
+| --- | --- | --- | --- | --- | --- |
+| `1920px` | No (`1920 / 1920`) | 0 (7 capas SVG OK) | League Spartan, DM Sans, Caveat | 0 | Aprobado |
+| `1440px` | No (`1440 / 1440`) | 0 (7 capas SVG OK) | League Spartan, DM Sans, Caveat | 0 | Aprobado |
+| `1280px` | No (`1280 / 1280`) | 0 (7 capas SVG OK) | League Spartan, DM Sans, Caveat | 0 | Aprobado |
+| `1024px` | No (`1024 / 1024`) | 0 (7 capas SVG OK) | League Spartan, DM Sans, Caveat | 0 | Aprobado (ajustado en P04) |
+| `768px` | No (`768 / 768`) | 0 (7 capas SVG OK) | League Spartan, DM Sans, Caveat | 0 | Aprobado |
+| `390px` | No (`390 / 390`) | 0 (7 capas SVG OK) | League Spartan, DM Sans, Caveat | 0 | Aprobado |
+| `360px` | No (`360 / 360`) | 0 (7 capas SVG OK) | League Spartan, DM Sans, Caveat | 0 | Aprobado |
+
+- **Verificación de regresiones en páginas interiores (1440px y 390px):**
+  - `servicios.html`: 0 errores consola, 0 overflow, 0 imágenes rotas.
+  - `nosotros.html`: 0 errores consola, 0 overflow, 0 imágenes rotas.
+  - `asesoria.html`: 0 errores consola, 0 overflow, 0 imágenes rotas.
+  - `contacto.html`: 0 errores consola, 0 overflow, 0 imágenes rotas.
+- **Verificaciones técnicas y accesibilidad:**
+  - Balance de llaves CSS (`css/home.css`): 262 abiertas / 262 cerradas (`OK`).
+  - Integridad de enlaces locales en `index.html`: 43 enlaces/activos verificados, 0 rutas faltantes.
+  - Anotaciones verdes `#66FF00` en código: `false` (ninguna incorporada).
+  - Accesibilidad botones solo-ícono: los 6 botones de WhatsApp poseen `aria-label` descriptivo único y SVG marcado con `aria-hidden="true"`; 0 enlaces vacíos sin `aria-label`.
+  - Animaciones preservadas: `drawCrayonStroke` (Hero) y `drawCrayonDiagnosis` (Asesoría) activas y compatibles con `prefers-reduced-motion`.
+  - Continuidad Hero → Servicios: `heroToSituationsGapPx = 0`.
+  - Escala del asset en Asesoría: `40.5%–42.7%` del ancho desktop, anclado a `left: 0`.
+- **Resultado de compilación:** Sitio estático sin paso de build/bundler (`HTML/CSS/JS` puro). Validación estructural, sintaxis CSS, carga HTTP 200 de recursos y ejecución en Chrome Headless aprobadas sin errores.
+- **Archivos modificados en todo el encargo:**
+  - `index.html` (versionado final `css/home.css?v=23`)
+  - `css/home.css`
+  - `AMUN_EXECUTION_REPORT.md`
+- **Commits locales en rama `design/homepage-final-refinement`:**
+  - `cb7c920` — `feat(home): refine hero translucent box, blue bottom transition, and signature (P01)`
+  - `69b30c7` — `feat(home): refine service cards layout, dots texture, typography, and buttons (P02)`
+  - `b464f6a` — `feat(home): enlarge consultation artwork, simplify copy, and refine price card (P03)`
+  - Commit P04 (ver `git log` tras cierre de esta etapa).
+- **Capturas comparativas generadas (fuera del repositorio):**
+  - Línea base: `C:\Users\emire\.gemini\antigravity\brain\d050849c-cfa0-4b8e-8b65-c4f7f4ed1df5\scratch\baseline\`
+  - Etapa P01: `C:\Users\emire\.gemini\antigravity\brain\d050849c-cfa0-4b8e-8b65-c4f7f4ed1df5\scratch\p01\`
+  - Etapa P02: `C:\Users\emire\.gemini\antigravity\brain\d050849c-cfa0-4b8e-8b65-c4f7f4ed1df5\scratch\p02\`
+  - Etapa P03: `C:\Users\emire\.gemini\antigravity\brain\d050849c-cfa0-4b8e-8b65-c4f7f4ed1df5\scratch\p03\`
+  - Etapa P04 (7 viewports): `C:\Users\emire\.gemini\antigravity\brain\d050849c-cfa0-4b8e-8b65-c4f7f4ed1df5\scratch\p04\`
+  - Páginas interiores: `C:\Users\emire\.gemini\antigravity\brain\d050849c-cfa0-4b8e-8b65-c4f7f4ed1df5\scratch\p04-interior\`
+- **Limitaciones / observaciones preexistentes (fuera de alcance P01–P03):**
+  - El navegador devuelve `404` para `/favicon.ico` raíz (preexistente en el repositorio; los favicons existen en `assets/favicon.*` pero `index.html` no declara `<link rel="icon">`). No se modificó por estar fuera del alcance.
+  - En `1024px`, el texto derecho del footer compartido (`css/site-chrome.css`) queda muy ajustado al borde derecho (preexistente en `site-chrome.css`, fuera del alcance de `home.css`).
+  - No se ejecutó `git push`, `merge` a `main`/`master` ni deploy a Cloudflare Pages, conforme a las restricciones globales.
