@@ -98,6 +98,7 @@
     if (reduced) {
       sections.forEach(function (s) { s.classList.add('in'); });
       units.forEach(function (u) { u.classList.add('on'); });
+      initProcessScroll();
       return;
     }
 
@@ -134,5 +135,103 @@
       if (!ticking) { ticking = true; requestAnimationFrame(sweep); }
     }, { passive: true });
     sweep();
+
+    // 7. Secuencia progresiva por scroll para el esquema de proceso (Servicios)
+    initProcessScroll();
   });
+
+  function initProcessScroll() {
+    var section = document.querySelector('.proceso-v2');
+    if (!section) return;
+    var pasos = Array.prototype.slice.call(section.querySelectorAll('.paso'));
+    if (!pasos.length) return;
+
+    function revealAll() {
+      pasos.forEach(function (p, i) {
+        p.classList.add('is-step-on');
+        if (i < pasos.length - 1) p.classList.add('is-conn-on');
+      });
+    }
+
+    if (reduced) {
+      revealAll();
+      return;
+    }
+
+    // 7 hitos ordenados: Etapa 1 (0) -> Conector 1 (1) -> Etapa 2 (2) -> ... -> Etapa 4 (6)
+    var maxStage = pasos.length * 2 - 2;
+    var revealed = -1;
+    var queued = -1;
+    var timer = null;
+
+    function applyStage(stage) {
+      var idx = Math.floor(stage / 2);
+      var isConn = stage % 2 === 1;
+      if (isConn) {
+        if (pasos[idx]) pasos[idx].classList.add('is-conn-on');
+      } else {
+        if (pasos[idx]) pasos[idx].classList.add('is-step-on');
+      }
+    }
+
+    function drainQueue() {
+      timer = null;
+      if (revealed >= queued) return;
+      revealed += 1;
+      applyStage(revealed);
+      if (revealed < queued) {
+        timer = setTimeout(drainQueue, 130);
+      }
+    }
+
+    function advanceTo(target) {
+      var clamped = Math.min(maxStage, Math.max(-1, target));
+      if (clamped <= queued) return;
+      queued = clamped;
+      if (!timer) drainQueue();
+    }
+
+    var pTick = false;
+    function updateProceso() {
+      pTick = false;
+      if (revealed >= maxStage) return;
+
+      var vh = window.innerHeight || 800;
+      var atEnd = window.scrollY + vh >= document.documentElement.scrollHeight - 8;
+      if (atEnd) {
+        advanceTo(maxStage);
+        return;
+      }
+
+      if (window.innerWidth <= 600) {
+        // Composición vertical en móvil: revela cada paso y su conector conforme entra en vista
+        var target = -1;
+        pasos.forEach(function (p, i) {
+          var r = p.getBoundingClientRect();
+          if (r.top <= vh * 0.86) target = Math.max(target, i * 2);
+          if (i < pasos.length - 1 && r.bottom <= vh * 0.84) target = Math.max(target, i * 2 + 1);
+        });
+        advanceTo(target);
+        return;
+      }
+
+      // Composición horizontal: progreso continuo ligado al scroll entre 90% y 38% del viewport
+      var rect = section.getBoundingClientRect();
+      if (rect.top > vh * 0.90) return;
+      var span = Math.max(180, vh * 0.52);
+      var progress = Math.min(1, Math.max(0, (vh * 0.90 - rect.top) / span));
+      advanceTo(Math.floor(progress * (maxStage + 0.99)));
+    }
+
+    function onScroll() {
+      if (!pTick) {
+        pTick = true;
+        requestAnimationFrame(updateProceso);
+      }
+    }
+
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll, { passive: true });
+    updateProceso();
+  }
 })();
