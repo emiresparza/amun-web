@@ -4,7 +4,7 @@
 .flow--sky { background:#EAF5FF; }
 .flow--cream { background:#FAF9F5; }
 .flow--blue { background:var(--f-blue); color:#fff; }
-.flow__inner { width:min(1160px,calc(100% - 56px)); margin:0 auto; }
+.flow__inner { width:var(--site-container-width, min(1160px,calc(100% - 56px))); margin:0 auto; }
 .flow__eyebrow { display:block; margin-bottom:10px; color:var(--f-rose); font:700 14px/1.25 'DM Sans',Arial,sans-serif; letter-spacing:.08em; text-transform:uppercase; }
 .flow--blue .flow__eyebrow { color:#FFB3D3; }
 .flow__title { font:700 clamp(36px,3.6vw,52px)/1 'League Spartan',Arial,sans-serif; letter-spacing:-.035em; }
@@ -17,7 +17,7 @@
 .tramites__grid { display:grid; grid-template-columns:repeat(5,1fr); gap:16px; margin-top:34px; }
 @media (max-width:1199px) { .tramites__grid { grid-template-columns:repeat(3,1fr); } }
 @media (max-width:999px) { .tramites__grid { grid-template-columns:repeat(2,1fr); } }
-.tramite { padding:20px 18px 22px; border:1px solid #E4E5E8; border-radius:12px; background:#fff; transition:transform .2s, box-shadow .2s, border-color .2s; scroll-margin-top:120px; }
+.tramite { padding:20px 18px 22px; border:1px solid #E4E5E8; border-radius:12px; background:#fff; transition:transform .2s, box-shadow .2s, border-color .2s; scroll-margin-top:var(--nav-anchor-offset, 110px); }
 .tramite:hover, .tramite:target { transform:translateY(-3px); border-color:var(--f-rose); box-shadow:0 8px 20px rgba(56,77,149,.1); }
 .tramite__top { display:flex; align-items:center; gap:16px; margin-bottom:14px; }
 .tramite__num { color:var(--f-rose); font:700 16px/1 'League Spartan',Arial,sans-serif; }
@@ -68,14 +68,12 @@
 
 @media (max-width:999px) {
   .flow { padding:52px 0; }
-  .flow__inner { width:calc(100% - 40px); }
   .proceso-v2__inner, .etapas__inner, .faq-groups { grid-template-columns:1fr; gap:30px; }
   .pasos { grid-template-columns:1fr 1fr; gap:26px 18px; }
   .paso + .paso::before { display:none; }
 }
 @media (max-width:600px) {
   .flow { padding:40px 0; }
-  .flow__inner { width:calc(100% - 36px); }
   .flow__title { font-size:36px; }
   .tramites__grid { grid-template-columns:1fr; }
   .paso__ico { width:46px; height:46px; }

@@ -6,85 +6,19 @@
   <meta name="description" content="Contacto — Amun Arquitectura. Cuéntanos tu caso y te orientamos sobre el siguiente paso. WhatsApp disponible.">
   <title>Contacto — AMUN Arquitectura</title>
 
-  <script>document.documentElement.classList.add("js-ready");setTimeout(function(){if(!window.__amunAnim)document.documentElement.classList.remove("js-ready")},3000)</script>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@500;600;700;800;900&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Caveat:wght@500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/reset.css">
-  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/variables.css?v=2">
   <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/components.css">
-  <link rel="stylesheet" href="css/animations.css">
-
-  <!-- Coordenadas en px del "Mockup Contacto V2" (941 px de ancho). -->
-  <style>
-    body { background: #fff; }
-
-    .form { --h: 1000; background-image: url("assets/img/bg-contacto-form.webp"); }
-
-    .h1-xl { font-weight: 800; letter-spacing: -0.05em; }
-
-    /* Espaciado vertical del formulario medido sobre el mockup */
-    .form-card { padding: calc(var(--u) * 31) calc(var(--u) * 21) calc(var(--u) * 30); }
-    .f-group { margin-bottom: calc(var(--u) * 26); }
-    .f-input, .f-select { height: calc(var(--u) * 40); }
-    .etapa { height: calc(var(--u) * 64); }
-    .f-label { font-size: calc(var(--u) * 11.8); line-height: 1.2; }
-    .f-check { margin: calc(var(--u) * 21) 0 calc(var(--u) * 30); }
-    .form-btns { display: grid; grid-template-columns: 266fr 242fr; gap: calc(var(--u) * 17); }
-    .form-btns .btn { height: calc(var(--u) * 47); font-size: calc(var(--u) * 16.5); }
-    .f-note { margin-top: calc(var(--u) * 17); font-size: calc(var(--u) * 11); }
-    .f-note .lock { width: calc(var(--u) * 20); height: calc(var(--u) * 20); border-radius: 50%; background: #3B3F4A; color: #fff; display: inline-flex; align-items: center; justify-content: center; }
-    .f-note .lock svg { width: 60%; height: 60%; }
-
-    /* Sidebar */
-    .side-card { border-radius: calc(var(--u) * 9); }
-    .side-card--rose { background: #FDEFF6; height: calc(var(--u) * 354); padding: calc(var(--u) * 22); }
-    .side-card--water { background: var(--bg-water); height: calc(var(--u) * 362); padding: calc(var(--u) * 34) calc(var(--u) * 22) 0; position: relative; }
-    .side-title { display: flex; align-items: center; gap: calc(var(--u) * 14); font-family: var(--font-heading); font-weight: 700; letter-spacing: -0.03em; font-size: calc(var(--u) * 22.4); margin-bottom: calc(var(--u) * 31); }
-    .side-title svg { width: calc(var(--u) * 33); height: calc(var(--u) * 41); color: var(--velvet-rose); stroke-width: 1.7; }
-    .side-steps { display: flex; flex-direction: column; gap: calc(var(--u) * 40); list-style: none; padding: 0; margin: 0; }
-    .side-step { display: flex; align-items: center; gap: calc(var(--u) * 20); font-size: calc(var(--u) * 13.3); line-height: 1.38; color: #555; }
-    .side-step b { width: calc(var(--u) * 37); height: calc(var(--u) * 37); border-radius: 50%; flex-shrink: 0; background: var(--velvet-rose); color: #fff; display: flex; align-items: center; justify-content: center; font-family: var(--font-heading); font-weight: 700; font-size: calc(var(--u) * 15); }
-    .side-wa { display: flex; align-items: center; gap: calc(var(--u) * 14); font-size: calc(var(--u) * 13.3); line-height: 1.4; color: #555; }
-    .side-wa svg { width: calc(var(--u) * 44); height: calc(var(--u) * 44); flex-shrink: 0; color: var(--wa-green); }
-    .side-num { position: relative; font-family: var(--font-heading); font-weight: 700; letter-spacing: -0.03em; font-size: calc(var(--u) * 31); line-height: 1; margin: calc(var(--u) * 33) 0 calc(var(--u) * 22); white-space: nowrap; }
-    .side-num .spark { right: calc(var(--u) * -10); top: calc(var(--u) * -30); width: calc(var(--u) * 26); height: calc(var(--u) * 26); }
-    .side-card .btn { width: 100%; height: calc(var(--u) * 48); font-size: calc(var(--u) * 16); font-weight: 600; }
-    .side-hours { display: flex; gap: calc(var(--u) * 14); border-top: 1px solid #CFDCEB; margin-top: calc(var(--u) * 24); padding-top: calc(var(--u) * 21); font-size: calc(var(--u) * 13); line-height: 1.45; color: #555; }
-    .side-hours svg { width: calc(var(--u) * 28); height: calc(var(--u) * 28); color: var(--midnight); flex-shrink: 0; stroke-width: 2; }
-    .side-hours strong { display: block; color: #111; font-weight: 600; }
-
-    #formSuccess { display: none; margin-top: calc(var(--u) * 14); padding: calc(var(--u) * 14); background: var(--bg-water); border-left: 4px solid var(--midnight); border-radius: 4px; font-size: calc(var(--u) * 12); }
-
-    @media (max-width: 999px) {
-      .form { background: #fff; }
-      .form-card { padding: 22px 16px; }
-      .f-group { margin-bottom: 16px; }
-      .f-input, .f-select { height: 48px; }
-      .etapa { height: auto; }
-      .f-label { font-size: 15px; }
-      .f-check { margin: 18px 0 22px; }
-      .form-btns { grid-template-columns: 1fr; gap: 12px; }
-      .form-btns .btn { height: 50px; font-size: 16px; }
-      .f-note { font-size: 13px; } .f-note .lock { width: 20px; height: 20px; }
-      .side-card--rose, .side-card--water { height: auto; padding: 22px 20px; margin-bottom: 16px; }
-      .side-title { font-size: 22px; margin-bottom: 20px; } .side-title svg { width: 30px; height: 36px; }
-      .side-steps { gap: 18px; }
-      .side-step { font-size: 15px; gap: 16px; } .side-step b { width: 36px; height: 36px; font-size: 16px; }
-      .side-wa { font-size: 15px; } .side-wa svg { width: 40px; height: 40px; }
-      .side-num { font-size: 30px; margin: 20px 0 16px; } .side-num .spark { display: none; }
-      .side-card .btn { height: 50px; font-size: 16px; }
-      .side-hours { font-size: 15px; } .side-hours svg { width: 26px; height: 26px; }
-      #formSuccess { font-size: 15px; padding: 14px; }
-    }
-  </style>
-  <link rel="stylesheet" href="css/site-chrome.css?v=2">
-  <link rel="stylesheet" href="css/contacto.css?v=6">
+  <link rel="stylesheet" href="css/site-chrome.css?v=4">
+  <link rel="stylesheet" href="css/contacto.css?v=9">
 </head>
-<body class="contact-page" id="top">
+<body class="contact-page contact-layout" id="top">
 
-  <!-- ═══════════ HEADER (sin CTA, como el mockup) ═══════════ -->
+  <!-- ═══════════ HEADER ═══════════ -->
   <header class="site-header" id="navbar">
     <div class="site-header__inner">
       <a class="site-brand" href="index.html" aria-label="AMUN Arquitectura, inicio"><span class="site-brand__name">AMUN</span><span class="site-brand__sub">ARQUITECTURA</span></a>
@@ -92,73 +26,37 @@
         <a class="site-nav-link" href="index.html">Inicio</a>
         <a class="site-nav-link" href="servicios.html">Servicios</a>
         <a class="site-nav-link" href="nosotros.html">Quiénes somos</a>
-        <a class="site-nav-link" href="asesoria.html">Asesoría online</a>
         <a class="site-nav-link" href="servicios.html#faq">Preguntas comunes</a>
+        <a class="site-nav-link" href="asesoria.html">Asesoría online</a>
         <a class="site-nav-link active" href="contacto.html" aria-current="page">Contacto</a>
       </nav>
-      <a class="site-cta" href="https://wa.me/56982827603" target="_blank" rel="noopener">Hablemos de tu proyecto<span class="site-arrow-circle site-arrow-circle--wa"><svg class="site-wa-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.84 9.84 0 0 0 12.04 2Zm.01 18.15h-.01a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.23 8.25-8.23 2.2 0 4.27.86 5.82 2.42a8.18 8.18 0 0 1 2.41 5.82c0 4.54-3.7 8.23-8.23 8.23Zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.12-.16.25-.64.81-.78.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.12-.14.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.14-1.18-.06-.1-.22-.16-.47-.28Z"/></svg></span></a>
-      <button class="site-header__hamburger" id="hamburger" type="button" aria-label="Abrir menú" aria-controls="mobileMenu" aria-expanded="false"><span></span><span></span><span></span></button>
+      <div class="site-header__actions">
+        <a class="site-cta" href="https://wa.me/56982827603" target="_blank" rel="noopener" aria-label="Hablemos de tu proyecto por WhatsApp"><svg class="site-wa-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.84 9.84 0 0 0 12.04 2Zm.01 18.15h-.01a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.23 8.25-8.23 2.2 0 4.27.86 5.82 2.42a8.18 8.18 0 0 1 2.41 5.82c0 4.54-3.7 8.23-8.23 8.23Zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.12-.16.25-.64.81-.78.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.12-.14.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.14-1.18-.06-.1-.22-.16-.47-.28Z"/></svg></a>
+        <button class="site-header__hamburger" id="hamburger" type="button" aria-label="Abrir menú" aria-controls="mobileMenu" aria-expanded="false"><span></span><span></span><span></span></button>
+      </div>
     </div>
     <nav class="site-mobile-menu" id="mobileMenu" aria-label="Navegación móvil">
       <a class="site-nav-link" href="index.html">Inicio</a>
-        <a class="site-nav-link" href="servicios.html">Servicios</a>
-        <a class="site-nav-link" href="nosotros.html">Quiénes somos</a>
-        <a class="site-nav-link" href="asesoria.html">Asesoría online</a>
-        <a class="site-nav-link" href="servicios.html#faq">Preguntas comunes</a>
-        <a class="site-nav-link active" href="contacto.html" aria-current="page">Contacto</a>
-      <a class="site-cta" href="https://wa.me/56982827603" target="_blank" rel="noopener">Hablemos de tu proyecto<span class="site-arrow-circle site-arrow-circle--wa"><svg class="site-wa-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.84 9.84 0 0 0 12.04 2Zm.01 18.15h-.01a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.23 8.25-8.23 2.2 0 4.27.86 5.82 2.42a8.18 8.18 0 0 1 2.41 5.82c0 4.54-3.7 8.23-8.23 8.23Zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.12-.16.25-.64.81-.78.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.12-.14.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.14-1.18-.06-.1-.22-.16-.47-.28Z"/></svg></span></a>
+      <a class="site-nav-link" href="servicios.html">Servicios</a>
+      <a class="site-nav-link" href="nosotros.html">Quiénes somos</a>
+      <a class="site-nav-link" href="servicios.html#faq">Preguntas comunes</a>
+      <a class="site-nav-link" href="asesoria.html">Asesoría online</a>
+      <a class="site-nav-link active" href="contacto.html" aria-current="page">Contacto</a>
     </nav>
   </header>
 
 
-  <!-- ═══════════ HERO ═══════════ -->
-  <section class="rep hero" aria-label="Cuéntanos tu caso">
-    <svg class="contacto-hero__stage hero-stage" viewBox="0 0 2560 1440" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-      <defs>
-        <filter id="crayonRoughContacto" x="-5%" y="-5%" width="110%" height="110%">
-          <feTurbulence type="turbulence" baseFrequency="0.015 0.04" numOctaves="4" seed="9" result="noise"/>
-          <feDisplacementMap in="SourceGraphic" in2="noise" scale="18" xChannelSelector="R" yChannelSelector="G"/>
-        </filter>
-        <mask id="contactoCrayonMask" maskUnits="userSpaceOnUse" x="0" y="0" width="2560" height="1440">
-          <path class="crayon-mask-path" filter="url(#crayonRoughContacto)"
-                d="M 962,1319 C 976.7,1312.5 1018.7,1294.8 1050,1280 C 1081.3,1265.2 1123.3,1251.7 1150,1230 C 1176.7,1208.3 1185.0,1180.0 1210,1150 C 1235.0,1120.0 1275.0,1083.3 1300,1050 C 1325.0,1016.7 1348.3,1000.0 1360,950 C 1371.7,900.0 1366.7,816.7 1370,750 C 1373.3,683.3 1380.0,616.7 1380,550 C 1380.0,483.3 1368.3,400.0 1370,350 C 1371.7,300.0 1375.0,280.0 1390,250 C 1405.0,220.0 1434.0,188.3 1460,170 C 1486.0,151.7 1516.0,140.0 1546,140 C 1576.0,140.0 1617.7,151.7 1640,170 C 1662.3,188.3 1668.3,220.0 1680,250 C 1691.7,280.0 1703.3,316.7 1710,350 C 1716.7,383.3 1708.3,421.7 1720,450 C 1731.7,478.3 1753.3,508.3 1780,520 C 1806.7,531.7 1846.7,523.3 1880,520 C 1913.3,516.7 1950.0,508.3 1980,500 C 2010.0,491.7 2033.3,483.3 2060,470 C 2086.7,456.7 2115.0,441.7 2140,420 C 2165.0,398.3 2183.3,368.3 2210,340 C 2236.7,311.7 2270.0,271.7 2300,250 C 2330.0,228.3 2360.0,211.7 2390,210 C 2420.0,208.3 2456.7,225.0 2480,240 C 2503.3,255.0 2516.8,283.3 2530,300 C 2543.2,316.7 2554.2,333.3 2559,340"
-                fill="none" stroke="#ffffff" stroke-width="200" stroke-linecap="round" stroke-linejoin="round" pathLength="1" />
-        </mask>
-      </defs>
-      <image class="hero-layer hero-layer--bg" href="assets/img/contacto-head-01-bg.webp" x="0" y="0" width="2560" height="1440" preserveAspectRatio="none" />
-      <image class="hero-layer hero-layer--city" href="assets/img/contacto-head-02-fondo.webp" x="0" y="0" width="2560" height="1440" preserveAspectRatio="none" />
-      <image class="hero-layer hero-layer--portrait" href="assets/img/contacto-head-03-personaje.webp" x="0" y="0" width="2560" height="1440" preserveAspectRatio="none" />
-      <image class="hero-layer hero-layer--crayon" href="assets/img/contacto-head-04-crayon.webp" x="0" y="0" width="2560" height="1440" mask="url(#contactoCrayonMask)" preserveAspectRatio="none" />
-    </svg>
-    <span class="abs eyebrow" style="--x:137;--y:110;--w:260">Contacto</span>
-    <h1 class="abs h h1-xl" style="--x:137;--y:128;--w:360">
-      <span class="line">Cuéntanos</span>
-      <span class="line">tu <span class="accent">caso.</span></span>
-    </h1>
-    <p class="abs p" style="--x:140;--y:250;--w:290">
-      Si todavía no sabes qué servicio necesitas, explícanos brevemente tu situación y podremos orientarte sobre el siguiente paso.
-    </p>
-    <div class="abs btn-row" style="--x:140;--y:332;--w:455">
-      <a href="#formulario" class="btn btn-primary btn-u">Enviar mi caso <span class="site-triangle" aria-hidden="true"></span></a>
-      <a href="https://wa.me/56982827603" class="btn btn-secondary btn-u" target="_blank" rel="noopener">
-        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#wa"/></svg>
-        Hablar por WhatsApp
-      </a>
-    </div>
-    <img class="m-only" src="assets/img/m-contacto-hero.webp" width="914" height="910"
-         alt="Susana Ibarra con documentos frente a edificios — Tu caso también importa">
-  </section>
-
-
   <!-- ═══════════ FORMULARIO + SIDEBAR ═══════════ -->
-  <section class="rep form" id="formulario" aria-label="Formulario de contacto">
-    <div class="abs form-intro" style="--x:200;--y:22;--w:360">
-      <span class="eyebrow">Formulario de contacto</span>
-      <h2 class="h"><span class="line">Conversemos con <span class="accent">claridad.</span></span></h2>
-      <p class="p">Déjanos algunos datos básicos para revisar tu situación y orientarte mejor.</p>
-    </div>
+  <main class="contact-main" id="formulario">
+    <div class="contact-shell">
+      <header class="contact-intro">
+        <span class="eyebrow">Formulario de contacto</span>
+        <h1 class="h">Conversemos con <span class="accent">claridad.</span></h1>
+        <p class="p">Déjanos algunos datos básicos para revisar tu situación y orientarte mejor.</p>
+      </header>
 
-    <form class="abs form-card" id="contactForm" novalidate style="--x:200;--y:86;--w:360">
+      <div class="contact-grid">
+        <form class="form-card" id="contactForm" novalidate>
       <div class="f-row">
         <div class="f-group">
           <label class="f-label" for="nombre">Nombre y apellido <span class="req">*</span></label>
@@ -252,35 +150,38 @@
       </div>
     </form>
 
-    <aside class="abs contact-aside" style="--x:575;--y:32;--w:170" aria-label="Información de contacto">
-      <div class="side-card side-card--rose">
-        <div class="side-title">
-          <svg class="ico" viewBox="0 0 20 24" aria-hidden="true"><path d="M12 1.5H3.5a2 2 0 0 0-2 2v17a2 2 0 0 0 2 2h13a2 2 0 0 0 2-2V8z"/><polyline points="12 1.5 12 8 18.5 8"/><line x1="5.5" y1="12.5" x2="14.5" y2="12.5"/><line x1="5.5" y1="16" x2="14.5" y2="16"/><line x1="5.5" y1="19.5" x2="11" y2="19.5"/></svg>
-          Antes de enviarlo
-        </div>
-        <ol class="side-steps">
-          <li class="side-step"><b>1</b><span>Cuéntanos tu situación<br>con palabras simples.</span></li>
-          <li class="side-step"><b>2</b><span>Si no sabes qué trámite<br>necesitas, te orientamos.</span></li>
-          <li class="side-step"><b>3</b><span style="white-space:nowrap">Si corresponde, te<br>propondremos el siguiente<br>paso según tu caso.</span></li>
-        </ol>
-      </div>
+        <aside class="contact-aside" aria-label="Información de contacto">
+          <div class="side-card side-card--rose">
+            <h2 class="side-title">
+              <svg class="ico" viewBox="0 0 20 24" aria-hidden="true"><path d="M12 1.5H3.5a2 2 0 0 0-2 2v17a2 2 0 0 0 2 2h13a2 2 0 0 0 2-2V8z"/><polyline points="12 1.5 12 8 18.5 8"/><line x1="5.5" y1="12.5" x2="14.5" y2="12.5"/><line x1="5.5" y1="16" x2="14.5" y2="16"/><line x1="5.5" y1="19.5" x2="11" y2="19.5"/></svg>
+              Antes de enviarlo
+            </h2>
+            <ol class="side-steps">
+              <li class="side-step"><b>1</b><span>Cuéntanos tu situación<br>con palabras simples.</span></li>
+              <li class="side-step"><b>2</b><span>Si no sabes qué trámite<br>necesitas, te orientamos.</span></li>
+              <li class="side-step"><b>3</b><span>Si corresponde, te<br>propondremos el siguiente<br>paso según tu caso.</span></li>
+            </ol>
+          </div>
 
-      <div class="side-card side-card--water" style="margin-top:calc(var(--u)*18)">
-        <div class="side-wa">
-          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#wa"/></svg>
-          <span>También puedes<br>escribirnos directamente<br>por WhatsApp</span>
-        </div>
-        <div class="side-num">+56 9 8282 7603
-          <svg class="spark" viewBox="0 0 22 22" aria-hidden="true"><g stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="4" y1="11" x2="12" y2="2"/><line x1="7" y1="15" x2="20" y2="9"/><line x1="9" y1="20" x2="19" y2="20"/></g></svg>
-        </div>
-        <a href="https://wa.me/56982827603" class="btn btn-primary" target="_blank" rel="noopener">Abrir WhatsApp <span class="site-triangle" aria-hidden="true"></span></a>
-        <div class="side-hours">
-          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-          <span><strong>Horario de atención</strong>Lunes a viernes<br>9:00 a 18:00 hrs.</span>
-        </div>
+          <div class="side-card side-card--water">
+            <div class="side-wa">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#wa"/></svg>
+              <span>También puedes<br>escribirnos directamente<br>por WhatsApp</span>
+            </div>
+            <div class="side-num">
+              <span>+56 9 8282 7603</span>
+              <svg class="spark" viewBox="0 0 22 22" aria-hidden="true"><g stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="4" y1="11" x2="12" y2="2"/><line x1="7" y1="15" x2="20" y2="9"/><line x1="9" y1="20" x2="19" y2="20"/></g></svg>
+            </div>
+            <a href="https://wa.me/56982827603" class="btn btn-primary" target="_blank" rel="noopener">Abrir WhatsApp <span class="site-triangle" aria-hidden="true"></span></a>
+            <div class="side-hours">
+              <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              <span><strong>Horario de atención</strong>Lunes a viernes<br>9:00 a 18:00 hrs.</span>
+            </div>
+          </div>
+        </aside>
       </div>
-    </aside>
-  </section>
+    </div>
+  </main>
 
 
   <!-- ═══════════ FOOTER (blanco) ═══════════ -->
@@ -311,7 +212,5 @@
   </svg>
 
   <script src="js/main.js?v=7"></script>
-  <script src="js/animations.js?v=7"></script>
-  <script src="js/interior-hero.js?v=7"></script>
 </body>
 </html>

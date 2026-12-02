@@ -1,0 +1,250 @@
+/* ============================================================
+   AMUN ARQUITECTURA — ClientsMarquee (Infinite Logo Marquee)
+   Componente autocontenido para reconocimiento de clientes.
+   ============================================================ */
+
+.clients-marquee {
+  /* ── Parámetros centralizados de diseño y animación ── */
+  --marquee-bg: #ffffff;
+  --marquee-section-py-top: 32px;
+  --marquee-section-py-bottom: 36px;
+  --marquee-header-gap: 24px;
+
+  /* Tipografía del título (sistema gráfico AMUN) */
+  --marquee-title-color: var(--gray-600, #646669);
+  --marquee-title-size: clamp(12px, 0.92vw, 13.5px);
+  --marquee-title-tracking: 0.14em;
+
+  /* Geometría de pista y celdas (Desktop ~5 logos visibles) */
+  --marquee-item-width: 180px;
+  --marquee-logo-height: 90px;
+  --marquee-gap: 56px;
+
+  /* Velocidad constante (~35 px/s) y duración fallback sin JS */
+  --marquee-speed: 35;
+  --marquee-duration: 34s;
+
+  /* Desvanecimiento horizontal en extremos (0px para desactivar) */
+  --marquee-fade-size: clamp(32px, 6%, 72px);
+
+  /* Normalización cromática no destructiva para archivos RGB en Logos-Clientes */
+  --marquee-color-fix: grayscale(100%);
+  --marquee-logo-opacity: 0.88;
+
+  /* Escalas ópticas individuales (compensan paddings internos de los canvas 1:1) */
+  --logo-scale-lacumbre: 2.04;
+  --logo-scale-mrsushi: 0.94;
+  --logo-scale-rym: 1.76;
+  --logo-scale-revesteel: 1.42;
+  --logo-scale-selecta: 0.95;
+
+  position: relative;
+  background-color: var(--marquee-bg);
+  padding-block: var(--marquee-section-py-top) var(--marquee-section-py-bottom);
+  overflow-x: clip;
+}
+
+.clients-marquee__inner {
+  position: relative;
+}
+
+/* ── Encabezado discreto, centrado y estático ── */
+.clients-marquee__header {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: var(--marquee-header-gap);
+}
+
+.clients-marquee__title {
+  margin: 0;
+  font-family: var(--font-body, 'DM Sans', Arial, sans-serif);
+  font-size: var(--marquee-title-size);
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: var(--marquee-title-tracking);
+  text-transform: uppercase;
+  text-align: center;
+  color: var(--marquee-title-color);
+}
+
+/* ── Ventana visible de la pista + desvanecimiento simétrico ── */
+.clients-marquee__viewport {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent 0,
+    #000 var(--marquee-fade-size),
+    #000 calc(100% - var(--marquee-fade-size)),
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    to right,
+    transparent 0,
+    #000 var(--marquee-fade-size),
+    #000 calc(100% - var(--marquee-fade-size)),
+    transparent 100%
+  );
+}
+
+/* ── Pista continua de 2 mitades idénticas ── */
+.clients-marquee__track {
+  display: flex;
+  align-items: center;
+  width: max-content;
+  will-change: transform;
+  animation: clientsMarqueeScroll var(--marquee-duration) linear infinite;
+}
+
+.clients-marquee__half {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.clients-marquee__group {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  gap: var(--marquee-gap);
+  padding-right: var(--marquee-gap);
+  margin: 0;
+  padding-left: 0;
+  list-style: none;
+}
+
+/* ── Celda óptica normalizada por logotipo ── */
+.clients-marquee__item {
+  flex: 0 0 auto;
+  width: var(--marquee-item-width);
+  height: var(--marquee-logo-height);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.clients-marquee__logo {
+  display: block;
+  width: auto;
+  height: 100%;
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  opacity: var(--marquee-logo-opacity);
+  transform: scale(var(--logo-scale, 1));
+  transform-origin: center center;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+/* Desaturación aplicada exclusivamente a los 3 archivos RGB del set */
+.clients-marquee__item--desaturate .clients-marquee__logo {
+  filter: var(--marquee-color-fix);
+}
+
+/* Compensaciones ópticas individuales sin alterar archivos originales */
+.clients-marquee__item--lacumbre {
+  --logo-scale: var(--logo-scale-lacumbre);
+}
+
+.clients-marquee__item--mrsushi {
+  --logo-scale: var(--logo-scale-mrsushi);
+}
+
+.clients-marquee__item--rym {
+  --logo-scale: var(--logo-scale-rym);
+}
+
+/* Nivela el blanco de fondo (#FDFEFF -> #FFFFFF) de RYM sin alterar el asset original */
+.clients-marquee__item--rym .clients-marquee__logo {
+  filter: brightness(1.015) contrast(1.02);
+}
+
+.clients-marquee__item--revesteel {
+  --logo-scale: var(--logo-scale-revesteel);
+}
+
+.clients-marquee__item--selecta {
+  --logo-scale: var(--logo-scale-selecta);
+}
+
+/* Recorte circular no destructivo para eliminar esquinas #F7F7F7 y equilibrar contraste */
+.clients-marquee__item--selecta .clients-marquee__logo {
+  clip-path: circle(48.8% at 49.8% 50.2%);
+  filter: var(--marquee-color-fix) contrast(1.12);
+}
+
+@keyframes clientsMarqueeScroll {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+/* ── Tablet (breakpoint existente AMUN: <= 999px) ── */
+@media (max-width: 999px) {
+  .clients-marquee {
+    --marquee-section-py-top: 28px;
+    --marquee-section-py-bottom: 32px;
+    --marquee-header-gap: 20px;
+    --marquee-item-width: 156px;
+    --marquee-logo-height: 78px;
+    --marquee-gap: 44px;
+    --marquee-duration: 29s;
+    --marquee-fade-size: clamp(24px, 5.5%, 52px);
+  }
+}
+
+/* ── Mobile (breakpoint existente AMUN: <= 600px) ── */
+@media (max-width: 600px) {
+  .clients-marquee {
+    --marquee-section-py-top: 24px;
+    --marquee-section-py-bottom: 28px;
+    --marquee-header-gap: 18px;
+    --marquee-title-size: 11.5px;
+    --marquee-title-tracking: 0.11em;
+    --marquee-item-width: 136px;
+    --marquee-logo-height: 68px;
+    --marquee-gap: 32px;
+    --marquee-duration: 24s;
+    --marquee-fade-size: clamp(18px, 6%, 32px);
+  }
+}
+
+/* ── Accesibilidad: preferencia de movimiento reducido ── */
+@media (prefers-reduced-motion: reduce) {
+  .clients-marquee__viewport {
+    -webkit-mask-image: none;
+    mask-image: none;
+    overflow: visible;
+  }
+
+  .clients-marquee__track {
+    width: 100%;
+    justify-content: center;
+    animation: none !important;
+    transform: none !important;
+    will-change: auto;
+  }
+
+  .clients-marquee__half {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .clients-marquee__half--clone {
+    display: none;
+  }
+
+  .clients-marquee__group {
+    flex-wrap: wrap;
+    justify-content: center;
+    padding-right: 0;
+    row-gap: 20px;
+  }
+}

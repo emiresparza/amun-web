@@ -30,4 +30,34 @@
 
   /* ── Espaciado ── */
   --space-3: 0.75rem;
+
+  /* ── Grilla global y navegación flotante ── */
+  --container-max: 1160px;
+  --container-gutter: 28px;
+  --site-container-width: min(var(--container-max), calc(100% - var(--container-gutter) * 2));
+  --nav-top: 20px;
+  --nav-height: 66px;
+  --nav-clearance: calc(var(--nav-top) + var(--nav-height));
+  --nav-anchor-offset: calc(var(--nav-clearance) + 24px);
+}
+
+@media (min-width: 1000px) and (max-width: 1240px) {
+  :root {
+    --nav-height: 62px;
+  }
+}
+
+@media (max-width: 999px) {
+  :root {
+    --nav-top: 14px;
+    --nav-height: 62px;
+  }
+}
+
+@media (max-width: 600px) {
+  :root {
+    --container-gutter: 18px;
+    --nav-top: 12px;
+    --nav-height: 58px;
+  }
 }

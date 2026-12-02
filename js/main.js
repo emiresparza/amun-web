@@ -13,30 +13,46 @@ document.addEventListener('DOMContentLoaded', () => {
  * Menú móvil hamburguesa
  */
 function initMobileMenu() {
+  const header = document.getElementById('navbar');
   const hamburger = document.getElementById('hamburger');
   const mobileMenu = document.getElementById('mobileMenu');
   if (!hamburger || !mobileMenu) return;
 
+  const closeMenu = () => {
+    hamburger.classList.remove('open');
+    mobileMenu.classList.remove('open');
+    hamburger.setAttribute('aria-expanded', 'false');
+    document.body.style.overflow = '';
+  };
+
   hamburger.addEventListener('click', () => {
     const isOpen = hamburger.classList.toggle('open');
     mobileMenu.classList.toggle('open');
-    hamburger.setAttribute('aria-expanded', isOpen);
+    hamburger.setAttribute('aria-expanded', String(isOpen));
     document.body.style.overflow = isOpen ? 'hidden' : '';
   });
 
   // Cerrar al clickear cualquier link
   const links = mobileMenu.querySelectorAll('a');
-  links.forEach(link => {
-    link.addEventListener('click', () => {
-      hamburger.classList.remove('open');
-      mobileMenu.classList.remove('open');
-      hamburger.setAttribute('aria-expanded', 'false');
-      document.body.style.overflow = '';
-    });
+  links.forEach(link => link.addEventListener('click', closeMenu));
+
+  // Cerrar al clickear fuera del navbar flotante
+  document.addEventListener('click', (event) => {
+    if (hamburger.classList.contains('open') && header && !header.contains(event.target)) {
+      closeMenu();
+    }
   });
+
+  // Cerrar al pasar a escritorio
+  window.addEventListener('resize', () => {
+    if (window.innerWidth >= 1000 && hamburger.classList.contains('open')) {
+      closeMenu();
+    }
+  }, { passive: true });
+
   document.addEventListener('keydown', (event) => {
     if (event.key === 'Escape' && hamburger.classList.contains('open')) {
-      hamburger.click();
+      closeMenu();
       hamburger.focus();
     }
   });

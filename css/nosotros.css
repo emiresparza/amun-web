@@ -36,7 +36,7 @@
 }
 @media (max-width: 1199px) {
   .about-page .about-hero {
-    padding-top: 52px;
+    padding-top: 112px;
   }
 }
 .about-page .about-hero__inner {
@@ -276,7 +276,6 @@
 }
 
 @media (min-width: 1000px) and (max-width: 1199px) {
-  .about-page .site-header { position: relative !important; }
   .about-page .about-hero__inner {
     grid-template-columns: 1fr 1.15fr;
   }
@@ -303,7 +302,7 @@
 }
 @media (max-width: 600px) {
   .about-page { --about-grid-size: 18px; }
-  .about-page .about-hero { padding: 36px 0 28px; }
+  .about-page .about-hero { padding: 92px 0 28px; }
   .about-page .about-hero__title { font-size: clamp(40px, 10.5vw, 50px); }
   .about-page .about-hero__lead { font-size: 16.5px; margin-top: 16px; }
   .about-page .about-hero__chips { margin-top: 16px; gap: 8px; }

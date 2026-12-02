@@ -29,7 +29,7 @@
 .services-page .faq-question:focus-visible { outline: 3px solid var(--svc-rose); outline-offset: 3px; }
 
 @media (min-width: 1000px) {
-  .services-page .hero { height:auto !important; min-height:max(600px,56.25vw); max-height:90vh; aspect-ratio:16/9; }
+  .services-page .hero { width:100%; height:auto !important; min-height:max(600px,56.25vw); aspect-ratio:16/9; }
   .services-page .hero > .abs,
   .services-page .cta > .abs { z-index: 2; }
   .services-page .cta { height: calc(var(--u) * 245); }
@@ -37,9 +37,6 @@
   .services-page .cta .btn-row { gap: 12px; margin-top: 18px; }
 }
 
-@media (min-width: 1000px) and (max-width: 1199px) {
-  .services-page .site-header { position: relative !important; }
-}
 @media (max-width: 1199px) {
   .services-page .rep { height: auto; padding: 42px max(20px,5vw); }
   .services-page .rep::before { display: none; }
@@ -68,6 +65,10 @@
   position: relative;
   overflow: hidden;
   background-image: none !important;
+}
+.services-page .hero {
+  overflow-x: clip;
+  overflow-y: visible;
 }
 .services-page .hero::before,
 .services-page .hero::after,
@@ -154,7 +155,8 @@
   .services-page .servicios-hero__stage {
     position: relative;
     width: 100%;
-    height: 380px;
+    height: auto;
+    aspect-ratio: 2560 / 1440;
     margin-bottom: 24px;
   }
   .services-page .servicios-cta-stage {
@@ -168,9 +170,15 @@
     object-position: center;
   }
 }
+@media (max-width: 999px) {
+  .services-page .servicios-hero__stage {
+    aspect-ratio: 2310 / 1440;
+  }
+}
 @media (max-width: 600px) {
   .services-page .servicios-hero__stage {
-    height: 320px;
+    height: auto;
+    aspect-ratio: 2110 / 1440;
   }
   .services-page .servicios-cta-stage {
     height: 240px;
@@ -208,9 +216,9 @@ html:not(.js-ready) .services-page .crayon-mask-path {
   left: auto;
   top: auto;
   z-index: 2;
-  width: min(1160px, calc(100% - 56px));
+  width: var(--site-container-width, min(1160px, calc(100% - 56px)));
   margin: 0 auto;
-  padding: clamp(118px, 9.5vw, 142px) 0 72px;
+  padding: calc(var(--nav-clearance, 86px) + clamp(45px, 3.1vw, 52px)) 0 72px;
 }
 .services-page .servicios-hero__box {
   max-width: min(568px, 48.5%);
@@ -237,7 +245,7 @@ html:not(.js-ready) .services-page .crayon-mask-path {
     min-height: 0;
     max-height: none;
     aspect-ratio: auto;
-    padding-top: 24px;
+    padding-top: calc(var(--nav-clearance, 82px) + 24px);
   }
   .services-page .servicios-hero__inner {
     width: 100%;
@@ -254,6 +262,9 @@ html:not(.js-ready) .services-page .crayon-mask-path {
   }
 }
 @media (max-width: 600px) {
+  .services-page .hero {
+    padding-top: calc(var(--nav-clearance, 70px) + 20px);
+  }
   .services-page .servicios-hero__box {
     max-width: 100%;
     padding: 22px 20px 24px;
@@ -293,7 +304,7 @@ html:not(.js-ready) .services-page .crayon-mask-path {
   border-radius: 12px;
   background: var(--bg-water, #ECF5FE);
   transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
-  scroll-margin-top: 120px;
+  scroll-margin-top: var(--nav-anchor-offset, 110px);
 }
 .services-page .tramite--wide {
   grid-column: span 2;

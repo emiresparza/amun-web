@@ -1,4 +1,4 @@
-﻿document.addEventListener('DOMContentLoaded', function () {
+document.addEventListener('DOMContentLoaded', function () {
   window.__homeReady = true;
   var root = document.documentElement;
   var hero = document.querySelector('.home-hero');
@@ -13,7 +13,10 @@
       stage.setAttribute('viewBox', '520 -80 2050 1600');
       stage.setAttribute('preserveAspectRatio', 'xMidYMax slice');
     } else if (window.innerWidth <= 999) {
-      stage.setAttribute('viewBox', '250 0 2310 1440');
+      stage.setAttribute('viewBox', '360 0 2200 1440');
+      stage.setAttribute('preserveAspectRatio', 'xMidYMax slice');
+    } else if (window.innerWidth <= 1240) {
+      stage.setAttribute('viewBox', '200 0 2360 1440');
       stage.setAttribute('preserveAspectRatio', 'xMidYMax slice');
     } else {
       stage.setAttribute('viewBox', '0 0 2560 1440');
