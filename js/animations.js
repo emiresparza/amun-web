@@ -99,6 +99,7 @@
       sections.forEach(function (s) { s.classList.add('in'); });
       units.forEach(function (u) { u.classList.add('on'); });
       initProcessScroll();
+      initAboutProcessScroll();
       return;
     }
 
@@ -136,8 +137,9 @@
     }, { passive: true });
     sweep();
 
-    // 7. Secuencia progresiva por scroll para el esquema de proceso (Servicios)
+    // 7. Secuencia progresiva por scroll para el esquema de proceso (Servicios y Quiénes somos)
     initProcessScroll();
+    initAboutProcessScroll();
   });
 
   function initProcessScroll() {
@@ -233,5 +235,106 @@
     window.addEventListener('scroll', onScroll, { passive: true });
     window.addEventListener('resize', onScroll, { passive: true });
     updateProceso();
+  }
+
+  function initAboutProcessScroll() {
+    var linea = document.querySelector('.about-page .como .linea');
+    if (!linea) return;
+    var steps = Array.prototype.slice.call(linea.querySelectorAll('.linea__step'));
+    if (!steps.length) return;
+
+    var count = steps.length;
+    var revealed = -1;
+    var queued = -1;
+    var maxProgress = 0;
+    var timer = null;
+
+    function completeAll() {
+      steps.forEach(function (s) { s.classList.add('is-step-on'); });
+      linea.style.setProperty('--linea-progress', '1');
+      revealed = count - 1;
+      queued = count - 1;
+      maxProgress = 1;
+    }
+
+    if (reduced) {
+      completeAll();
+      return;
+    }
+
+    function drainSteps() {
+      timer = null;
+      if (revealed >= queued) return;
+      revealed += 1;
+      if (steps[revealed]) steps[revealed].classList.add('is-step-on');
+      var stepProgress = count > 1 ? revealed / (count - 1) : 1;
+      if (stepProgress > maxProgress) {
+        maxProgress = stepProgress;
+        linea.style.setProperty('--linea-progress', maxProgress.toFixed(3));
+      }
+      if (revealed < queued) {
+        timer = setTimeout(drainSteps, 140);
+      }
+    }
+
+    function advanceSteps(targetIdx, rawProgress) {
+      var clampedIdx = Math.min(count - 1, Math.max(-1, targetIdx));
+      if (clampedIdx > queued) {
+        queued = clampedIdx;
+        if (!timer) drainSteps();
+      }
+      if (typeof rawProgress === 'number' && !timer) {
+        var clampedP = Math.min(1, Math.max(0, rawProgress));
+        if (clampedP > maxProgress) {
+          maxProgress = clampedP;
+          linea.style.setProperty('--linea-progress', maxProgress.toFixed(3));
+        }
+      }
+    }
+
+    var tick = false;
+    function updateLinea() {
+      tick = false;
+      if (revealed >= count - 1 && maxProgress >= 1) return;
+
+      var vh = window.innerHeight || 800;
+      var atEnd = window.scrollY + vh >= document.documentElement.scrollHeight - 8;
+      if (atEnd) {
+        advanceSteps(count - 1, 1);
+        return;
+      }
+
+      if (window.innerWidth <= 999) {
+        // Composición vertical en tablet/móvil: activa cada etapa al entrar en lectura
+        var target = -1;
+        steps.forEach(function (s, i) {
+          if (s.getBoundingClientRect().top <= vh * 0.84) target = i;
+        });
+        var vertP = target >= 0 && count > 1 ? target / (count - 1) : 0;
+        advanceSteps(target, vertP);
+        return;
+      }
+
+      // Composición horizontal en desktop: progreso continuo vinculado al scroll
+      var rect = linea.getBoundingClientRect();
+      if (rect.top > vh * 0.88) return;
+      var span = Math.max(220, vh * 0.48);
+      var progress = Math.min(1, Math.max(0, (vh * 0.88 - rect.top) / span));
+      var targetIdx = progress >= 0.92
+        ? count - 1
+        : Math.floor(progress * (count - 0.15));
+      advanceSteps(targetIdx, progress);
+    }
+
+    function onScroll() {
+      if (!tick) {
+        tick = true;
+        requestAnimationFrame(updateLinea);
+      }
+    }
+
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll, { passive: true });
+    updateLinea();
   }
 })();
