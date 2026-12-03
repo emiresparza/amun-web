@@ -1,19 +1,50 @@
 /* ============================================================
-   AMUN ARQUITECTURA — Design Tokens / Variables CSS
+   AMUN ARQUITECTURA — Design Tokens / Sistema Visual Global
+   Fuente única de verdad basada en la landing y navbar AMUN.
    ============================================================ */
 
 :root {
-  /* ── Colores de marca ── */
-  --midnight: #1F33FC;
-  --velvet-rose: #FD0080;
-  --velvet-rose-dark: #D9006E;
+  /* ── Colores de marca (paleta oficial consolidada) ── */
+  --amun-blue: #384D95;
+  --amun-blue-deep: #2B3D7A;
+  --amun-rose: #E63E88;
+  --amun-rose-dark: #CC2F75;
+  --amun-rose-tint: #FFB3D3;
+  --amun-rose-soft: #FDEFF6;
+  --amun-rose-soft-hover: #FCE2F0;
+  --amun-rose-wash: #FDF1F7;
+  --amun-hero-box: rgba(250, 204, 226, 0.62);
+  --amun-hero-box-mobile: rgba(252, 224, 238, 0.86);
+
+  /* ── Superficies y neutros ── */
+  --amun-white: #FFFFFF;
+  --amun-cream: #FAF9F5;
+  --amun-sky-1: #F4FAFF;
+  --amun-sky-2: #EAF5FF;
+  --amun-sky-3: #DCEEFF;
+  --amun-sky-4: #CFE7FF;
+  --amun-water: #ECF5FE;
+  --amun-ink: #111111;
+  --amun-body: rgba(17, 17, 17, 0.78);
+  --amun-body-strong: rgba(17, 17, 17, 0.86);
+  --amun-muted: #5C606A;
+  --amun-border: #DDE2EA;
+  --amun-border-subtle: rgba(56, 77, 149, 0.12);
+  --amun-border-water: #D7E7F8;
+  --amun-dot-color: rgba(56, 77, 149, 0.14);
+  --amun-dot-size: 18px;
+
+  /* ── Alias retrocompatibles ── */
+  --midnight: var(--amun-blue);
+  --velvet-rose: var(--amun-rose);
+  --velvet-rose-dark: var(--amun-rose-dark);
   --black: #000000;
-  --bg-crema: #FAF9F5;
-  --bg-water: #ECF5FE;
-  --rose-pref: #FC5CB6;
+  --bg-crema: var(--amun-cream);
+  --bg-water: var(--amun-water);
+  --rose-pref: var(--amun-rose);
   --wa-green: #08B60A;
-  --line: #E3E6EA;
-  --gray-600: #646669;
+  --line: var(--amun-border);
+  --gray-600: var(--amun-muted);
   --gray-800: #222222;
 
   /* ── Tipografías ── */
@@ -28,10 +59,9 @@
   --text-h2: clamp(2rem, 4vw, 3.6rem);
   --text-hero: clamp(2.6rem, 5vw, 4.5rem);
 
-  /* ── Espaciado ── */
+  /* ── Espaciado y grilla global ── */
   --space-3: 0.75rem;
-
-  /* ── Grilla global y navegación flotante ── */
+  --section-py: 72px;
   --container-max: 1160px;
   --container-gutter: 28px;
   --site-container-width: min(var(--container-max), calc(100% - var(--container-gutter) * 2));
@@ -39,6 +69,48 @@
   --nav-height: 66px;
   --nav-clearance: calc(var(--nav-top) + var(--nav-height));
   --nav-anchor-offset: calc(var(--nav-clearance) + 24px);
+
+  /* ── Radios de borde ── */
+  --radius-xs: 4px;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+  --radius-pill: 9999px;
+
+  /* ── Elevaciones y sombras (Niveles 0–3) ── */
+  --shadow-0: none;
+  --shadow-1: 0 4px 12px rgba(24, 36, 78, 0.07), 0 1px 3px rgba(24, 36, 78, 0.04);
+  --shadow-1-dark: 0 6px 18px rgba(10, 20, 60, 0.18);
+  --shadow-2: 0 10px 24px rgba(24, 36, 78, 0.12), 0 3px 8px rgba(24, 36, 78, 0.06);
+  --shadow-2-dark: 0 12px 28px rgba(10, 20, 60, 0.26), 0 3px 8px rgba(10, 20, 60, 0.14);
+  --shadow-3: 0 10px 28px rgba(24, 36, 78, 0.18), 0 2px 8px rgba(24, 36, 78, 0.10);
+  --shadow-btn-rose: 0 3px 10px rgba(230, 62, 136, 0.20);
+  --shadow-btn-blue: 0 3px 10px rgba(56, 77, 149, 0.18);
+  --shadow-btn-hover: 0 6px 16px rgba(24, 36, 78, 0.18);
+
+  /* ── Motion Design System ── */
+  --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-interactive: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --dur-fast: 180ms;
+  --dur-hover: 220ms;
+  --dur-reveal: 700ms;
+  --dur-reveal-slow: 860ms;
+  --rise-sm: 12px;
+  --rise-md: 16px;
+  --shift-x: 14px;
+  --stagger-step: 75ms;
+  --hover-lift: -2px;
+  --hover-lift-card: -3px;
+  --active-scale: 0.985;
+
+  /* ── Estados interactivos y foco accesible ── */
+  --focus-ring-rose: 2px solid var(--amun-rose);
+  --focus-ring-blue: 2px solid var(--amun-blue);
+  --focus-ring-light: 2px solid #FFFFFF;
+  --focus-offset: 3px;
+  --focus-halo-blue: 0 0 0 3px rgba(56, 77, 149, 0.16);
+  --focus-halo-rose: 0 0 0 3px rgba(230, 62, 136, 0.18);
 }
 
 @media (min-width: 1000px) and (max-width: 1240px) {
@@ -49,13 +121,20 @@
 
 @media (max-width: 999px) {
   :root {
+    --section-py: 52px;
     --nav-top: 14px;
     --nav-height: 62px;
+    --dur-reveal: 580ms;
+    --dur-reveal-slow: 720ms;
+    --rise-sm: 10px;
+    --rise-md: 12px;
+    --shift-x: 10px;
   }
 }
 
 @media (max-width: 600px) {
   :root {
+    --section-py: 40px;
     --container-gutter: 18px;
     --nav-top: 12px;
     --nav-height: 58px;

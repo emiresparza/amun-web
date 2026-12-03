@@ -39,8 +39,8 @@
       h.querySelectorAll('.line > .li').forEach(function (li, i) { li.style.setProperty('--li', i); });
     });
 
-    // 2. Trazos: todos los íconos de línea y destellos
-    document.querySelectorAll('svg.ico, svg.spark').forEach(function (svg) {
+    // 2. Trazos: íconos de línea y destellos dentro de contenedores animados (.rep o [data-reveal])
+    document.querySelectorAll('.rep svg.ico, .rep svg.spark, [data-reveal] svg.ico, [data-reveal] svg.spark').forEach(function (svg) {
       svg.setAttribute('data-draw', '');
       svg.querySelectorAll('path, line, polyline, circle, rect, polygon').forEach(function (s) {
         s.setAttribute('pathLength', '1');
@@ -98,6 +98,7 @@
     if (reduced) {
       sections.forEach(function (s) { s.classList.add('in'); });
       units.forEach(function (u) { u.classList.add('on'); });
+      initFlowReveals();
       initProcessScroll();
       initAboutReveals();
       initAboutProcessScroll();
@@ -140,11 +141,113 @@
       sweep();
     }
 
-    // 7. Secuencias editoriales y de proceso (Servicios y Quiénes somos)
+    // 7. Secuencias editoriales y de proceso (todas las páginas interiores)
+    initFlowReveals();
     initProcessScroll();
     initAboutReveals();
     initAboutProcessScroll();
   });
+
+  /**
+   * Sistema unificado de scroll reveal ([data-reveal="up" | "stagger"])
+   * Coherente con la landing: aparición única, sin reinicios, con red de seguridad.
+   */
+  function initFlowReveals() {
+    var targets = Array.prototype.slice.call(document.querySelectorAll('[data-reveal]'));
+    if (!targets.length) return;
+
+    // Asignar índice escalonado limitado (máx. 5) a hijos de grillas/listas
+    targets.forEach(function (el) {
+      if (el.getAttribute('data-reveal') === 'stagger') {
+        Array.prototype.forEach.call(el.children, function (child, idx) {
+          child.style.setProperty('--reveal-i', String(Math.min(idx, 5)));
+        });
+      }
+    });
+
+    function revealEl(el) {
+      if (el.classList.contains('is-revealed')) return;
+      el.classList.add('is-revealed');
+      var isStagger = el.getAttribute('data-reveal') === 'stagger';
+      var settleWait = isStagger ? 1120 : 820;
+      setTimeout(function () { el.classList.add('is-settled'); }, settleWait);
+    }
+
+    if (reduced) {
+      targets.forEach(function (el) {
+        el.classList.add('is-revealed', 'is-settled');
+      });
+      return;
+    }
+
+    var vh = window.innerHeight || 800;
+    var immediate = [];
+    var deferred = [];
+
+    targets.forEach(function (el) {
+      var rect = el.getBoundingClientRect();
+      if (rect.top < vh * 0.92) {
+        immediate.push(el);
+      } else {
+        deferred.push(el);
+      }
+    });
+
+    // Elementos ya visibles al cargar: entrada editorial en secuencia con doble rAF
+    if (immediate.length) {
+      immediate.forEach(function (el, idx) {
+        if (!el.style.getPropertyValue('--reveal-d')) {
+          el.style.setProperty('--reveal-d', Math.min(idx * 80, 240) + 'ms');
+        }
+      });
+      requestAnimationFrame(function () {
+        requestAnimationFrame(function () {
+          immediate.forEach(revealEl);
+        });
+      });
+    }
+
+    if (!deferred.length) return;
+
+    var remaining = deferred.length;
+    var flowObs = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting || entry.boundingClientRect.top < 0) {
+          revealEl(entry.target);
+          flowObs.unobserve(entry.target);
+          remaining -= 1;
+          if (remaining <= 0) flowObs.disconnect();
+        }
+      });
+    }, { rootMargin: '0px 0px -6% 0px', threshold: 0.04 });
+
+    deferred.forEach(function (el) { flowObs.observe(el); });
+
+    // Red de seguridad ante scroll rápido, saltos de ancla (#faq, #regularizaciones) o fin de página
+    var fTick = false;
+    function sweepFlow() {
+      fTick = false;
+      if (remaining <= 0) return;
+      var winH = window.innerHeight || 800;
+      var atEnd = window.scrollY + winH >= document.documentElement.scrollHeight - 8;
+      var limit = atEnd ? winH + 40 : winH * 0.94;
+      deferred.forEach(function (el) {
+        if (!el.classList.contains('is-revealed') && el.getBoundingClientRect().top < limit) {
+          revealEl(el);
+          flowObs.unobserve(el);
+          remaining -= 1;
+        }
+      });
+      if (remaining <= 0) flowObs.disconnect();
+    }
+    window.addEventListener('scroll', function () {
+      if (!fTick && remaining > 0) {
+        fTick = true;
+        requestAnimationFrame(sweepFlow);
+      }
+    }, { passive: true });
+    window.addEventListener('pageshow', sweepFlow);
+  }
 
   function initProcessScroll() {
     var section = document.querySelector('.proceso-v2');
@@ -296,6 +399,31 @@
     }, { threshold: 0.15, rootMargin: '0px 0px -4% 0px' });
 
     targets.forEach(function (el) { revealObs.observe(el); });
+
+    // Red de seguridad para saltos de ancla o scroll rápido en Quiénes somos
+    var aTick = false;
+    function sweepAbout() {
+      aTick = false;
+      if (remaining <= 0) return;
+      var winH = window.innerHeight || 800;
+      var atEnd = window.scrollY + winH >= document.documentElement.scrollHeight - 8;
+      var limit = atEnd ? winH + 40 : winH * 0.94;
+      targets.forEach(function (el) {
+        if (!el.classList.contains('is-revealed') && el.getBoundingClientRect().top < limit) {
+          revealTarget(el);
+          revealObs.unobserve(el);
+          remaining -= 1;
+        }
+      });
+      if (remaining <= 0) revealObs.disconnect();
+    }
+    window.addEventListener('scroll', function () {
+      if (!aTick && remaining > 0) {
+        aTick = true;
+        requestAnimationFrame(sweepAbout);
+      }
+    }, { passive: true });
+    window.addEventListener('pageshow', sweepAbout);
   }
 
   function initAboutProcessScroll() {

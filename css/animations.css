@@ -18,13 +18,59 @@
    ============================================================ */
 
 :root {
-  --ease: cubic-bezier(.2, .7, .2, 1);
-  --dur: 850ms;
-  --rise: 18px;
+  --ease: var(--ease-editorial, cubic-bezier(0.22, 1, 0.36, 1));
+  --dur: var(--dur-reveal, 700ms);
+  --rise: var(--rise-md, 16px);
 }
 
 @media (max-width: 999px) {
-  :root { --dur: 600ms; --rise: 10px; }
+  :root { --dur: var(--dur-reveal, 580ms); --rise: var(--rise-sm, 10px); }
+}
+
+/* ── Sistema editorial unificado ([data-reveal]) para secciones en flujo ── */
+.js-ready [data-reveal="up"] {
+  opacity: 0;
+  transform: translate3d(0, var(--rise-sm, 12px), 0);
+  transition:
+    opacity var(--dur-reveal, 700ms) var(--ease-editorial, cubic-bezier(0.22, 1, 0.36, 1)) var(--reveal-d, 0ms),
+    transform var(--dur-reveal, 700ms) var(--ease-editorial, cubic-bezier(0.22, 1, 0.36, 1)) var(--reveal-d, 0ms);
+}
+.js-ready [data-reveal="up"].is-revealed {
+  opacity: 1;
+  transform: none;
+}
+.js-ready [data-reveal="up"].is-settled {
+  transition-duration: var(--dur-hover, 220ms);
+  transition-delay: 0ms;
+}
+
+.js-ready [data-reveal="stagger"] > * {
+  opacity: 0;
+  transform: translate3d(0, var(--rise-sm, 12px), 0);
+  transition:
+    opacity var(--dur-reveal, 700ms) var(--ease-editorial, cubic-bezier(0.22, 1, 0.36, 1)) calc(var(--reveal-i, 0) * var(--stagger-step, 75ms)),
+    transform var(--dur-reveal, 700ms) var(--ease-editorial, cubic-bezier(0.22, 1, 0.36, 1)) calc(var(--reveal-i, 0) * var(--stagger-step, 75ms)),
+    box-shadow var(--dur-hover, 220ms) var(--ease-interactive, ease),
+    border-color var(--dur-hover, 220ms) var(--ease-interactive, ease),
+    background-color var(--dur-hover, 220ms) var(--ease-interactive, ease);
+}
+.js-ready [data-reveal="stagger"].is-revealed > * {
+  opacity: 1;
+  transform: none;
+}
+.js-ready [data-reveal="stagger"].is-settled > * {
+  transition:
+    transform var(--dur-hover, 220ms) var(--ease-interactive, ease),
+    box-shadow var(--dur-hover, 220ms) var(--ease-interactive, ease),
+    border-color var(--dur-hover, 220ms) var(--ease-interactive, ease),
+    background-color var(--dur-hover, 220ms) var(--ease-interactive, ease);
+}
+
+/* Fallback sin JavaScript */
+html:not(.js-ready) [data-reveal],
+html:not(.js-ready) [data-reveal="stagger"] > * {
+  opacity: 1 !important;
+  transform: none !important;
 }
 
 /* ── Floración de color del fondo ── */
@@ -53,30 +99,30 @@
 }
 .js-ready [data-a="up"].on { opacity: 1; transform: none; }
 
-/* ── Titulares línea por línea ── */
+/* ── Titulares línea por línea (secciones .rep) ── */
 @media (min-width: 1000px) {
-  .js-ready .h .line {
+  .js-ready .rep .h .line {
     /* recorta solo por abajo (con margen para descendentes): la línea sube desde "debajo del renglón" */
     clip-path: inset(-60% -5% -0.28em -5%);
   }
-  .js-ready .h .line > .li {
+  .js-ready .rep .h .line > .li {
     display: inline-block;
     transform: translateY(calc(100% + 0.3em));
-    transition: transform 1000ms var(--ease) calc(var(--d, 0ms) + var(--li, 0) * 95ms);
+    transition: transform 900ms var(--ease) calc(var(--d, 0ms) + var(--li, 0) * 90ms);
   }
-  .js-ready .h.on .line > .li { transform: none; }
+  .js-ready .rep .h.on .line > .li { transform: none; }
 }
 @media (max-width: 999px) {
-  .js-ready .h { opacity: 0; transform: translateY(var(--rise)); transition: opacity var(--dur) var(--ease), transform var(--dur) var(--ease); }
-  .js-ready .h.on { opacity: 1; transform: none; }
+  .js-ready .rep .h { opacity: 0; transform: translateY(var(--rise)); transition: opacity var(--dur) var(--ease), transform var(--dur) var(--ease); }
+  .js-ready .rep .h.on { opacity: 1; transform: none; }
 }
 
-/* ── Acento que se tiñe de rosa ── */
-.js-ready .h .accent {
+/* ── Acento que se tiñe de rosa (secciones .rep) ── */
+.js-ready .rep .h .accent {
   color: #111;
-  transition: color 900ms var(--ease) calc(var(--d, 0ms) + 650ms);
+  transition: color 850ms var(--ease) calc(var(--d, 0ms) + 550ms);
 }
-.js-ready .h.on .accent { color: var(--velvet-rose); }
+.js-ready .rep .h.on .accent { color: var(--velvet-rose); }
 
 /* ── Trazos que se dibujan ── */
 .js-ready [data-draw] :is(path, line, polyline, circle, rect, polygon) {
@@ -85,7 +131,8 @@
   transition: stroke-dashoffset 1200ms var(--ease) calc(var(--d, 0ms) + 200ms);
 }
 .js-ready .on [data-draw] :is(path, line, polyline, circle, rect, polygon),
-.js-ready [data-draw].on :is(path, line, polyline, circle, rect, polygon) { stroke-dashoffset: 0; }
+.js-ready [data-draw].on :is(path, line, polyline, circle, rect, polygon),
+.js-ready .is-revealed [data-draw] :is(path, line, polyline, circle, rect, polygon) { stroke-dashoffset: 0; }
 
 /* ── Movimiento reducido: todo en su estado final ── */
 @media (prefers-reduced-motion: reduce) {
@@ -93,7 +140,7 @@
     transition: none !important;
   }
   .js-ready .rep[data-bloom]::before { filter: none; transform: none; opacity: 1; }
-  .js-ready [data-a], .js-ready .m-only, .js-ready .h { opacity: 1 !important; transform: none !important; filter: none !important; }
+  .js-ready [data-a], .js-ready [data-reveal], .js-ready [data-reveal="stagger"] > *, .js-ready .m-only, .js-ready .h { opacity: 1 !important; transform: none !important; filter: none !important; }
   .js-ready .h .line { clip-path: none; }
   .js-ready .h .line > .li { transform: none !important; }
   .js-ready .h .accent { color: var(--velvet-rose); }

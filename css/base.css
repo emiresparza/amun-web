@@ -61,3 +61,15 @@ p {
   color: var(--velvet-rose);
   line-height: 1.2;
 }
+
+/* ── Foco accesible global por teclado ── */
+:where(a, button, summary, input, select, textarea, [tabindex]):focus-visible {
+  outline: var(--focus-ring-rose);
+  outline-offset: var(--focus-offset);
+}
+
+/* ── Selección de texto coherente con la marca ── */
+::selection {
+  background: rgba(230, 62, 136, 0.18);
+  color: var(--amun-ink);
+}

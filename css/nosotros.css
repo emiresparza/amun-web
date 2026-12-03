@@ -1,32 +1,26 @@
-/* Nosotras: diseño editorial y sistema de movimiento refinado. */
+/* Nosotras: diseño editorial y sistema de movimiento conectado a Design Tokens. */
 .about-page {
-  --about-blue: #384D95;
-  --about-rose: #E63E88;
+  --about-blue: var(--amun-blue, #384D95);
+  --about-rose: var(--amun-rose, #E63E88);
   --about-grid-size: 22px;
   --about-grid-bg: #FCFCFA;
   --about-grid-line: rgba(120, 126, 138, 0.17);
-  --about-ease: cubic-bezier(0.22, 1, 0.36, 1);
-  --about-dur-hover: 250ms;
-  --about-dur-base: 760ms;
-  --about-dur-slow: 880ms;
-  --about-rise: 22px;
-  --about-shift-x: 16px;
+  --about-ease: var(--ease-editorial, cubic-bezier(0.22, 1, 0.36, 1));
+  --about-dur-hover: var(--dur-hover, 220ms);
+  --about-dur-base: var(--dur-reveal, 700ms);
+  --about-dur-slow: var(--dur-reveal-slow, 860ms);
+  --about-rise: var(--rise-md, 16px);
+  --about-shift-x: var(--shift-x, 14px);
   background: #fff;
-}
-@media (max-width: 999px) {
-  .about-page {
-    --about-dur-base: 660ms;
-    --about-dur-slow: 760ms;
-    --about-rise: 16px;
-    --about-shift-x: 10px;
-  }
 }
 .about-page .eyebrow { margin-bottom: 10px; color: var(--about-rose); font: 700 14px/1.25 'DM Sans', Arial, sans-serif; letter-spacing: .08em; }
 .about-page .accent { color: var(--about-rose); }
-.about-page .p { color: rgba(0, 0, 0, .78); font: 400 18px/1.45 'DM Sans', Arial, sans-serif; }
-.about-page .btn-u { width: auto; min-width: 0; min-height: 50px; height: auto; margin-top: 16px; padding: 11px 18px; gap: 18px; border-radius: 6px; background: var(--about-rose); color: #fff; font: 600 16px/1.2 'DM Sans', Arial, sans-serif; box-shadow: 0 3px 8px rgba(230, 62, 136, .16); }
-.about-page .btn-u:hover { background: var(--about-rose); filter: brightness(.94); transform: translateY(-2px); box-shadow: 0 5px 13px rgba(24, 36, 78, .16); }
-.about-page .btn-u:focus-visible { outline: 3px solid var(--about-rose); outline-offset: 3px; }
+.about-page .p { color: var(--amun-body, rgba(17, 17, 17, .78)); font: 400 18px/1.45 'DM Sans', Arial, sans-serif; }
+.about-page .btn-u { width: auto; min-width: 0; min-height: 50px; height: auto; margin-top: 16px; padding: 11px 18px; gap: 18px; border-radius: var(--radius-sm, 6px); background: var(--about-rose); color: #fff; font: 600 16px/1.2 'DM Sans', Arial, sans-serif; box-shadow: var(--shadow-btn-rose); }
+@media (hover: hover) and (pointer: fine) {
+  .about-page .btn-u:hover { background: var(--amun-rose-dark, #CC2F75); transform: translateY(var(--hover-lift, -2px)); box-shadow: var(--shadow-btn-hover); }
+}
+.about-page .btn-u:focus-visible { outline: var(--focus-ring-rose); outline-offset: var(--focus-offset); }
 
 /* ═══════════ FASE C01: FONDO CUADRICULADO VECTORIAL CONTINUO ═══════════ */
 .about-page .about-grid-canvas {
@@ -472,12 +466,13 @@
 .about-page .principio {
   position: relative;
   overflow: hidden;
-  border: 1px solid rgba(56, 77, 149, 0.10);
-  box-shadow: 0 2px 10px rgba(56, 77, 149, 0.04);
+  border: 1px solid var(--amun-border-subtle, rgba(56, 77, 149, 0.12));
+  border-radius: var(--radius-lg, 12px);
+  box-shadow: var(--shadow-1);
   transition:
-    transform var(--about-dur-hover) var(--about-ease),
-    box-shadow var(--about-dur-hover) var(--about-ease),
-    border-color var(--about-dur-hover) var(--about-ease);
+    transform var(--about-dur-hover) var(--ease-interactive, ease),
+    box-shadow var(--about-dur-hover) var(--ease-interactive, ease),
+    border-color var(--about-dur-hover) var(--ease-interactive, ease);
 }
 .about-page .principio::before {
   content: "";
@@ -525,11 +520,9 @@
 @media (hover: hover) and (pointer: fine) {
   .about-page .principio:hover,
   .js-ready .about-page [data-about-reveal="cards"].is-revealed .principio:hover {
-    transform: translate3d(0, -5px, 0);
-    border-color: rgba(230, 62, 136, 0.48);
-    box-shadow:
-      0 12px 26px rgba(56, 77, 149, 0.10),
-      0 3px 10px rgba(230, 62, 136, 0.08);
+    transform: translate3d(0, var(--hover-lift-card, -3px), 0);
+    border-color: rgba(230, 62, 136, 0.44);
+    box-shadow: var(--shadow-2);
     transition-duration: var(--about-dur-hover);
     transition-delay: 0ms;
   }
@@ -610,29 +603,27 @@
 .about-page .cta__card {
   max-width: 440px;
   padding: 26px 30px 28px;
-  border: 1px solid rgba(56, 77, 149, 0.08);
-  border-radius: 14px;
-  background: rgba(255, 255, 255, 0.85);
-  box-shadow: 0 6px 22px rgba(24, 36, 78, 0.06);
+  border: 1px solid var(--amun-border-subtle, rgba(56, 77, 149, 0.12));
+  border-radius: var(--radius-lg, 12px);
+  background: rgba(255, 255, 255, 0.88);
+  box-shadow: var(--shadow-1);
   transition:
-    transform var(--about-dur-hover) var(--about-ease),
-    box-shadow var(--about-dur-hover) var(--about-ease),
-    border-color var(--about-dur-hover) var(--about-ease);
+    transform var(--about-dur-hover) var(--ease-interactive, ease),
+    box-shadow var(--about-dur-hover) var(--ease-interactive, ease),
+    border-color var(--about-dur-hover) var(--ease-interactive, ease);
 }
 .js-ready .about-page .cta__card[data-about-reveal="up"].is-settled {
   transition:
-    transform var(--about-dur-hover) var(--about-ease),
-    box-shadow var(--about-dur-hover) var(--about-ease),
-    border-color var(--about-dur-hover) var(--about-ease);
+    transform var(--about-dur-hover) var(--ease-interactive, ease),
+    box-shadow var(--about-dur-hover) var(--ease-interactive, ease),
+    border-color var(--about-dur-hover) var(--ease-interactive, ease);
 }
 @media (hover: hover) and (pointer: fine) {
   .about-page .cta__card:hover,
   .js-ready .about-page .cta__card.is-revealed:hover {
-    transform: translate3d(0, -4px, 0);
+    transform: translate3d(0, var(--hover-lift-card, -3px), 0);
     border-color: rgba(230, 62, 136, 0.36);
-    box-shadow:
-      0 14px 32px rgba(24, 36, 78, 0.11),
-      0 3px 10px rgba(230, 62, 136, 0.07);
+    box-shadow: var(--shadow-2);
     transition-duration: var(--about-dur-hover);
     transition-delay: 0ms;
   }

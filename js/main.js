@@ -63,6 +63,11 @@ function initBackToTop() {
   if (!button) return;
   const update = () => button.classList.toggle('is-visible', window.scrollY > 400);
   window.addEventListener('scroll', update, { passive: true });
+  button.addEventListener('click', (event) => {
+    event.preventDefault();
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    window.scrollTo({ top: 0, behavior: prefersReduced ? 'auto' : 'smooth' });
+  });
   update();
 }
 

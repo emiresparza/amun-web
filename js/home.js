@@ -102,10 +102,18 @@ document.addEventListener('DOMContentLoaded', function () {
   root.classList.add('home-js');
   if (document.body) document.body.classList.add('home-js');
 
+  function revealPiece(el) {
+    if (el.classList.contains('is-visible')) return;
+    el.classList.add('is-visible');
+    if (el.classList.contains('situation') || el.classList.contains('home-price')) {
+      setTimeout(function () { el.classList.add('is-settled'); }, 1150);
+    }
+  }
+
   var observer = new IntersectionObserver(function (entries) {
     entries.forEach(function (entry) {
       if (!entry.isIntersecting) return;
-      entry.target.classList.add('is-visible');
+      revealPiece(entry.target);
       observer.unobserve(entry.target);
     });
   }, { rootMargin: '0px 0px -8% 0px', threshold: 0 });
@@ -128,7 +136,7 @@ document.addEventListener('DOMContentLoaded', function () {
   function sweep() {
     pieces.forEach(function (piece) {
       if (piece.getBoundingClientRect().top < window.innerHeight * .95) {
-        piece.classList.add('is-visible');
+        revealPiece(piece);
         observer.unobserve(piece);
       }
     });

@@ -1,7 +1,7 @@
-/* Servicios: composición del mockup V2 con la escala visual de Home. */
+/* Servicios: composición del mockup V2 conectada a los Design Tokens globales. */
 .services-page {
-  --svc-blue: #384D95;
-  --svc-rose: #E63E88;
+  --svc-blue: var(--amun-blue, #384D95);
+  --svc-rose: var(--amun-rose, #E63E88);
   background: #fff;
 }
 .services-page .rep { background-color: #fff; }
@@ -10,23 +10,24 @@
 .services-page .h { font-weight: 700; letter-spacing: -.035em; line-height: .98; }
 .services-page .accent,
 .services-page .h.on .accent { color: var(--svc-rose); }
-.services-page .p { color: rgba(0,0,0,.78); font: 400 18px/1.45 'DM Sans',Arial,sans-serif; }
+.services-page .p { color: var(--amun-body, rgba(17,17,17,.78)); font: 400 18px/1.45 'DM Sans',Arial,sans-serif; }
 .services-page .hero .h { font-size: clamp(48px,5vw,72px); line-height: .95; }
 .services-page .hero .p { font-size: 20px; line-height: 1.4; }
 .services-page .cta .h { font-size: clamp(40px,3.9vw,56px); }
 .services-page .btn-u {
   width: auto; min-width: 0; min-height: 50px; height: auto;
-  padding: 11px 18px; gap: 18px; border-radius: 6px;
+  padding: 11px 18px; gap: 18px; border-radius: var(--radius-sm, 6px);
   font: 600 16px/1.2 'DM Sans',Arial,sans-serif;
-  box-shadow: 0 3px 8px rgba(230,62,136,.16);
 }
-.services-page .btn-primary { background: var(--svc-rose); }
-.services-page .btn-primary:hover { background: var(--svc-rose); filter: brightness(.94); box-shadow: 0 5px 13px rgba(24,36,78,.16); }
-.services-page .btn-secondary { color: var(--svc-blue); border: 1.5px solid var(--svc-blue); box-shadow: none; }
-.services-page .btn-secondary:hover { background: var(--svc-blue); color: #fff; }
+.services-page .btn-primary { background: var(--svc-rose); box-shadow: var(--shadow-btn-rose); }
+.services-page .btn-secondary { color: var(--svc-blue); border: 1.5px solid var(--svc-blue); box-shadow: var(--shadow-0); }
+@media (hover: hover) and (pointer: fine) {
+  .services-page .btn-primary:hover { background: var(--amun-rose-dark, #CC2F75); transform: translateY(var(--hover-lift, -2px)); box-shadow: var(--shadow-btn-hover); }
+  .services-page .btn-secondary:hover { background: var(--svc-blue); color: #fff; transform: translateY(var(--hover-lift, -2px)); box-shadow: var(--shadow-btn-hover); }
+}
 .services-page .btn .site-triangle { flex: none; }
 .services-page .btn:focus-visible,
-.services-page .faq-question:focus-visible { outline: 3px solid var(--svc-rose); outline-offset: 3px; }
+.services-page .faq-question:focus-visible { outline: var(--focus-ring-rose); outline-offset: var(--focus-offset); }
 
 @media (min-width: 1000px) {
   .services-page .hero { width:100%; height:auto !important; min-height:max(600px,56.25vw); aspect-ratio:16/9; }
@@ -223,8 +224,8 @@ html:not(.js-ready) .services-page .crayon-mask-path {
 .services-page .servicios-hero__box {
   max-width: min(568px, 48.5%);
   padding: 32px 36px 36px;
-  border-radius: 16px;
-  background: rgba(250, 204, 226, .62);
+  border-radius: var(--radius-xl, 16px);
+  background: var(--amun-hero-box, rgba(250, 204, 226, .62));
 }
 .services-page .servicios-hero__box .eyebrow {
   margin-bottom: 14px;
@@ -287,8 +288,8 @@ html:not(.js-ready) .services-page .crayon-mask-path {
 /* ═══════════ REVISIÓN B — FASE 02: GRILLA 4-4-2 Y TEXTURA PUNTEADA ═══════════ */
 .services-page .tramites {
   background-color: #fff;
-  background-image: radial-gradient(circle, rgba(56, 77, 149, .15) .9px, transparent 1.1px);
-  background-size: 18px 18px;
+  background-image: radial-gradient(circle, var(--amun-dot-color, rgba(56, 77, 149, .14)) .85px, transparent 1.05px);
+  background-size: var(--amun-dot-size, 18px) var(--amun-dot-size, 18px);
 }
 .services-page .tramites__grid {
   display: grid;
@@ -300,20 +301,28 @@ html:not(.js-ready) .services-page .crayon-mask-path {
   display: flex;
   flex-direction: column;
   padding: 24px 22px 26px;
-  border: 1px solid #D7E7F8;
-  border-radius: 12px;
-  background: var(--bg-water, #ECF5FE);
-  transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+  border: 1px solid var(--amun-border-water, #D7E7F8);
+  border-radius: var(--radius-lg, 12px);
+  background: var(--amun-water, #ECF5FE);
+  transition: transform var(--dur-hover, 220ms) var(--ease-interactive, ease), box-shadow var(--dur-hover, 220ms) var(--ease-interactive, ease), border-color var(--dur-hover, 220ms) var(--ease-interactive, ease);
   scroll-margin-top: var(--nav-anchor-offset, 110px);
 }
 .services-page .tramite--wide {
   grid-column: span 2;
 }
-.services-page .tramite:hover,
 .services-page .tramite:target {
-  transform: translateY(-2px);
   border-color: var(--svc-rose);
-  box-shadow: 0 6px 16px rgba(56, 77, 149, .09);
+  box-shadow: var(--shadow-2);
+}
+@media (hover: hover) and (pointer: fine) {
+  .services-page .tramite:hover,
+  .js-ready .services-page [data-reveal="stagger"].is-revealed .tramite:hover {
+    transform: translateY(var(--hover-lift-card, -3px));
+    border-color: var(--svc-rose);
+    box-shadow: var(--shadow-2);
+    transition-duration: var(--dur-hover, 220ms);
+    transition-delay: 0ms;
+  }
 }
 .services-page .tramite__top {
   display: flex;
@@ -433,8 +442,8 @@ html:not(.js-ready) .services-page .crayon-mask-path {
 /* Estados iniciales de animación (solo con JS activo; sin JS todo es visible) */
 .js-ready .services-page .paso {
   opacity: 0;
-  transform: translateY(12px);
-  transition: opacity 420ms cubic-bezier(.2, .7, .2, 1), transform 420ms cubic-bezier(.2, .7, .2, 1);
+  transform: translateY(var(--rise-sm, 12px));
+  transition: opacity 420ms var(--ease-editorial, cubic-bezier(.22, 1, .36, 1)), transform 420ms var(--ease-editorial, cubic-bezier(.22, 1, .36, 1));
 }
 .js-ready .services-page .paso.is-step-on {
   opacity: 1;
@@ -443,7 +452,7 @@ html:not(.js-ready) .services-page .crayon-mask-path {
 .js-ready .services-page .paso:not(:last-child)::after {
   opacity: 0;
   transform: scaleX(0);
-  transition: transform 360ms cubic-bezier(.2, .7, .2, 1), opacity 240ms ease;
+  transition: transform 360ms var(--ease-editorial, cubic-bezier(.22, 1, .36, 1)), opacity 240ms ease;
 }
 .js-ready .services-page .paso.is-conn-on:not(:last-child)::after {
   opacity: 1;
