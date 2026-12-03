@@ -74,11 +74,11 @@
       <div class="f-row">
         <div class="f-group">
           <label class="f-label" for="nombre">Nombre y apellido <span class="req">*</span></label>
-          <input class="f-input" type="text" id="nombre" name="Nombre" placeholder="Tu nombre completo" autocomplete="name" required>
+          <input class="f-input" type="text" id="nombre" name="nombre" placeholder="Tu nombre completo" autocomplete="name" required>
         </div>
         <div class="f-group">
           <label class="f-label" for="whatsapp">WhatsApp <span class="req">*</span></label>
-          <input class="f-input" type="tel" id="whatsapp" name="WhatsApp" placeholder="+56 9 1234 5678" autocomplete="tel" required>
+          <input class="f-input" type="tel" id="whatsapp" name="whatsapp" placeholder="+56 9 1234 5678" autocomplete="tel" required>
         </div>
       </div>
       <div class="f-row">
@@ -88,53 +88,53 @@
         </div>
         <div class="f-group">
           <label class="f-label" for="ciudad">Comuna o ciudad <span class="req">*</span></label>
-          <input class="f-input" type="text" id="ciudad" name="Comuna o ciudad" placeholder="Ej. Santiago, Valdivia, Temuco" required>
+          <input class="f-input" type="text" id="ciudad" name="ciudad" placeholder="Ej. Santiago, Valdivia, Temuco" required>
         </div>
       </div>
 
       <div class="f-group">
         <label class="f-label" for="situacion">¿Cuál es tu situación? <span class="req">*</span></label>
-        <select id="situacion" name="Situación" class="f-select" required>
+        <select id="situacion" name="situacion" class="f-select" required>
           <option value="" disabled selected>Selecciona una opción</option>
-          <option>Construí sin permiso</option>
-          <option>Recibí una notificación de la DOM</option>
-          <option>Quiero construir</option>
-          <option>Necesito regularizar</option>
-          <option>Quiero subdividir un terreno</option>
-          <option>Quiero fusionar terrenos</option>
-          <option>Necesito habilitar un local comercial</option>
-          <option>Tengo un expediente observado o rechazado</option>
-          <option>Soy arquitecto/a o constructor/a y necesito apoyo</option>
-          <option>Otro</option>
+          <option value="construi-sin-permiso">Construí sin permiso</option>
+          <option value="notificacion-dom">Recibí una notificación de la DOM</option>
+          <option value="quiero-construir">Quiero construir</option>
+          <option value="necesito-regularizar">Necesito regularizar</option>
+          <option value="subdividir">Quiero subdividir un terreno</option>
+          <option value="fusionar">Quiero fusionar terrenos</option>
+          <option value="local-comercial">Necesito habilitar un local comercial</option>
+          <option value="expediente-observado">Tengo un expediente observado o rechazado</option>
+          <option value="profesional">Soy arquitecto/a o constructor/a y necesito apoyo</option>
+          <option value="otro">Otro</option>
         </select>
       </div>
 
       <fieldset class="f-group">
         <legend class="f-label">¿En qué etapa estás? <span class="req">*</span></legend>
         <div class="etapas">
-          <label class="etapa"><input type="radio" name="Etapa" value="Solo tengo una idea" required> <span>Solo tengo<br>una idea</span></label>
-          <label class="etapa"><input type="radio" name="Etapa" value="Estoy evaluando"> <span>Estoy<br>evaluando</span></label>
-          <label class="etapa"><input type="radio" name="Etapa" value="La obra está próxima"> <span>La obra está<br>próxima</span></label>
-          <label class="etapa"><input type="radio" name="Etapa" value="Ya tengo un terreno"> <span>Ya tengo<br>un terreno</span></label>
-          <label class="etapa"><input type="radio" name="Etapa" value="Fue observado o rechazado"> <span>Fue observado<br>o rechazado</span></label>
+          <label class="etapa"><input type="radio" name="etapa" value="solo-idea" required> <span>Solo tengo<br>una idea</span></label>
+          <label class="etapa"><input type="radio" name="etapa" value="evaluando"> <span>Estoy<br>evaluando</span></label>
+          <label class="etapa"><input type="radio" name="etapa" value="obra-proxima"> <span>La obra está<br>próxima</span></label>
+          <label class="etapa"><input type="radio" name="etapa" value="ya-terreno"> <span>Ya tengo<br>un terreno</span></label>
+          <label class="etapa"><input type="radio" name="etapa" value="fue-observado"> <span>Fue observado<br>o rechazado</span></label>
         </div>
       </fieldset>
 
       <div class="f-group">
         <label class="f-label" for="descripcion">Cuéntanos brevemente tu caso <span class="req">*</span></label>
-        <textarea class="f-textarea" id="descripcion" name="Caso" placeholder="Cuéntanos tu situación, qué necesitas y cualquier detalle relevante..." required></textarea>
+        <textarea class="f-textarea" id="descripcion" name="descripcion" placeholder="Cuéntanos tu situación, qué necesitas y cualquier detalle relevante..." required></textarea>
       </div>
 
       <fieldset class="f-group" style="margin-bottom:0">
         <legend class="f-label">¿Cómo prefieres que te contactemos?</legend>
         <div class="pref">
           <label class="pref-option">
-            <input type="radio" name="Prefiere contacto por" value="WhatsApp" checked>
+            <input type="radio" name="preferencia" value="whatsapp" checked>
             <svg viewBox="0 0 24 24" fill="var(--velvet-rose)" aria-hidden="true"><use href="#wa"/></svg>
             <span><span class="pref-option__t">WhatsApp</span><span class="pref-option__s">Respuesta más rápida</span></span>
           </label>
           <label class="pref-option">
-            <input type="radio" name="Prefiere contacto por" value="Correo">
+            <input type="radio" name="preferencia" value="email">
             <svg class="ico" viewBox="0 0 24 24" style="color:var(--midnight)" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="1.5"/><polyline points="3 6 12 13 21 6"/></svg>
             <span class="pref-option__t">Email</span>
           </label>
@@ -142,12 +142,12 @@
       </fieldset>
 
       <label class="f-check">
-        <input type="checkbox" id="acepto" required>
+        <input type="checkbox" id="acepto" name="acepto" required>
         <span>Acepto que AMUN use estos datos para responder mi consulta. El envío se procesa mediante el servicio externo FormSubmit. <span style="color:var(--velvet-rose)">*</span></span>
       </label>
 
       <div class="form-btns">
-        <button type="submit" class="btn btn-primary">Enviar consulta <span class="site-triangle" aria-hidden="true"></span></button>
+        <button type="submit" class="btn btn-primary">Revisar contacto <span class="site-triangle" aria-hidden="true"></span></button>
         <a href="https://wa.me/56982827603" class="btn btn-secondary" target="_blank" rel="noopener">
           <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#wa"/></svg>
           Hablar por WhatsApp
@@ -160,7 +160,7 @@
       </p>
 
       <div id="formSuccess" role="alert" aria-live="assertive">
-        Enviando tu consulta… Si en unos segundos no avanza, escríbenos por «Hablar por WhatsApp».
+        Enviando tu consulta…
       </div>
     </form>
 
