@@ -12,7 +12,7 @@
   <link rel="stylesheet" href="css/variables.css?v=2">
   <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/components.css">
-  <link rel="stylesheet" href="css/home.css?v=25">
+  <link rel="stylesheet" href="css/home.css?v=26">
   <link rel="stylesheet" href="css/clients-marquee.css?v=1">
   <script>document.documentElement.classList.add('home-js');setTimeout(function(){if(!window.__homeReady)document.documentElement.classList.remove('home-js')},3000)</script>
   <link rel="stylesheet" href="css/site-chrome.css?v=4">
@@ -63,11 +63,40 @@
                   stroke-linejoin="round"
                   pathLength="1" />
           </mask>
+          <clipPath id="heroClipTreesTL">
+            <rect x="0" y="0" width="900" height="805" />
+          </clipPath>
+          <clipPath id="heroClipTreesTR">
+            <rect x="1780" y="0" width="780" height="440" />
+          </clipPath>
+          <clipPath id="heroClipTreesMR">
+            <polygon points="1960,440 2560,440 2560,1118 1960,1049" />
+          </clipPath>
+          <clipPath id="heroClipWallStatic">
+            <polygon points="0,825.5 2560,1119.2 2560,1440 0,1440" />
+          </clipPath>
         </defs>
         <rect class="hero-layer hero-layer--blue-fill" x="-500" y="1160" width="3560" height="420" fill="#384D95" />
         <image class="hero-layer hero-layer--bg" href="assets/img/hero-01-bg.webp" x="0" y="0" width="2560" height="1440" preserveAspectRatio="none" />
         <image class="hero-layer hero-layer--city" href="assets/img/hero-02-ciudad.webp" x="0" y="0" width="2560" height="1440" preserveAspectRatio="none" />
-        <image class="hero-layer hero-layer--trees" href="assets/img/hero-03-arboles.webp" x="0" y="0" width="2560" height="1440" preserveAspectRatio="none" />
+        <g class="hero-layer hero-layer--trees">
+          <g class="hero-foliage hero-foliage--tl">
+            <g transform="translate(-8 -8)">
+              <image href="assets/img/hero-03-arboles.webp" x="0" y="0" width="2560" height="1440" preserveAspectRatio="none" clip-path="url(#heroClipTreesTL)" />
+            </g>
+          </g>
+          <g class="hero-foliage hero-foliage--tr">
+            <g transform="translate(8 -8)">
+              <image href="assets/img/hero-03-arboles.webp" x="0" y="0" width="2560" height="1440" preserveAspectRatio="none" clip-path="url(#heroClipTreesTR)" />
+            </g>
+          </g>
+          <g class="hero-foliage hero-foliage--mr">
+            <g transform="translate(8 4)">
+              <image href="assets/img/hero-03-arboles.webp" x="0" y="0" width="2560" height="1440" preserveAspectRatio="none" clip-path="url(#heroClipTreesMR)" />
+            </g>
+          </g>
+        </g>
+        <image class="hero-layer hero-layer--wall" href="assets/img/hero-03-arboles.webp" x="0" y="0" width="2560" height="1440" preserveAspectRatio="none" clip-path="url(#heroClipWallStatic)" />
         <image class="hero-layer hero-layer--portrait" href="assets/img/hero-04-susana.webp" x="0" y="0" width="2560" height="1440" preserveAspectRatio="none" />
         <image class="hero-layer hero-layer--crayon" href="assets/img/hero-05-crayon.webp" x="0" y="0" width="2560" height="1440" mask="url(#heroCrayonMask)" preserveAspectRatio="none" />
       </svg>
@@ -298,7 +327,7 @@
   </footer>
   <a class="back-to-top" href="#top" aria-label="Volver arriba"><span class="site-triangle site-triangle--up" aria-hidden="true"></span></a>
   <script src="js/main.js"></script>
-  <script src="js/home.js?v=17"></script>
+  <script src="js/home.js?v=18"></script>
   <script src="js/clients-marquee.js?v=1"></script>
 </body>
 </html>

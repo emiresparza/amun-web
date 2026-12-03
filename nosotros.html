@@ -16,7 +16,7 @@
   <link rel="stylesheet" href="css/components.css">
   <link rel="stylesheet" href="css/animations.css">
   <link rel="stylesheet" href="css/site-chrome.css?v=4">
-  <link rel="stylesheet" href="css/nosotros.css?v=9">
+  <link rel="stylesheet" href="css/nosotros.css?v=10">
   <link rel="stylesheet" href="css/flow.css?v=5">
 </head>
 <body class="about-page" id="top">
@@ -81,11 +81,11 @@
     <!-- ═══════════ QUIÉNES SOMOS ═══════════ -->
     <section class="flow quienes" aria-labelledby="quienes-title">
       <div class="flow__inner quienes__inner">
-        <div class="quienes__art" aria-hidden="true">
+        <div class="quienes__art" data-about-reveal="collage-bloom" aria-hidden="true">
           <img src="assets/img/nosotros-toon-01-fondo.webp" alt="" loading="lazy">
           <img src="assets/img/nosotros-toon-01-personaje.webp" alt="" loading="lazy">
         </div>
-        <div>
+        <div class="quienes__copy" data-about-reveal="copy">
           <span class="flow__eyebrow">Quiénes somos</span>
           <h2 class="flow__title" id="quienes-title">Amun Arquitectura</h2>
           <p class="quienes__quote">«En Amun transformamos la complejidad normativa en soluciones claras, desde la experiencia».</p>
@@ -99,12 +99,12 @@
     <section class="flow detras" aria-labelledby="detras-title">
       <div class="flow__inner detras__inner">
         <figure class="detras__fig">
-          <div class="detras__photo">
+          <div class="detras__photo" data-about-reveal="collage-layers">
             <img src="assets/img/nosotros-frente-01-fondo.webp" alt="" aria-hidden="true" loading="lazy">
             <img src="assets/img/nosotros-frente-02-figura.webp" alt="Susana Ibarra Villena, arquitecta fundadora de Amun Arquitectura" loading="lazy">
           </div>
         </figure>
-        <div class="detras__copy">
+        <div class="detras__copy" data-about-reveal="copy">
           <span class="flow__eyebrow">Detrás de Amun</span>
           <h2 class="flow__title" id="detras-title">Susana Ibarra Villena</h2>
           <p class="detras__role">Arquitecta y fundadora de Amun Arquitectura</p>
@@ -121,13 +121,13 @@
   <!-- ═══════════ ¿POR QUÉ NACE AMUN? ═══════════ -->
   <section class="flow flow--blue porque" aria-labelledby="porque-title">
     <div class="flow__inner porque__inner">
-      <div>
+      <div class="porque__copy" data-about-reveal="copy">
         <span class="flow__eyebrow">Nuestra historia</span>
         <h2 class="flow__title" id="porque-title">¿Por qué nace Amun?</h2>
         <p class="flow__lead">Conocer de cerca el funcionamiento municipal también me permitió comprender las dificultades que enfrentan quienes necesitan <strong>obtener un permiso</strong>, <strong>regularizar una construcción</strong> o resolver una observación. Muchas veces, no saben qué hacer, cómo hacerlo o por dónde empezar.</p>
         <p class="flow__lead">Amun nace para dar respuesta a esa necesidad: entregar <strong>orientación técnica, soluciones claras y acompañamiento real</strong>, para que los trámites municipales sean más comprensibles y las personas puedan tomar <strong>decisiones informadas</strong> y avanzar en sus proyectos.</p>
       </div>
-      <blockquote class="porque__quote">Porque detrás de cada trámite, hay un proyecto que necesita avanzar.</blockquote>
+      <blockquote class="porque__quote" data-about-reveal="editorial">Porque detrás de cada trámite, hay un proyecto que necesita avanzar.</blockquote>
     </div>
   </section>
 
@@ -153,13 +153,15 @@
   <!-- ═══════════ ¿QUÉ NOS MUEVE? ═══════════ -->
   <section class="flow flow--sky mueve" aria-labelledby="mueve-title">
     <div class="flow__inner">
-      <span class="flow__eyebrow">¿Qué nos mueve?</span>
-      <h2 class="flow__title" id="mueve-title">Los principios que guían nuestro trabajo</h2>
-      <div class="mueve__grid">
-        <article class="principio"><span class="principio__num">01.</span><h3>Claridad</h3><p>Comunicamos y explicamos la normativa de manera sencilla, para que cada cliente comprenda su situación y pueda tomar decisiones informadas.</p></article>
-        <article class="principio"><span class="principio__num">02.</span><h3>Honestidad</h3><p>Entregamos evaluaciones realistas y alternativas acordes a las posibilidades de cada proyecto.</p></article>
-        <article class="principio"><span class="principio__num">03.</span><h3>Rigor técnico</h3><p>Abordamos cada proyecto con responsabilidad, conocimiento normativo y criterio profesional, analizando sus particularidades para identificar alternativas y desarrollar soluciones técnicamente fundamentadas.</p></article>
-        <article class="principio"><span class="principio__num">04.</span><h3>Compromiso</h3><p>Nos involucramos en cada proyecto, entregando orientación y acompañamiento durante su desarrollo y tramitación.</p></article>
+      <div class="mueve__head" data-about-reveal="copy">
+        <span class="flow__eyebrow">¿Qué nos mueve?</span>
+        <h2 class="flow__title" id="mueve-title">Los principios que guían nuestro trabajo</h2>
+      </div>
+      <div class="mueve__grid" data-about-reveal="cards">
+        <article class="principio" style="--card-i:0"><span class="principio__num">01.</span><h3>Claridad</h3><p>Comunicamos y explicamos la normativa de manera sencilla, para que cada cliente comprenda su situación y pueda tomar decisiones informadas.</p></article>
+        <article class="principio" style="--card-i:1"><span class="principio__num">02.</span><h3>Honestidad</h3><p>Entregamos evaluaciones realistas y alternativas acordes a las posibilidades de cada proyecto.</p></article>
+        <article class="principio" style="--card-i:2"><span class="principio__num">03.</span><h3>Rigor técnico</h3><p>Abordamos cada proyecto con responsabilidad, conocimiento normativo y criterio profesional, analizando sus particularidades para identificar alternativas y desarrollar soluciones técnicamente fundamentadas.</p></article>
+        <article class="principio" style="--card-i:3"><span class="principio__num">04.</span><h3>Compromiso</h3><p>Nos involucramos en cada proyecto, entregando orientación y acompañamiento durante su desarrollo y tramitación.</p></article>
       </div>
     </div>
   </section>
@@ -169,13 +171,13 @@
   <section class="cta" aria-label="Hablemos de tu proyecto">
     <img class="cta-landscape-bg" src="assets/img/nosotros-footer-paisaje.webp" alt="" aria-hidden="true" loading="lazy">
     <div class="flow__inner cta__inner">
-      <div class="cta__card">
+      <div class="cta__card" data-about-reveal="up">
         <span class="eyebrow">El primer paso</span>
         <h2 class="cta__title"><span>Hablemos de</span><span>tu proyecto.</span></h2>
         <p class="p">Cuéntanos tu caso y veamos cómo ayudarte.</p>
         <a href="contacto.html" class="btn btn-primary btn-u">Agendar un diagnóstico <span class="site-triangle" aria-hidden="true"></span></a>
       </div>
-      <div class="cta__handwritten" aria-hidden="true">
+      <div class="cta__handwritten" data-about-reveal="handwritten" aria-hidden="true">
         <p class="cta__script">
           <span class="cta__script-l1">Proyectos</span>
           <span class="cta__script-l2">reales,</span>
@@ -213,6 +215,6 @@
   <a class="back-to-top" href="#top" aria-label="Volver arriba"><span class="site-triangle site-triangle--up" aria-hidden="true"></span></a>
 
   <script src="js/main.js?v=7"></script>
-  <script src="js/animations.js?v=8"></script>
+  <script src="js/animations.js?v=9"></script>
 </body>
 </html>

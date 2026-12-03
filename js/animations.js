@@ -99,46 +99,50 @@
       sections.forEach(function (s) { s.classList.add('in'); });
       units.forEach(function (u) { u.classList.add('on'); });
       initProcessScroll();
+      initAboutReveals();
       initAboutProcessScroll();
       return;
     }
 
-    // 5. Observadores
-    var opts = { rootMargin: '0px 0px -12% 0px', threshold: 0 };
-    var secObs = new IntersectionObserver(function (entries) {
-      entries.forEach(function (e) {
-        if (e.isIntersecting) { e.target.classList.add('in'); secObs.unobserve(e.target); }
-      });
-    }, opts);
-    var unitObs = new IntersectionObserver(function (entries) {
-      entries.forEach(function (e) {
-        if (e.isIntersecting) { e.target.classList.add('on'); unitObs.unobserve(e.target); }
-      });
-    }, opts);
-    sections.forEach(function (s) { secObs.observe(s); });
-    units.forEach(function (u) { unitObs.observe(u); });
+    // 5. Observadores (.rep y piezas legadas; omitidos en páginas sin .rep)
+    if (sections.length || units.length) {
+      var opts = { rootMargin: '0px 0px -12% 0px', threshold: 0 };
+      var secObs = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          if (e.isIntersecting) { e.target.classList.add('in'); secObs.unobserve(e.target); }
+        });
+      }, opts);
+      var unitObs = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          if (e.isIntersecting) { e.target.classList.add('on'); unitObs.unobserve(e.target); }
+        });
+      }, opts);
+      sections.forEach(function (s) { secObs.observe(s); });
+      units.forEach(function (u) { unitObs.observe(u); });
 
-    // 6. Red de seguridad: lo que quedó por encima del viewport (saltos de ancla, scroll rápido) se muestra
-    var ticking = false;
-    function sweep() {
-      ticking = false;
-      // al llegar al final de la página no queda más scroll: se muestra todo lo pendiente
-      var atEnd = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 4;
-      var limit = atEnd ? window.innerHeight : 0;
-      units.forEach(function (u) {
-        if (!u.classList.contains('on') && u.getBoundingClientRect().top < limit) { u.classList.add('on'); unitObs.unobserve(u); }
-      });
-      sections.forEach(function (s) {
-        if (!s.classList.contains('in') && s.getBoundingClientRect().top < limit) { s.classList.add('in'); secObs.unobserve(s); }
-      });
+      // 6. Red de seguridad: lo que quedó por encima del viewport (saltos de ancla, scroll rápido) se muestra
+      var ticking = false;
+      function sweep() {
+        ticking = false;
+        // al llegar al final de la página no queda más scroll: se muestra todo lo pendiente
+        var atEnd = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 4;
+        var limit = atEnd ? window.innerHeight : 0;
+        units.forEach(function (u) {
+          if (!u.classList.contains('on') && u.getBoundingClientRect().top < limit) { u.classList.add('on'); unitObs.unobserve(u); }
+        });
+        sections.forEach(function (s) {
+          if (!s.classList.contains('in') && s.getBoundingClientRect().top < limit) { s.classList.add('in'); secObs.unobserve(s); }
+        });
+      }
+      window.addEventListener('scroll', function () {
+        if (!ticking) { ticking = true; requestAnimationFrame(sweep); }
+      }, { passive: true });
+      sweep();
     }
-    window.addEventListener('scroll', function () {
-      if (!ticking) { ticking = true; requestAnimationFrame(sweep); }
-    }, { passive: true });
-    sweep();
 
-    // 7. Secuencia progresiva por scroll para el esquema de proceso (Servicios y Quiénes somos)
+    // 7. Secuencias editoriales y de proceso (Servicios y Quiénes somos)
     initProcessScroll();
+    initAboutReveals();
     initAboutProcessScroll();
   });
 
@@ -237,24 +241,82 @@
     updateProceso();
   }
 
+  function initAboutReveals() {
+    if (!document.body || !document.body.classList.contains('about-page')) return;
+
+    var hero = document.querySelector('.about-page .about-hero');
+    var targets = Array.prototype.slice.call(
+      document.querySelectorAll('.about-page [data-about-reveal]')
+    );
+
+    function settleTarget(el) {
+      var kind = el.getAttribute('data-about-reveal');
+      if (kind === 'cards' || el.classList.contains('cta__card')) {
+        var wait = kind === 'cards' ? 1150 : 860;
+        setTimeout(function () { el.classList.add('is-settled'); }, wait);
+      }
+    }
+
+    function revealTarget(el) {
+      if (el.classList.contains('is-revealed')) return;
+      el.classList.add('is-revealed');
+      settleTarget(el);
+    }
+
+    if (reduced) {
+      if (hero) hero.classList.add('is-entered');
+      targets.forEach(function (el) {
+        el.classList.add('is-revealed', 'is-settled');
+      });
+      return;
+    }
+
+    // Hero principal: entrada al cargar con doble rAF para pintar el estado inicial primero
+    if (hero) {
+      requestAnimationFrame(function () {
+        requestAnimationFrame(function () {
+          hero.classList.add('is-entered');
+        });
+      });
+    }
+
+    if (!targets.length) return;
+
+    var remaining = targets.length;
+    var revealObs = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        // Revelar si alcanza el umbral o si ya quedó por encima del viewport (salto de ancla)
+        if (entry.isIntersecting || entry.boundingClientRect.top < 0) {
+          revealTarget(entry.target);
+          revealObs.unobserve(entry.target);
+          remaining -= 1;
+          if (remaining <= 0) revealObs.disconnect();
+        }
+      });
+    }, { threshold: 0.15, rootMargin: '0px 0px -4% 0px' });
+
+    targets.forEach(function (el) { revealObs.observe(el); });
+  }
+
   function initAboutProcessScroll() {
-    var linea = document.querySelector('.about-page .como .linea');
+    var section = document.querySelector('.about-page .como');
+    if (!section) return;
+    var linea = section.querySelector('.linea');
     if (!linea) return;
     var steps = Array.prototype.slice.call(linea.querySelectorAll('.linea__step'));
     if (!steps.length) return;
+    var cta = section.querySelector('.como__cta');
 
     var count = steps.length;
-    var revealed = -1;
-    var queued = -1;
-    var maxProgress = 0;
-    var timer = null;
+    var completed = false;
 
     function completeAll() {
+      if (completed) return;
+      completed = true;
+      section.classList.add('is-seq-on');
       steps.forEach(function (s) { s.classList.add('is-step-on'); });
       linea.style.setProperty('--linea-progress', '1');
-      revealed = count - 1;
-      queued = count - 1;
-      maxProgress = 1;
+      if (cta) cta.classList.add('is-cta-on');
     }
 
     if (reduced) {
@@ -262,79 +324,105 @@
       return;
     }
 
-    function drainSteps() {
-      timer = null;
-      if (revealed >= queued) return;
-      revealed += 1;
-      if (steps[revealed]) steps[revealed].classList.add('is-step-on');
-      var stepProgress = count > 1 ? revealed / (count - 1) : 1;
-      if (stepProgress > maxProgress) {
-        maxProgress = stepProgress;
-        linea.style.setProperty('--linea-progress', maxProgress.toFixed(3));
-      }
-      if (revealed < queued) {
-        timer = setTimeout(drainSteps, 140);
-      }
-    }
+    var isMobile = window.matchMedia('(max-width: 999px)').matches;
 
-    function advanceSteps(targetIdx, rawProgress) {
-      var clampedIdx = Math.min(count - 1, Math.max(-1, targetIdx));
-      if (clampedIdx > queued) {
-        queued = clampedIdx;
-        if (!timer) drainSteps();
-      }
-      if (typeof rawProgress === 'number' && !timer) {
-        var clampedP = Math.min(1, Math.max(0, rawProgress));
-        if (clampedP > maxProgress) {
-          maxProgress = clampedP;
-          linea.style.setProperty('--linea-progress', maxProgress.toFixed(3));
-        }
-      }
-    }
-
-    var tick = false;
-    function updateLinea() {
-      tick = false;
-      if (revealed >= count - 1 && maxProgress >= 1) return;
-
-      var vh = window.innerHeight || 800;
-      var atEnd = window.scrollY + vh >= document.documentElement.scrollHeight - 8;
-      if (atEnd) {
-        advanceSteps(count - 1, 1);
-        return;
-      }
-
-      if (window.innerWidth <= 999) {
-        // Composición vertical en tablet/móvil: activa cada etapa al entrar en lectura
-        var target = -1;
-        steps.forEach(function (s, i) {
-          if (s.getBoundingClientRect().top <= vh * 0.84) target = i;
+    if (!isMobile) {
+      // Escritorio: una sola secuencia CSS sincronizada (Fase A -> B -> C -> D, < 2 s)
+      var desktopObs = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting || entry.boundingClientRect.top < 0) {
+            completeAll();
+            desktopObs.disconnect();
+          }
         });
-        var vertP = target >= 0 && count > 1 ? target / (count - 1) : 0;
-        advanceSteps(target, vertP);
+      }, { threshold: 0.15 });
+      desktopObs.observe(section);
+      return;
+    }
+
+    // Tablet y móvil (layout vertical): encabezado, hitos secuenciales y CTA vía IntersectionObserver
+    var revealedIdx = -1;
+    var queuedIdx = -1;
+    var stepTimer = null;
+    var headerDone = false;
+    var ctaDone = !cta;
+
+    var headObs = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting || entry.boundingClientRect.top < 0) {
+          section.classList.add('is-seq-on');
+          headerDone = true;
+          headObs.disconnect();
+        }
+      });
+    }, { threshold: 0.08 });
+    headObs.observe(section);
+
+    function cleanupMobileObs() {
+      if (headerDone && revealedIdx >= count - 1 && ctaDone) {
+        completed = true;
+        stepObs.disconnect();
+        if (ctaObs) ctaObs.disconnect();
+      }
+    }
+
+    function drainMobileSteps() {
+      stepTimer = null;
+      if (revealedIdx >= queuedIdx) {
+        cleanupMobileObs();
         return;
       }
-
-      // Composición horizontal en desktop: progreso continuo vinculado al scroll
-      var rect = linea.getBoundingClientRect();
-      if (rect.top > vh * 0.88) return;
-      var span = Math.max(220, vh * 0.48);
-      var progress = Math.min(1, Math.max(0, (vh * 0.88 - rect.top) / span));
-      var targetIdx = progress >= 0.92
-        ? count - 1
-        : Math.floor(progress * (count - 0.15));
-      advanceSteps(targetIdx, progress);
-    }
-
-    function onScroll() {
-      if (!tick) {
-        tick = true;
-        requestAnimationFrame(updateLinea);
+      revealedIdx += 1;
+      if (steps[revealedIdx]) steps[revealedIdx].classList.add('is-step-on');
+      var progress = count > 1 ? revealedIdx / (count - 1) : 1;
+      linea.style.setProperty('--linea-progress', progress.toFixed(3));
+      if (revealedIdx < queuedIdx) {
+        stepTimer = setTimeout(drainMobileSteps, 160);
+      } else {
+        cleanupMobileObs();
       }
     }
 
-    window.addEventListener('scroll', onScroll, { passive: true });
-    window.addEventListener('resize', onScroll, { passive: true });
-    updateLinea();
+    var stepObs = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting || entry.boundingClientRect.top < 0) {
+          var idx = steps.indexOf(entry.target);
+          if (idx > queuedIdx) {
+            queuedIdx = idx;
+            if (!stepTimer) drainMobileSteps();
+          }
+          stepObs.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.15 });
+    steps.forEach(function (s) { stepObs.observe(s); });
+
+    var ctaObs = null;
+    if (cta) {
+      ctaObs = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting || entry.boundingClientRect.top < 0) {
+            cta.classList.add('is-cta-on');
+            ctaDone = true;
+            ctaObs.disconnect();
+            cleanupMobileObs();
+          }
+        });
+      }, { threshold: 0.15 });
+      ctaObs.observe(cta);
+    }
+
+    // Si el viewport cambia a escritorio mientras la sección ya comenzó a revelarse, completar limpio
+    var mq = window.matchMedia('(min-width: 1000px)');
+    var onBreakpoint = function (e) {
+      if (e.matches && (headerDone || queuedIdx >= 0) && !completed) {
+        headObs.disconnect();
+        stepObs.disconnect();
+        if (ctaObs) ctaObs.disconnect();
+        if (stepTimer) clearTimeout(stepTimer);
+        completeAll();
+      }
+    };
+    if (mq.addEventListener) mq.addEventListener('change', onBreakpoint);
   }
 })();
