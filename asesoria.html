@@ -24,7 +24,7 @@
   <link rel="stylesheet" href="css/site-chrome.css?v=6">
   <link rel="stylesheet" href="css/contacto.css?v=10">
   <link rel="stylesheet" href="css/flow.css?v=6">
-  <link rel="stylesheet" href="css/asesoria.css?v=6">
+  <link rel="stylesheet" href="css/asesoria.css?v=5">
 </head>
 <body class="contact-page asesoria-page" id="top">
 
@@ -137,7 +137,7 @@
       <div class="documentos__list" data-reveal="up">
         <span class="flow__eyebrow">Antecedentes</span>
         <h2 class="flow__title" id="docs-title">Envíanos tus documentos</h2>
-        <p class="flow__lead">Adjúntalos en el formulario de abajo o envíalos a <a class="mail" href="mailto:contacto@amunarquitectura.cl">contacto@amunarquitectura.cl</a>:</p>
+        <p class="flow__lead">Envía a <a class="mail" href="mailto:contacto@amunarquitectura.cl">contacto@amunarquitectura.cl</a> lo siguiente:</p>
         <ul class="docs">
           <li>Certificado de Informaciones Previas (CIP) <em>(solicítalo en la Dirección de Obras Municipales)</em>.</li>
           <li>Certificado de antigüedad de la construcción <em>(solicítalo en la Dirección de Obras Municipales)</em>.</li>
@@ -172,15 +172,9 @@
     <div class="flow__inner agendar__inner">
       <span class="flow__eyebrow" data-reveal="up">Formulario de asesoría</span>
       <h2 class="flow__title" id="form-title" data-reveal="up">Cuéntanos tu caso</h2>
-      <p class="flow__lead" data-reveal="up">Completa tus datos y los de la propiedad, y adjunta los documentos que tengas a mano.</p>
+      <p class="flow__lead" data-reveal="up">Completa tus datos y los de la propiedad. Al enviar, se abrirá tu correo con la solicitud lista; adjunta ahí tus documentos.</p>
 
-      <form class="form-card asesoria-form" id="asesoriaForm" action="https://formsubmit.co/contacto@amunarquitectura.cl" method="POST" enctype="multipart/form-data" novalidate data-reveal="up">
-        <!-- FormSubmit: configuración del envío (no visible) -->
-        <input type="hidden" name="_subject" value="Nueva solicitud de asesoría online">
-        <input type="hidden" name="_template" value="table">
-        <input type="hidden" name="_next" value="https://amunarquitectura.cl/gracias">
-        <input type="hidden" name="_autoresponse" value="Hola, recibimos tu solicitud de asesoría online en AMUN Arquitectura. Revisaremos tu caso y te contactaremos para coordinar la asesoría. Si te faltó algún documento, puedes enviarlo a contacto@amunarquitectura.cl. A continuación va una copia de lo que nos enviaste.">
-        <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <form class="form-card asesoria-form" id="asesoriaForm" novalidate data-reveal="up">
         <div class="f-row">
           <div class="f-group">
             <label class="f-label" for="a-nombre">Nombre y apellido <span class="req">*</span></label>
@@ -194,7 +188,7 @@
         <div class="f-row">
           <div class="f-group">
             <label class="f-label" for="a-email">Correo electrónico <span class="req">*</span></label>
-            <input class="f-input" type="email" id="a-email" name="email" placeholder="tu.correo@ejemplo.cl" autocomplete="email" required>
+            <input class="f-input" type="email" id="a-email" name="Correo" placeholder="tu.correo@ejemplo.cl" autocomplete="email" required>
           </div>
           <div class="f-group">
             <label class="f-label" for="a-comuna">Comuna de la propiedad <span class="req">*</span></label>
@@ -278,16 +272,6 @@
           <textarea class="f-textarea" id="a-caso" name="Caso" placeholder="Cuéntanos tu situación y cualquier detalle relevante..." required></textarea>
         </div>
 
-        <fieldset class="f-group f-files">
-          <legend class="f-sep">Documentos (opcional, máximo 10 MB en total)</legend>
-          <div class="f-files__grid">
-            <div><label class="f-label" for="a-doc1">CIP y certificados</label><input class="f-input f-file" type="file" id="a-doc1" name="Documentos" accept=".pdf,.jpg,.jpeg,.png,.heic,.doc,.docx"></div>
-            <div><label class="f-label" for="a-doc2">Planos o escritura</label><input class="f-input f-file" type="file" id="a-doc2" name="Planos o escritura" accept=".pdf,.jpg,.jpeg,.png,.dwg,.doc,.docx"></div>
-            <div><label class="f-label" for="a-doc3">Fotografías</label><input class="f-input f-file" type="file" id="a-doc3" name="Fotografías" accept=".jpg,.jpeg,.png,.heic,.pdf,.zip"><small>Varias fotos: comprímelas en un .zip</small></div>
-          </div>
-          <p class="f-files__err" id="a-files-err" role="alert" hidden>Los archivos suman más de 10 MB. Quita alguno o envíalo después a contacto@amunarquitectura.cl.</p>
-        </fieldset>
-
         <details class="f-empresa">
           <summary>Si eres empresa, completa estos datos</summary>
           <div class="f-row">
@@ -302,17 +286,17 @@
 
         <label class="f-check">
           <input type="checkbox" id="a-acepto" required>
-          <span>Leí las condiciones de la asesoría y acepto que AMUN use estos datos para responder mi solicitud. El envío se procesa mediante el servicio externo FormSubmit. <span style="color:var(--velvet-rose)">*</span></span>
+          <span>Leí las condiciones de la asesoría y acepto que AMUN use estos datos para responder mi solicitud. <span style="color:var(--velvet-rose)">*</span></span>
         </label>
 
         <div class="form-btns">
-          <button type="submit" class="btn btn-primary" data-via="form">Enviar solicitud <span class="site-triangle" aria-hidden="true"></span></button>
+          <button type="submit" class="btn btn-primary" data-via="email">Enviar por correo <span class="site-triangle" aria-hidden="true"></span></button>
           <button type="submit" class="btn btn-secondary" data-via="whatsapp">
             <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#wa"/></svg>
             Enviar por WhatsApp
           </button>
         </div>
-        <p class="f-note-docs">Si prefieres, envía los documentos después a <strong>contacto@amunarquitectura.cl</strong>. «Enviar por WhatsApp» abre WhatsApp con tus datos, sin adjuntos.</p>
+        <p class="f-note-docs">Los documentos se adjuntan en el correo a <strong>contacto@amunarquitectura.cl</strong>.</p>
       </form>
     </div>
   </section>
@@ -348,6 +332,6 @@
 
   <script src="js/main.js?v=8"></script>
   <script src="js/animations.js?v=10"></script>
-  <script src="js/asesoria.js?v=2"></script>
+  <script src="js/asesoria.js?v=1"></script>
 </body>
 </html>
