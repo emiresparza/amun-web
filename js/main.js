@@ -79,17 +79,25 @@ function initFormInteractions() {
   const successBox = document.getElementById('formSuccess');
   if (!form) return;
 
-  // Envío normal a FormSubmit (action del form): solo se bloquea si hay campos inválidos.
+  // Envío normal a FormSubmit (action del form): solo se valida aquí y se evita el doble envío.
   form.addEventListener('submit', (e) => {
-    if (!form.checkValidity()) {
+    if (form.dataset.sending === '1' || !form.checkValidity()) {
       e.preventDefault();
-      form.reportValidity();
+      if (form.dataset.sending !== '1') form.reportValidity();
       return;
     }
-
-    if (successBox) {
-      successBox.style.display = 'block';
-      successBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-    }
+    form.dataset.sending = '1';
+    const nombre = (form.elements['Nombre'] && form.elements['Nombre'].value || '').trim();
+    if (nombre && form.elements['_subject']) form.elements['_subject'].value = 'Nueva consulta web — ' + nombre;
+    const btn = form.querySelector('button[type="submit"]');
+    if (btn) btn.setAttribute('aria-disabled', 'true');
+    if (successBox) successBox.style.display = 'block';
+  });
+  // Al volver con «atrás» (p. ej. desde el reCAPTCHA de FormSubmit) el form debe poder reenviarse.
+  window.addEventListener('pageshow', () => {
+    delete form.dataset.sending;
+    const btn = form.querySelector('button[type="submit"]');
+    if (btn) btn.removeAttribute('aria-disabled');
+    if (successBox) successBox.style.display = 'none';
   });
 }

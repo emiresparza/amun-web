@@ -256,6 +256,14 @@
 .asesoria-page .asesoria-form .form-btns .btn { width:100%; min-height:48px; height:48px; justify-content:center; gap:10px; font-size:15px; }
 .asesoria-page .asesoria-form .form-btns svg { width:21px; height:21px; }
 .f-note-docs { margin-top:12px; color:#555; font-size:13.5px; line-height:1.4; }
+/* Adjuntos (FormSubmit, máx. 10 MB en total) */
+.f-files__grid { display:grid; grid-template-columns:1fr; gap:12px; }
+.f-files .f-file { padding:8px 10px; height:auto; min-height:44px; font-size:13.5px; cursor:pointer; background:#fff; }
+.f-files .f-file::file-selector-button { margin-right:10px; padding:6px 12px; border:1px solid var(--amun-blue, #384D95); border-radius:var(--radius-xs, 4px); background:#fff; color:var(--amun-blue, #384D95); font:600 13px/1.2 'DM Sans',Arial,sans-serif; cursor:pointer; }
+.f-files .f-file:focus-visible { outline:var(--focus-ring-rose); outline-offset:2px; }
+.f-files small { display:block; margin-top:4px; color:#666; font-size:12.5px; }
+.f-files__err { margin:8px 0 0; color:#B3261E; font-size:13.5px; line-height:1.35; }
+.asesoria-form[data-sending="1"] .btn-primary { opacity:.7; pointer-events:none; }
 
 /* D07: Transición gráfica de acuarela antes del footer (reutiliza .contact-wash) */
 .asesoria-page .asesoria-wash--bottom {
