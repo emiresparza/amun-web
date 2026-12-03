@@ -1,221 +1,585 @@
-/* Nosotras: proporciones del mockup V2 y escala tipográfica de Home. */
-.about-page { --about-blue:#384D95; --about-rose:#E63E88; background:#fff; }
-.about-page .rep { background-color:#fff; }
-.about-page .rep::before { background-size:100% 100%; }
-.about-page .eyebrow { margin-bottom:10px; color:var(--about-rose); font:700 14px/1.25 'DM Sans',Arial,sans-serif; letter-spacing:.08em; }
-.about-page .h { font-weight:700; letter-spacing:-.035em; line-height:.98; }
-.about-page .accent,
-.about-page .h.on .accent { color:var(--about-rose); }
-.about-page .p { color:rgba(0,0,0,.78); font:400 18px/1.45 'DM Sans',Arial,sans-serif; }
-.about-page .hero .h { font-size:clamp(48px,5vw,72px); line-height:.95; }
-.about-page .hero .p { font-size:20px; line-height:1.4; }
-.about-page .historia .h,
-.about-page .enfoque .h { font-size:clamp(40px,3.6vw,52px); }
-.about-page .cta .h { font-size:clamp(40px,3.9vw,56px); }
-.about-page .fundadora .h { font-size:clamp(40px,3.6vw,52px); }
-.about-page .historia .p + .p,
-.about-page .fundadora .p + .p { margin-top:24px; }
-.about-page .historia .h + .p { margin-top:16px; }
-.about-page .cargo { gap:9px; margin:6px 0 16px; font-size:16px; line-height:1.35; }
-.about-page .pilar .ico { width:42px; height:38px; margin-bottom:14px; }
-.about-page .pilar .spark { color:var(--about-rose); }
-.about-page .pilar h3 { margin-bottom:7px; font-size:clamp(23px,1.8vw,27px); line-height:1; }
-.about-page .pilar .p { font-size:16px; line-height:1.38; }
-.about-page .btn-u { width:auto; min-width:0; min-height:50px; height:auto; margin-top:16px; padding:11px 18px; gap:18px; border-radius:6px; background:var(--about-rose); color:#fff; font:600 16px/1.2 'DM Sans',Arial,sans-serif; box-shadow:0 3px 8px rgba(230,62,136,.16); }
-.about-page .btn-u:hover { background:var(--about-rose); filter:brightness(.94); transform:translateY(-2px); box-shadow:0 5px 13px rgba(24,36,78,.16); }
-.about-page .btn-u:focus-visible { outline:3px solid var(--about-rose); outline-offset:3px; }
-.about-page .cta .p { margin-top:10px; }
+/* Nosotras: diseño editorial y sistema de movimiento conectado a Design Tokens. */
+.about-page {
+  --about-blue: var(--amun-blue, #384D95);
+  --about-rose: var(--amun-rose, #E63E88);
+  --about-grid-size: 22px;
+  --about-grid-bg: #FCFCFA;
+  --about-grid-line: rgba(120, 126, 138, 0.17);
+  --about-ease: var(--ease-editorial, cubic-bezier(0.22, 1, 0.36, 1));
+  --about-dur-hover: var(--dur-hover, 220ms);
+  --about-dur-base: var(--dur-reveal, 700ms);
+  --about-dur-slow: var(--dur-reveal-slow, 860ms);
+  --about-rise: var(--rise-md, 16px);
+  --about-shift-x: var(--shift-x, 14px);
+  background: #fff;
+}
+.about-page .eyebrow { margin-bottom: 10px; color: var(--about-rose); font: 700 14px/1.25 'DM Sans', Arial, sans-serif; letter-spacing: .08em; }
+.about-page .accent { color: var(--about-rose); }
+.about-page .p { color: var(--amun-body, rgba(17, 17, 17, .78)); font: 400 18px/1.45 'DM Sans', Arial, sans-serif; }
+.about-page .btn-u { width: auto; min-width: 0; min-height: 50px; height: auto; margin-top: 16px; padding: 11px 18px; gap: 18px; border-radius: var(--radius-sm, 6px); background: var(--about-rose); color: #fff; font: 600 16px/1.2 'DM Sans', Arial, sans-serif; box-shadow: var(--shadow-btn-rose); }
+@media (hover: hover) and (pointer: fine) {
+  .about-page .btn-u:hover { background: var(--amun-rose-dark, #CC2F75); transform: translateY(var(--hover-lift, -2px)); box-shadow: var(--shadow-btn-hover); }
+}
+.about-page .btn-u:focus-visible { outline: var(--focus-ring-rose); outline-offset: var(--focus-offset); }
 
-@media (min-width:1200px) {
-  .about-page .hero { height:auto !important; min-height:max(600px,56.25vw); max-height:90vh; aspect-ratio:16/9; }
-  .about-page .hero::before { top:calc(var(--u)*38); left:calc(var(--u)*51); right:calc(var(--u)*52); }
-  .about-page .historia { height:calc(var(--u)*350); }
-  .about-page .historia::before,
-  .about-page .enfoque::before,
-  .about-page .fundadora::before,
-  .about-page .cta::before { left:calc(var(--u)*51); right:calc(var(--u)*52); }
-  .about-page .enfoque { height:calc(var(--u)*180); }
-  .about-page .enfoque .vdiv { height:calc(var(--u)*128); }
-  .about-page .fundadora { height:calc(var(--u)*270); }
-  .about-page .fundadora .p { font-size:16px; }
-  .about-page .cta { height:calc(var(--u)*224); }
-  .about-page .cta::after { content:""; position:absolute; z-index:1; pointer-events:none; left:calc(var(--u)*51); top:calc(var(--u)*16); width:calc(var(--u)*365); height:calc(var(--u)*165); background:linear-gradient(to right,#fdfcf9 77%,transparent); -webkit-mask-image:linear-gradient(to bottom,#000 82%,transparent); mask-image:linear-gradient(to bottom,#000 82%,transparent); }
-  .about-page .cta > .abs { z-index:2; }
+/* ═══════════ FASE C01: FONDO CUADRICULADO VECTORIAL CONTINUO ═══════════ */
+.about-page .about-grid-canvas {
+  background-color: var(--about-grid-bg);
+  background-image:
+    linear-gradient(to right, var(--about-grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--about-grid-line) 1px, transparent 1px);
+  background-size: var(--about-grid-size) var(--about-grid-size);
+  background-position: top center;
+  overflow-x: clip;
+}
+.about-page .porque,
+.about-page .como,
+.about-page .mueve {
+  overflow-x: clip;
+}
+.about-page .about-hero,
+.about-page .quienes,
+.about-page .detras {
+  background: transparent;
 }
 
-@media (min-width:1000px) and (max-width:1199px) {
-  .about-page .site-header { position:relative !important; }
-}
-@media (max-width:1199px) {
-  .about-page .rep { height:auto; padding:42px max(20px,5vw); }
-  .about-page .rep::before { display:none; }
-  .about-page .rep > .abs { position:static; width:auto; margin-bottom:24px; }
-  .about-page .d-only { display:none !important; }
-  .about-page .m-only { display:block !important; width:100%; height:auto; max-width:760px; margin:0 auto 24px; }
-  .about-page .h .line { white-space:normal; clip-path:none !important; }
-  .about-page .h .line > .li { transform:none !important; }
-  .about-page .hero { padding-top:46px; }
-  .about-page .hero .h { font-size:clamp(44px,6vw,60px); }
-  .about-page .hero .p { max-width:590px; font-size:18px; }
-  .about-page .hero .m-only { margin-top:28px; }
-  .about-page .historia .m-only { margin-bottom:32px; }
-  .about-page .historia .p,
-  .about-page .fundadora .p { max-width:650px; }
-  .about-page .enfoque { display:grid; grid-template-columns:repeat(3,1fr); gap:22px; }
-  .about-page .enfoque > .abs:first-child { grid-column:1/-1; }
-  .about-page .enfoque .pilar { position:relative; left:auto; top:auto; margin-bottom:0; }
-  .about-page .pilar .ico { width:40px; height:36px; }
-  .about-page .pilar .spark { left:46px; top:-10px; width:22px; height:22px; }
-  .about-page .cta .m-only { margin-top:28px; }
-}
-@media (max-width:600px) {
-  .about-page .rep { padding:36px 20px; }
-  .about-page .h { font-size:clamp(34px,8.6vw,42px) !important; }
-  .about-page .hero .h { font-size:clamp(44px,11vw,52px) !important; }
-  .about-page .p { font-size:16px; }
-  .about-page .enfoque { grid-template-columns:1fr; }
-  .about-page .enfoque > .abs:first-child { grid-column:auto; }
-  .about-page .enfoque .pilar { padding-top:20px; border-top:1px solid #e4e5e8; }
-  .about-page .cargo { font-size:15px; flex-wrap:wrap; }
-  .about-page .btn-u { justify-content:space-between; width:100%; }
-}
-
-
-/* ═══════════ MULTICAPA NOSOTRAS V2 ═══════════ */
-.about-page .hero,
-.about-page .historia,
-.about-page .fundadora,
-.about-page .cta {
+/* ═══════════ HERO QUIÉNES SOMOS (C-CORRECCIONES) ═══════════ */
+.about-page .about-hero {
   position: relative;
-  overflow: hidden;
-  background-image: none !important;
+  padding: clamp(148px, 11.5vw, 174px) 0 clamp(44px, 4.5vw, 68px);
 }
-.about-page .hero::before,
-.about-page .hero::after,
-.about-page .historia::before,
-.about-page .historia::after,
-.about-page .fundadora::before,
-.about-page .fundadora::after,
-.about-page .cta::before,
-.about-page .cta::after {
-  display: none !important;
+@media (max-width: 1199px) {
+  .about-page .about-hero {
+    padding-top: 112px;
+  }
 }
-.about-page .nosotros-hero__stage {
-  position: absolute;
-  inset: 0;
+.about-page .about-hero__inner {
+  display: grid;
+  grid-template-columns: minmax(320px, 0.86fr) 1.38fr;
+  gap: clamp(24px, 3.5vw, 48px);
+  align-items: center;
+}
+.about-page .about-hero__copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+.about-page .about-hero .flow__eyebrow {
+  color: var(--about-rose);
+}
+.about-page .about-hero__title {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: clamp(46px, 4.6vw, 68px);
+  line-height: .96;
+  letter-spacing: -.035em;
+  color: #111;
+}
+.about-page .about-hero__line {
+  display: block;
+}
+.about-page .about-hero__lead {
+  margin-top: 22px;
+  max-width: 38ch;
+  color: rgba(0, 0, 0, .78);
+  font: 400 18.5px/1.45 'DM Sans', Arial, sans-serif;
+}
+.about-page .about-hero__chips {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 9px;
+  margin-top: 22px;
+  list-style: none;
+  padding: 0;
+}
+.about-page .about-hero__chips li {
+  display: inline-block;
+  padding: 7px 14px;
+  border-radius: 999px;
+  background: var(--about-rose);
+  color: #fff;
+  font: 600 13px/1.25 'DM Sans', Arial, sans-serif;
+}
+.about-page .about-hero__art {
+  position: relative;
   width: 100%;
-  height: 100%;
-  pointer-events: none;
-  z-index: 0;
+  aspect-ratio: 16 / 9;
 }
-.about-page .hero-layer {
-  pointer-events: none;
-}
-.about-page .hero-layer--bg {
-  opacity: 0;
-  transition: opacity .8s ease;
-}
-.about-page .hero-layer--city {
-  opacity: 0;
-  transform: translateY(12px);
-  transition: opacity .85s ease .08s, transform .85s ease .08s;
-}
-.about-page .hero-layer--portrait {
-  opacity: 0;
-  transform: translateY(16px);
-  transition: opacity .9s cubic-bezier(.16,1,.3,1) .15s, transform .9s cubic-bezier(.16,1,.3,1) .15s;
-}
-.about-page .crayon-mask-path {
-  stroke-dasharray: 1;
-  stroke-dashoffset: 1;
-  opacity: 0;
-  will-change: stroke-dashoffset, opacity;
-}
-
-.js-ready .about-page .hero.is-visible .hero-layer--bg { opacity: 1; }
-.js-ready .about-page .hero.is-visible .hero-layer--city { opacity: 1; transform: translateY(0); }
-.js-ready .about-page .hero.is-visible .hero-layer--portrait { opacity: 1; transform: translateY(0); }
-.js-ready .about-page .hero.is-visible .crayon-mask-path {
-  animation: drawCrayonNosotros 3.2s ease .35s forwards;
-}
-
-@keyframes drawCrayonNosotros {
-  0% { stroke-dashoffset: 1; opacity: 0; }
-  1% { opacity: 1; }
-  8% { stroke-dashoffset: 0.92; }
-  25% { stroke-dashoffset: 0.62; }
-  38% { stroke-dashoffset: 0.42; }
-  52% { stroke-dashoffset: 0.32; }
-  68% { stroke-dashoffset: 0.20; }
-  82% { stroke-dashoffset: 0.08; }
-  94% { stroke-dashoffset: 0.02; }
-  100% { stroke-dashoffset: 0; opacity: 1; }
-}
-
-.about-page .hero .rep-content {
-  position: relative;
-  z-index: 2;
-}
-
-/* Nuestra Historia (Toon) */
-.about-page .historia {
-  position: relative;
-  background-image: none !important;
-  overflow: hidden;
-}
-.about-page .historia-stage {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 50%;
-  height: 100%;
-  pointer-events: none;
-  z-index: 0;
-}
-.about-page .historia-layer {
+.about-page .about-hero__layer {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
   object-fit: contain;
-  object-position: left center;
-}
-.about-page .historia-layer--char {
-  z-index: 1;
+  pointer-events: none;
 }
 
-/* Nuestra Fundadora (Foto Media) */
-.about-page .fundadora {
+/* ═══════════ AMUN ARQUITECTURA + DETRÁS DE AMUN (SOBRE CUADRÍCULA) ═══════════ */
+.about-page .quienes {
+  padding: clamp(44px, 4.5vw, 64px) 0;
+}
+.about-page .detras {
+  padding: clamp(44px, 4.5vw, 64px) 0 clamp(64px, 6vw, 92px);
+}
+.about-page .quienes__inner,
+.about-page .detras__inner {
+  display: grid;
+  grid-template-columns: 1.22fr 1fr;
+  gap: clamp(32px, 4.2vw, 56px);
+  align-items: center;
+}
+.about-page .quienes__art {
   position: relative;
-  background-image: none !important;
-  overflow: hidden;
+  aspect-ratio: 1364 / 859;
+  width: 100%;
 }
-.about-page .fundadora-stage {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 52%;
-  height: 100%;
-  pointer-events: none;
-  z-index: 0;
+.about-page .detras__photo {
+  position: relative;
+  aspect-ratio: 1672 / 941;
+  width: 100%;
 }
-.about-page .fundadora-layer {
+.about-page .quienes__art img,
+.about-page .detras__photo img {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
-  object-fit: cover;
-  object-position: center;
-}
-.about-page .fundadora-layer--char {
-  z-index: 1;
+  object-fit: contain;
 }
 
-/* CTA Paisaje Final */
+/* ═══════════ FASE C02: ÉNFASIS EDITORIAL ═══════════ */
+.about-page .about-hero__lead strong,
+.about-page .quienes .flow__lead strong,
+.about-page .detras__copy p strong {
+  font-weight: 700;
+  color: rgba(0, 0, 0, .92);
+}
+.about-page .porque .flow__lead strong {
+  font-weight: 700;
+  color: #fff;
+}
+
+/* ═══════════ TASK 01: ENTRADA DEL HERO Y SCROLL REVEAL DE COLLAGES ═══════════ */
+.js-ready .about-page .about-hero__copy .flow__eyebrow,
+.js-ready .about-page .about-hero__title,
+.js-ready .about-page .about-hero__lead,
+.js-ready .about-page .about-hero__chips li {
+  opacity: 0;
+  transform: translate3d(0, 18px, 0);
+  transition:
+    opacity var(--about-dur-base) var(--about-ease),
+    transform var(--about-dur-base) var(--about-ease);
+}
+.js-ready .about-page .about-hero__copy .flow__eyebrow { transition-delay: 40ms; }
+.js-ready .about-page .about-hero__title { transition-delay: 110ms; }
+.js-ready .about-page .about-hero__lead { transition-delay: 190ms; }
+.js-ready .about-page .about-hero__chips li:nth-child(1) { transition-delay: 260ms; }
+.js-ready .about-page .about-hero__chips li:nth-child(2) { transition-delay: 330ms; }
+.js-ready .about-page .about-hero__chips li:nth-child(3) { transition-delay: 400ms; }
+
+.js-ready .about-page .about-hero__layer--bg {
+  opacity: 0;
+  transform: translate3d(var(--about-shift-x), var(--about-rise), 0);
+  transition:
+    opacity var(--about-dur-slow) var(--about-ease) 100ms,
+    transform var(--about-dur-slow) var(--about-ease) 100ms;
+}
+.js-ready .about-page .about-hero__layer--fig {
+  opacity: 0;
+  transform: translate3d(0, 26px, 0);
+  transition:
+    opacity var(--about-dur-slow) var(--about-ease) 230ms,
+    transform var(--about-dur-slow) var(--about-ease) 230ms;
+}
+.js-ready .about-page .about-hero.is-entered .about-hero__copy .flow__eyebrow,
+.js-ready .about-page .about-hero.is-entered .about-hero__title,
+.js-ready .about-page .about-hero.is-entered .about-hero__lead,
+.js-ready .about-page .about-hero.is-entered .about-hero__chips li,
+.js-ready .about-page .about-hero.is-entered .about-hero__layer--bg,
+.js-ready .about-page .about-hero.is-entered .about-hero__layer--fig {
+  opacity: 1;
+  transform: none;
+}
+
+/* Collage institucional «Amun Arquitectura»: entrada orgánica + floración de color en personaje */
+.js-ready .about-page [data-about-reveal="collage-bloom"] {
+  opacity: 0;
+  transform: translate3d(calc(var(--about-shift-x) * -1), var(--about-rise), 0);
+  transition:
+    opacity var(--about-dur-slow) var(--about-ease),
+    transform var(--about-dur-slow) var(--about-ease);
+}
+.js-ready .about-page [data-about-reveal="collage-bloom"] img:nth-child(2) {
+  opacity: 0;
+  transition: opacity 720ms var(--about-ease) 240ms;
+}
+.js-ready .about-page [data-about-reveal="collage-bloom"].is-revealed {
+  opacity: 1;
+  transform: none;
+}
+.js-ready .about-page [data-about-reveal="collage-bloom"].is-revealed img:nth-child(2) {
+  opacity: 1;
+}
+
+/* Collage biográfico «Susana Ibarra Villena»: dos capas independientes (fondo + figura) */
+.js-ready .about-page [data-about-reveal="collage-layers"] img:nth-child(1) {
+  opacity: 0;
+  transform: translate3d(calc(var(--about-shift-x) * -1), var(--about-rise), 0);
+  transition:
+    opacity var(--about-dur-slow) var(--about-ease),
+    transform var(--about-dur-slow) var(--about-ease);
+}
+.js-ready .about-page [data-about-reveal="collage-layers"] img:nth-child(2) {
+  opacity: 0;
+  transform: translate3d(0, 26px, 0);
+  transition:
+    opacity var(--about-dur-slow) var(--about-ease) 160ms,
+    transform var(--about-dur-slow) var(--about-ease) 160ms;
+}
+.js-ready .about-page [data-about-reveal="collage-layers"].is-revealed img:nth-child(1),
+.js-ready .about-page [data-about-reveal="collage-layers"].is-revealed img:nth-child(2) {
+  opacity: 1;
+  transform: none;
+}
+
+/* Bloques de texto editoriales y elementos gráficos complementarios */
+.js-ready .about-page [data-about-reveal="copy"] > * {
+  opacity: 0;
+  transform: translate3d(0, 18px, 0);
+  transition:
+    opacity var(--about-dur-base) var(--about-ease),
+    transform var(--about-dur-base) var(--about-ease);
+}
+.js-ready .about-page [data-about-reveal="copy"] > *:nth-child(1) { transition-delay: 0ms; }
+.js-ready .about-page [data-about-reveal="copy"] > *:nth-child(2) { transition-delay: 75ms; }
+.js-ready .about-page [data-about-reveal="copy"] > *:nth-child(3) { transition-delay: 150ms; }
+.js-ready .about-page [data-about-reveal="copy"] > *:nth-child(4) { transition-delay: 220ms; }
+.js-ready .about-page [data-about-reveal="copy"] > *:nth-child(5) { transition-delay: 280ms; }
+.js-ready .about-page [data-about-reveal="copy"] > *:nth-child(6) { transition-delay: 340ms; }
+.js-ready .about-page [data-about-reveal="copy"] > *:nth-child(7) { transition-delay: 400ms; }
+.js-ready .about-page [data-about-reveal="copy"].is-revealed > * {
+  opacity: 1;
+  transform: none;
+}
+
+.js-ready .about-page [data-about-reveal="editorial"] {
+  opacity: 0;
+  transform: translate3d(var(--about-shift-x), var(--about-rise), 0);
+  transition:
+    opacity var(--about-dur-slow) var(--about-ease) 130ms,
+    transform var(--about-dur-slow) var(--about-ease) 130ms;
+}
+.js-ready .about-page [data-about-reveal="editorial"].is-revealed {
+  opacity: 1;
+  transform: none;
+}
+
+.js-ready .about-page [data-about-reveal="up"] {
+  opacity: 0;
+  transform: translate3d(0, var(--about-rise), 0);
+  transition:
+    opacity var(--about-dur-base) var(--about-ease),
+    transform var(--about-dur-base) var(--about-ease);
+}
+.js-ready .about-page [data-about-reveal="up"].is-revealed {
+  opacity: 1;
+  transform: none;
+}
+
+.js-ready .about-page [data-about-reveal="handwritten"] {
+  opacity: 0;
+  transform: translate3d(12px, 18px, 0);
+  transition:
+    opacity var(--about-dur-slow) var(--about-ease) 160ms,
+    transform var(--about-dur-slow) var(--about-ease) 160ms;
+}
+.js-ready .about-page [data-about-reveal="handwritten"].is-revealed {
+  opacity: 1;
+  transform: none;
+}
+
+/* ═══════════ TASK 02: ANIMACIÓN SECUENCIAL «¿CÓMO TRABAJAMOS?» ═══════════ */
+.about-page .como .linea {
+  --linea-progress: 1;
+}
+.about-page .como .linea__step {
+  z-index: 2;
+}
+.js-ready .about-page .como .linea {
+  --linea-progress: 0;
+}
+
+/* Fase A: Encabezado */
+.js-ready .about-page .como .flow__eyebrow,
+.js-ready .about-page .como .flow__title,
+.js-ready .about-page .como .flow__lead {
+  opacity: 0;
+  transform: translate3d(0, 16px, 0);
+  transition:
+    opacity 540ms var(--about-ease),
+    transform 540ms var(--about-ease);
+}
+.js-ready .about-page .como .flow__eyebrow { transition-delay: 0ms; }
+.js-ready .about-page .como .flow__title { transition-delay: 80ms; }
+.js-ready .about-page .como .flow__lead { transition-delay: 160ms; }
+.js-ready .about-page .como.is-seq-on .flow__eyebrow,
+.js-ready .about-page .como.is-seq-on .flow__title,
+.js-ready .about-page .como.is-seq-on .flow__lead {
+  opacity: 1;
+  transform: none;
+}
+
+/* Fase B: Línea de conexión (carril base + trazado animado izquierda → derecha) */
+.js-ready .about-page .como .linea::before {
+  background: rgba(56, 77, 149, 0.12);
+  opacity: 0;
+  z-index: 0;
+  transition: opacity 420ms var(--about-ease) 200ms;
+}
+.js-ready .about-page .como.is-seq-on .linea::before {
+  opacity: 1;
+}
+.js-ready .about-page .como .linea::after {
+  content: "";
+  position: absolute;
+  top: 34px;
+  left: 10%;
+  right: 10%;
+  height: 6px;
+  border-radius: 3px;
+  background: linear-gradient(90deg, #CFE7FF, #384D95);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 1060ms var(--about-ease) 260ms;
+  pointer-events: none;
+  z-index: 1;
+}
+.js-ready .about-page .como.is-seq-on .linea::after {
+  transform: scaleX(1);
+}
+
+/* Fase C: 5 hitos sincronizados (círculo → icono → número → título → descripción) */
+@media (min-width: 1000px) {
+  .js-ready .about-page .como .linea__step:nth-child(1) { --step-delay: 260ms; }
+  .js-ready .about-page .como .linea__step:nth-child(2) { --step-delay: 440ms; }
+  .js-ready .about-page .como .linea__step:nth-child(3) { --step-delay: 620ms; }
+  .js-ready .about-page .como .linea__step:nth-child(4) { --step-delay: 800ms; }
+  .js-ready .about-page .como .linea__step:nth-child(5) { --step-delay: 980ms; }
+}
+
+.js-ready .about-page .como .linea__node {
+  opacity: 0;
+  transform: translate3d(0, 14px, 0) scale(0.92);
+  box-shadow: 0 0 0 rgba(56, 77, 149, 0);
+  transition:
+    opacity 480ms var(--about-ease) var(--step-delay, 0ms),
+    transform 480ms var(--about-ease) var(--step-delay, 0ms),
+    box-shadow 480ms var(--about-ease) var(--step-delay, 0ms);
+}
+.js-ready .about-page .como .linea__node svg {
+  opacity: 0;
+  transform: scale(0.84);
+  transition:
+    opacity 400ms var(--about-ease) calc(var(--step-delay, 0ms) + 90ms),
+    transform 400ms var(--about-ease) calc(var(--step-delay, 0ms) + 90ms);
+}
+.js-ready .about-page .como .linea__num {
+  opacity: 0;
+  transform: translate3d(0, 10px, 0);
+  transition:
+    opacity 420ms var(--about-ease) calc(var(--step-delay, 0ms) + 140ms),
+    transform 420ms var(--about-ease) calc(var(--step-delay, 0ms) + 140ms);
+}
+.js-ready .about-page .como .linea__step h3 {
+  opacity: 0;
+  transform: translate3d(0, 12px, 0);
+  transition:
+    opacity 460ms var(--about-ease) calc(var(--step-delay, 0ms) + 190ms),
+    transform 460ms var(--about-ease) calc(var(--step-delay, 0ms) + 190ms);
+}
+.js-ready .about-page .como .linea__step p {
+  opacity: 0;
+  transform: translate3d(0, 12px, 0);
+  transition:
+    opacity 480ms var(--about-ease) calc(var(--step-delay, 0ms) + 250ms),
+    transform 480ms var(--about-ease) calc(var(--step-delay, 0ms) + 250ms);
+}
+
+.js-ready .about-page .como .linea__step.is-step-on .linea__node {
+  opacity: 1;
+  transform: none;
+  box-shadow: 0 6px 16px rgba(56, 77, 149, 0.10);
+}
+.js-ready .about-page .como .linea__step:nth-child(5).is-step-on .linea__node {
+  box-shadow: 0 8px 20px rgba(56, 77, 149, 0.22);
+}
+.js-ready .about-page .como .linea__step.is-step-on .linea__node svg,
+.js-ready .about-page .como .linea__step.is-step-on .linea__num,
+.js-ready .about-page .como .linea__step.is-step-on h3,
+.js-ready .about-page .como .linea__step.is-step-on p {
+  opacity: 1;
+  transform: none;
+}
+
+/* Fase D: CTA final (permanece funcional e interactivo durante la transición) */
+.js-ready .about-page .como .como__cta {
+  opacity: 0;
+  transform: translate3d(0, 16px, 0);
+  transition:
+    opacity 540ms var(--about-ease) 1320ms,
+    transform 540ms var(--about-ease) 1320ms;
+}
+.js-ready .about-page .como .como__cta.is-cta-on {
+  opacity: 1;
+  transform: none;
+}
+
+@media (max-width: 999px) {
+  .js-ready .about-page .como .linea::after {
+    top: 10px;
+    bottom: 10px;
+    left: 36px;
+    right: auto;
+    width: 6px;
+    height: auto;
+    background: linear-gradient(180deg, #CFE7FF, #384D95);
+    transform: scaleY(var(--linea-progress, 0));
+    transform-origin: top center;
+    transition: transform 480ms var(--about-ease);
+  }
+  .js-ready .about-page .como.is-seq-on .linea::after {
+    transform: scaleY(var(--linea-progress, 0));
+  }
+  .js-ready .about-page .como .como__cta {
+    transition-delay: 80ms;
+  }
+}
+@media (max-width: 600px) {
+  .js-ready .about-page .como .linea::after {
+    left: 29px;
+  }
+}
+
+/* ═══════════ TASK 03: MICROINTERACCIONES EN TARJETAS («¿QUÉ NOS MUEVE?») ═══════════ */
+.about-page .principio {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--amun-border-subtle, rgba(56, 77, 149, 0.12));
+  border-radius: var(--radius-lg, 12px);
+  box-shadow: var(--shadow-1);
+  transition:
+    transform var(--about-dur-hover) var(--ease-interactive, ease),
+    box-shadow var(--about-dur-hover) var(--ease-interactive, ease),
+    border-color var(--about-dur-hover) var(--ease-interactive, ease);
+}
+.about-page .principio::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: var(--about-rose);
+  opacity: 0;
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition:
+    transform var(--about-dur-hover) var(--about-ease),
+    opacity var(--about-dur-hover) ease;
+  pointer-events: none;
+}
+.about-page .principio__num {
+  display: inline-block;
+  transition: color var(--about-dur-hover) var(--about-ease);
+}
+
+/* Nivel A: Aparición progresiva por scroll con stagger de 100 ms */
+.js-ready .about-page [data-about-reveal="cards"] .principio {
+  opacity: 0;
+  transform: translate3d(0, var(--about-rise), 0);
+  transition:
+    opacity var(--about-dur-base) var(--about-ease) calc(var(--card-i, 0) * 100ms),
+    transform var(--about-dur-base) var(--about-ease) calc(var(--card-i, 0) * 100ms),
+    box-shadow var(--about-dur-hover) var(--about-ease),
+    border-color var(--about-dur-hover) var(--about-ease);
+}
+.js-ready .about-page [data-about-reveal="cards"].is-revealed .principio {
+  opacity: 1;
+  transform: none;
+}
+.js-ready .about-page [data-about-reveal="cards"].is-settled .principio {
+  transition:
+    transform var(--about-dur-hover) var(--about-ease),
+    box-shadow var(--about-dur-hover) var(--about-ease),
+    border-color var(--about-dur-hover) var(--about-ease);
+}
+
+/* Nivel B: Microinteracción hover solo en dispositivos con puntero fino */
+@media (hover: hover) and (pointer: fine) {
+  .about-page .principio:hover,
+  .js-ready .about-page [data-about-reveal="cards"].is-revealed .principio:hover {
+    transform: translate3d(0, var(--hover-lift-card, -3px), 0);
+    border-color: rgba(230, 62, 136, 0.44);
+    box-shadow: var(--shadow-2);
+    transition-duration: var(--about-dur-hover);
+    transition-delay: 0ms;
+  }
+  .about-page .principio:hover::before {
+    opacity: 1;
+    transform: scaleX(1);
+  }
+  .about-page .principio:hover .principio__num {
+    color: var(--about-blue);
+  }
+}
+
+@media (min-width: 1000px) and (max-width: 1199px) {
+  .about-page .about-hero__inner {
+    grid-template-columns: 1fr 1.15fr;
+  }
+}
+@media (max-width: 999px) {
+  .about-page .about-hero__inner,
+  .about-page .quienes__inner,
+  .about-page .detras__inner {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+  .about-page .about-hero__art {
+    max-width: 640px;
+    margin: 0 auto;
+  }
+  .about-page .quienes__art {
+    max-width: 580px;
+    margin: 0 auto;
+  }
+  .about-page .detras__photo {
+    max-width: 600px;
+    margin: 0 auto;
+  }
+}
+@media (max-width: 600px) {
+  .about-page { --about-grid-size: 18px; }
+  .about-page .about-hero { padding: 92px 0 28px; }
+  .about-page .about-hero__title { font-size: clamp(40px, 10.5vw, 50px); }
+  .about-page .about-hero__lead { font-size: 16.5px; margin-top: 16px; }
+  .about-page .about-hero__chips { margin-top: 16px; gap: 8px; }
+  .about-page .about-hero__chips li { font-size: 12.5px; padding: 6px 12px; }
+  .about-page .p { font-size: 16px; }
+  .about-page .btn-u { justify-content: space-between; width: 100%; }
+}
+
+/* ═══════════ FASE C04 / TASK 04: CTA PAISAJE FINAL + ENCUADRE DEL VOLCÁN ═══════════ */
 .about-page .cta {
   position: relative;
-  background-image: none !important;
   overflow: hidden;
+  display: flex;
+  align-items: center;
+  min-height: clamp(340px, 28vw, 470px);
+  padding: clamp(40px, 4vw, 60px) 0;
+  background-color: #fff;
 }
 .about-page .cta-landscape-bg {
   position: absolute;
@@ -223,60 +587,210 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center bottom;
+  object-position: center top;
   pointer-events: none;
   z-index: 0;
-  opacity: .85;
+  opacity: .92;
+}
+.about-page .cta__inner {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 32px;
+}
+.about-page .cta__card {
+  max-width: 440px;
+  padding: 26px 30px 28px;
+  border: 1px solid var(--amun-border-subtle, rgba(56, 77, 149, 0.12));
+  border-radius: var(--radius-lg, 12px);
+  background: rgba(255, 255, 255, 0.88);
+  box-shadow: var(--shadow-1);
+  transition:
+    transform var(--about-dur-hover) var(--ease-interactive, ease),
+    box-shadow var(--about-dur-hover) var(--ease-interactive, ease),
+    border-color var(--about-dur-hover) var(--ease-interactive, ease);
+}
+.js-ready .about-page .cta__card[data-about-reveal="up"].is-settled {
+  transition:
+    transform var(--about-dur-hover) var(--ease-interactive, ease),
+    box-shadow var(--about-dur-hover) var(--ease-interactive, ease),
+    border-color var(--about-dur-hover) var(--ease-interactive, ease);
+}
+@media (hover: hover) and (pointer: fine) {
+  .about-page .cta__card:hover,
+  .js-ready .about-page .cta__card.is-revealed:hover {
+    transform: translate3d(0, var(--hover-lift-card, -3px), 0);
+    border-color: rgba(230, 62, 136, 0.36);
+    box-shadow: var(--shadow-2);
+    transition-duration: var(--about-dur-hover);
+    transition-delay: 0ms;
+  }
+}
+.about-page .cta__card .eyebrow {
+  margin-bottom: 10px;
+}
+.about-page .cta__title {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: clamp(38px, 3.6vw, 52px);
+  line-height: .96;
+  letter-spacing: -.035em;
+  color: #111;
+}
+.about-page .cta__title span {
+  display: block;
+}
+.about-page .cta__card .p {
+  margin-top: 12px;
+  color: rgba(0, 0, 0, .82);
+  font: 400 17.5px/1.42 'DM Sans', Arial, sans-serif;
+}
+.about-page .cta__card .btn-u {
+  margin-top: 18px;
 }
 
-/* Mobile & Tablet adjustments */
-@media (max-width: 1199px) {
-  .about-page .nosotros-hero__stage {
-    position: relative;
-    width: 100%;
-    height: 380px;
-    margin-bottom: 24px;
+/* ═══════════ FASE C05: TEXTO MANUSCRITO Y CORAZÓN DECORATIVO ═══════════ */
+.about-page .cta__handwritten {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 8px;
+  align-self: center;
+  margin-right: clamp(20px, 6vw, 96px);
+  margin-bottom: clamp(18px, 3vw, 44px);
+  pointer-events: none;
+  user-select: none;
+}
+.about-page .cta__script {
+  margin: 0;
+  font-family: var(--font-script, 'Caveat', cursive);
+  font-weight: 700;
+  font-size: clamp(27px, 2.5vw, 37px);
+  line-height: .94;
+  color: #16181D;
+  transform: rotate(-10deg);
+  transform-origin: center center;
+  text-shadow: 0 0 12px rgba(255, 255, 255, .92), 0 0 4px rgba(255, 255, 255, .82);
+}
+.about-page .cta__script span {
+  display: block;
+}
+.about-page .cta__script-l2 {
+  padding-left: .42em;
+}
+.about-page .cta__script-l3 {
+  padding-left: .22em;
+}
+.about-page .cta__heart {
+  width: clamp(34px, 2.9vw, 44px);
+  height: auto;
+  color: var(--about-rose);
+  transform: rotate(7deg) translateY(6px);
+  filter: drop-shadow(0 0 8px rgba(255, 255, 255, .9));
+  flex: none;
+}
+
+@media (max-width: 999px) {
+  .about-page .cta__handwritten {
+    margin-right: 12px;
+    margin-bottom: 18px;
   }
-  .about-page .historia-stage,
-  .about-page .fundadora-stage {
-    position: relative;
-    width: 100%;
-    height: 320px;
-    margin-bottom: 24px;
+  .about-page .cta__script {
+    font-size: clamp(24px, 3.1vw, 30px);
   }
-  .about-page .cta-landscape-bg {
-    position: relative;
-    height: 280px;
-    margin-top: 24px;
+  .about-page .cta__heart {
+    width: 34px;
   }
 }
+
+@media (max-width: 768px) {
+  .about-page .cta {
+    min-height: 0;
+    padding: 44px 0 48px;
+  }
+  .about-page .cta__inner {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 24px;
+  }
+  .about-page .cta__card {
+    width: 100%;
+    max-width: 460px;
+    padding: 22px 22px 24px;
+    background: rgba(255, 255, 255, 0.88);
+  }
+  .about-page .cta__title {
+    font-size: clamp(34px, 8.2vw, 42px);
+  }
+  .about-page .cta__card .p {
+    font-size: 16px;
+  }
+  .about-page .cta__handwritten {
+    align-self: flex-end;
+    margin: 6px 14px 4px 0;
+  }
+  .about-page .cta__script {
+    font-size: clamp(25px, 6.4vw, 30px);
+    text-shadow: 0 0 14px rgba(255, 255, 255, .96), 0 0 6px rgba(255, 255, 255, .94), 0 1px 2px rgba(255, 255, 255, .95);
+  }
+  .about-page .cta__heart {
+    width: 32px;
+  }
+}
+
 @media (max-width: 600px) {
-  .about-page .nosotros-hero__stage {
-    height: 320px;
-  }
-  .about-page .historia-stage,
-  .about-page .fundadora-stage {
-    height: 260px;
+  .about-page .cta-landscape-bg {
+    object-position: 58% top;
   }
 }
 
-/* Fallback sin JS */
-html:not(.js-ready) .about-page .hero-layer--bg,
-html:not(.js-ready) .about-page .hero-layer--city,
-html:not(.js-ready) .about-page .hero-layer--portrait {
-  opacity: 1 !important;
-  transform: none !important;
-}
-html:not(.js-ready) .about-page .crayon-mask-path {
-  stroke-dashoffset: 0 !important;
-  opacity: 1 !important;
-  animation: none !important;
-}
-
+/* ═══════════ TASK 05: ACCESIBILIDAD — PREFERS-REDUCED-MOTION ═══════════ */
 @media (prefers-reduced-motion: reduce) {
-  .about-page .crayon-mask-path {
-    stroke-dashoffset: 0 !important;
+  .js-ready .about-page .about-hero__copy .flow__eyebrow,
+  .js-ready .about-page .about-hero__title,
+  .js-ready .about-page .about-hero__lead,
+  .js-ready .about-page .about-hero__chips li,
+  .js-ready .about-page .about-hero__layer--bg,
+  .js-ready .about-page .about-hero__layer--fig,
+  .js-ready .about-page [data-about-reveal],
+  .js-ready .about-page [data-about-reveal] > *,
+  .js-ready .about-page [data-about-reveal="collage-bloom"] img:nth-child(2),
+  .js-ready .about-page [data-about-reveal="collage-layers"] img,
+  .js-ready .about-page [data-about-reveal="cards"] .principio,
+  .js-ready .about-page .como .flow__eyebrow,
+  .js-ready .about-page .como .flow__title,
+  .js-ready .about-page .como .flow__lead,
+  .js-ready .about-page .como .linea__node,
+  .js-ready .about-page .como .linea__node svg,
+  .js-ready .about-page .como .linea__num,
+  .js-ready .about-page .como .linea__step h3,
+  .js-ready .about-page .como .linea__step p,
+  .js-ready .about-page .como .como__cta {
     opacity: 1 !important;
-    animation: none !important;
+    transform: none !important;
+    transition: none !important;
+  }
+  .js-ready .about-page .como .linea {
+    --linea-progress: 1;
+  }
+  .js-ready .about-page .como .linea::before {
+    opacity: 1 !important;
+    transition: none !important;
+  }
+  .js-ready .about-page .como .linea::after {
+    transform: none !important;
+    transition: none !important;
+  }
+  .about-page .principio,
+  .about-page .principio::before,
+  .about-page .principio__num,
+  .about-page .cta__card {
+    transition: none !important;
+  }
+  .about-page .principio:hover,
+  .about-page .cta__card:hover {
+    transform: none !important;
   }
 }

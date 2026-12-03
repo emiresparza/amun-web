@@ -5,49 +5,25 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Quiénes somos — Amun Arquitectura, consultora en normativa urbanística, permisos y regularizaciones municipales. Fundadora: Susana Ibarra Villena, arquitecta.">
   <title>Quiénes somos — AMUN Arquitectura</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon.ico" sizes="32x32">
+  <link rel="icon" href="/favicon-32x32.png" type="image/png" sizes="32x32">
+  <link rel="icon" href="/favicon-16x16.png" type="image/png" sizes="16x16">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
 
   <script>document.documentElement.classList.add("js-ready");setTimeout(function(){if(!window.__amunAnim)document.documentElement.classList.remove("js-ready")},3000)</script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@500;600;700;800;900&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Caveat:wght@500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/reset.css">
-  <link rel="stylesheet" href="css/variables.css">
-  <link rel="stylesheet" href="css/base.css">
-  <link rel="stylesheet" href="css/components.css">
-  <link rel="stylesheet" href="css/animations.css">
-  <!-- Coordenadas en px del "Mockup Nosotros V2" (931 px de ancho). -->
-  <style>
-    body { background: var(--bg-crema); }
-
-    .hero      { --h: 450; background-image: url("assets/img/bg-nosotros-hero.webp"); }
-    .historia  { --h: 370; background-image: url("assets/img/bg-nosotros-historia.webp"); }
-    .enfoque   { --h: 220; background-image: url("assets/img/bg-nosotros-enfoque.webp"); }
-    .fundadora { --h: 295; background-image: url("assets/img/bg-nosotros-fundadora.webp"); }
-    .cta       { --h: 265; background-image: url("assets/img/bg-nosotros-cta.webp"); }
-
-    /* Pilares */
-    .pilar { position: relative; }
-    .pilar .ico { width: calc(var(--u) * 38); height: calc(var(--u) * 32); color: #000; stroke-width: 1.8; margin-bottom: calc(var(--u) * 16); }
-    .pilar .spark { left: calc(var(--u) * 46); top: calc(var(--u) * -10); }
-    .pilar h3 { font-family: var(--font-heading); font-weight: 700; letter-spacing: -0.03em; font-size: calc(var(--u) * 17.4); margin-bottom: calc(var(--u) * 10); }
-    .enfoque .vdiv { height: calc(var(--u) * 150); border-color: #E2E1DC; }
-
-    .cargo { display: flex; align-items: center; gap: calc(var(--u) * 10); font-size: calc(var(--u) * 13.7); color: #222; margin: calc(var(--u) * 3) 0 calc(var(--u) * 11); }
-    .cargo i { width: calc(var(--u) * 3.5); height: calc(var(--u) * 3.5); border-radius: 50%; background: #222; }
-
-    @media (max-width: 999px) {
-      .rep > .pilar { position: relative; left: 0; top: 0; }
-      .pilar .ico { width: 36px; height: 32px; }
-      .pilar .spark { left: 44px; top: -10px; width: 20px; height: 20px; }
-      .pilar h3 { font-size: 20px; }
-      .enfoque { display: grid; gap: 8px; }
-      .cargo { font-size: 15px; margin: 8px 0 14px; flex-wrap: wrap; }
-      .cargo i { width: 4px; height: 4px; }
-    }
-  </style>
-  <link rel="stylesheet" href="css/site-chrome.css?v=2">
-  <link rel="stylesheet" href="css/nosotros.css?v=7">
-  <link rel="stylesheet" href="css/flow.css?v=4">
+  <link rel="stylesheet" href="css/variables.css?v=3">
+  <link rel="stylesheet" href="css/base.css?v=2">
+  <link rel="stylesheet" href="css/components.css?v=2">
+  <link rel="stylesheet" href="css/animations.css?v=2">
+  <link rel="stylesheet" href="css/site-chrome.css?v=6">
+  <link rel="stylesheet" href="css/nosotros.css?v=11">
+  <link rel="stylesheet" href="css/flow.css?v=6">
 </head>
 <body class="about-page" id="top">
 
@@ -59,110 +35,105 @@
         <a class="site-nav-link" href="index.html">Inicio</a>
         <a class="site-nav-link" href="servicios.html">Servicios</a>
         <a class="site-nav-link active" href="nosotros.html" aria-current="page">Quiénes somos</a>
-        <a class="site-nav-link" href="asesoria.html">Asesoría online</a>
         <a class="site-nav-link" href="servicios.html#faq">Preguntas comunes</a>
+        <a class="site-nav-link" href="asesoria.html">Asesoría online</a>
         <a class="site-nav-link" href="contacto.html">Contacto</a>
       </nav>
-      <a class="site-cta" href="https://wa.me/56982827603" target="_blank" rel="noopener">Hablemos de tu proyecto<span class="site-arrow-circle site-arrow-circle--wa"><svg class="site-wa-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.84 9.84 0 0 0 12.04 2Zm.01 18.15h-.01a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.23 8.25-8.23 2.2 0 4.27.86 5.82 2.42a8.18 8.18 0 0 1 2.41 5.82c0 4.54-3.7 8.23-8.23 8.23Zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.12-.16.25-.64.81-.78.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.12-.14.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.14-1.18-.06-.1-.22-.16-.47-.28Z"/></svg></span></a>
-      <button class="site-header__hamburger" id="hamburger" type="button" aria-label="Abrir menú" aria-controls="mobileMenu" aria-expanded="false"><span></span><span></span><span></span></button>
+      <div class="site-header__actions">
+        <a class="site-cta" href="https://wa.me/56982827603" target="_blank" rel="noopener" aria-label="Hablemos de tu proyecto por WhatsApp"><svg class="site-wa-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.84 9.84 0 0 0 12.04 2Zm.01 18.15h-.01a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.23 8.25-8.23 2.2 0 4.27.86 5.82 2.42a8.18 8.18 0 0 1 2.41 5.82c0 4.54-3.7 8.23-8.23 8.23Zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.12-.16.25-.64.81-.78.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.12-.14.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.14-1.18-.06-.1-.22-.16-.47-.28Z"/></svg></a>
+        <button class="site-header__hamburger" id="hamburger" type="button" aria-label="Abrir menú" aria-controls="mobileMenu" aria-expanded="false"><span></span><span></span><span></span></button>
+      </div>
     </div>
     <nav class="site-mobile-menu" id="mobileMenu" aria-label="Navegación móvil">
       <a class="site-nav-link" href="index.html">Inicio</a>
-        <a class="site-nav-link" href="servicios.html">Servicios</a>
-        <a class="site-nav-link active" href="nosotros.html" aria-current="page">Quiénes somos</a>
-        <a class="site-nav-link" href="asesoria.html">Asesoría online</a>
-        <a class="site-nav-link" href="servicios.html#faq">Preguntas comunes</a>
-        <a class="site-nav-link" href="contacto.html">Contacto</a>
-      <a class="site-cta" href="https://wa.me/56982827603" target="_blank" rel="noopener">Hablemos de tu proyecto<span class="site-arrow-circle site-arrow-circle--wa"><svg class="site-wa-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.84 9.84 0 0 0 12.04 2Zm.01 18.15h-.01a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.23 8.25-8.23 2.2 0 4.27.86 5.82 2.42a8.18 8.18 0 0 1 2.41 5.82c0 4.54-3.7 8.23-8.23 8.23Zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.12-.16.25-.64.81-.78.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.12-.14.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.14-1.18-.06-.1-.22-.16-.47-.28Z"/></svg></span></a>
+      <a class="site-nav-link" href="servicios.html">Servicios</a>
+      <a class="site-nav-link active" href="nosotros.html" aria-current="page">Quiénes somos</a>
+      <a class="site-nav-link" href="servicios.html#faq">Preguntas comunes</a>
+      <a class="site-nav-link" href="asesoria.html">Asesoría online</a>
+      <a class="site-nav-link" href="contacto.html">Contacto</a>
     </nav>
   </header>
 
 
-  <!-- ═══════════ HERO ═══════════ -->
-  <section class="rep hero" aria-label="Sobre Amun">
-    <svg class="nosotros-hero__stage hero-stage" viewBox="0 0 2560 1440" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-      <defs>
-        <filter id="crayonRoughNosotros" x="-5%" y="-5%" width="110%" height="110%">
-          <feTurbulence type="turbulence" baseFrequency="0.015 0.04" numOctaves="4" seed="7" result="noise"/>
-          <feDisplacementMap in="SourceGraphic" in2="noise" scale="18" xChannelSelector="R" yChannelSelector="G"/>
-        </filter>
-        <mask id="nosotrosCrayonMask" maskUnits="userSpaceOnUse" x="0" y="0" width="2560" height="1440">
-          <path class="crayon-mask-path" filter="url(#crayonRoughNosotros)"
-                d="M 962,1319 C 976.7,1312.5 1018.7,1294.8 1050,1280 C 1081.3,1265.2 1123.3,1251.7 1150,1230 C 1176.7,1208.3 1185.0,1180.0 1210,1150 C 1235.0,1120.0 1275.0,1083.3 1300,1050 C 1325.0,1016.7 1348.3,1000.0 1360,950 C 1371.7,900.0 1366.7,816.7 1370,750 C 1373.3,683.3 1380.0,616.7 1380,550 C 1380.0,483.3 1368.3,400.0 1370,350 C 1371.7,300.0 1375.0,280.0 1390,250 C 1405.0,220.0 1434.0,188.3 1460,170 C 1486.0,151.7 1516.0,140.0 1546,140 C 1576.0,140.0 1617.7,151.7 1640,170 C 1662.3,188.3 1668.3,220.0 1680,250 C 1691.7,280.0 1703.3,316.7 1710,350 C 1716.7,383.3 1708.3,421.7 1720,450 C 1731.7,478.3 1753.3,508.3 1780,520 C 1806.7,531.7 1846.7,523.3 1880,520 C 1913.3,516.7 1950.0,508.3 1980,500 C 2010.0,491.7 2033.3,483.3 2060,470 C 2086.7,456.7 2115.0,441.7 2140,420 C 2165.0,398.3 2183.3,368.3 2210,340 C 2236.7,311.7 2270.0,271.7 2300,250 C 2330.0,228.3 2360.0,211.7 2390,210 C 2420.0,208.3 2456.7,225.0 2480,240 C 2503.3,255.0 2516.8,283.3 2530,300 C 2543.2,316.7 2554.2,333.3 2559,340"
-                fill="none" stroke="#ffffff" stroke-width="200" stroke-linecap="round" stroke-linejoin="round" pathLength="1" />
-        </mask>
-      </defs>
-      <image class="hero-layer hero-layer--bg" href="assets/img/nosotros-head-01-bg.webp" x="0" y="0" width="2560" height="1440" preserveAspectRatio="none" />
-      <image class="hero-layer hero-layer--city" href="assets/img/nosotros-head-02-fondo.webp" x="0" y="0" width="2560" height="1440" preserveAspectRatio="none" />
-      <image class="hero-layer hero-layer--portrait" href="assets/img/nosotros-head-03-personaje.webp" x="0" y="0" width="2560" height="1440" preserveAspectRatio="none" />
-      <image class="hero-layer hero-layer--crayon" href="assets/img/nosotros-head-04-crayon.webp" x="0" y="0" width="2560" height="1440" mask="url(#nosotrosCrayonMask)" preserveAspectRatio="none" />
-    </svg>
-    <span class="abs eyebrow" style="--x:102;--y:98;--w:300">Quiénes somos</span>
-    <h1 class="abs h" style="--x:102;--y:118;--w:345">
-      <span class="line">Personas que</span>
-      <span class="line">clarifican lo</span>
-      <span class="line accent">complejo.</span>
-    </h1>
-    <p class="abs p" style="--x:102;--y:263;--w:320">
-      Traducción normativa, acompañamiento real y decisiones claras para que puedas avanzar con seguridad.
-    </p>
-  </section>
-
-
-  <!-- ═══════════ QUIÉNES SOMOS ═══════════ -->
-  <section class="flow flow--cream quienes" aria-labelledby="quienes-title">
-    <div class="flow__inner quienes__inner">
-      <div class="quienes__art" aria-hidden="true">
-        <img src="assets/img/nosotros-toon-01-fondo.webp" alt="" loading="lazy">
-        <img src="assets/img/nosotros-toon-01-personaje.webp" alt="" loading="lazy">
-      </div>
-      <div>
-        <span class="flow__eyebrow">Quiénes somos</span>
-        <h2 class="flow__title" id="quienes-title">Amun Arquitectura</h2>
-        <p class="quienes__quote">«En Amun transformamos la complejidad normativa en soluciones claras, desde la experiencia».</p>
-        <p class="flow__lead">Amun Arquitectura es una consultora especializada en normativa urbanística y de la construcción, permisos y regularizaciones municipales. Ayudamos a familias, empresas y profesionales a comprender y resolver las exigencias normativas que enfrentan sus proyectos.</p>
-      </div>
-    </div>
-  </section>
-
-
-  <!-- ═══════════ DETRÁS DE AMUN ═══════════ -->
-  <section class="flow detras" aria-labelledby="detras-title">
-    <div class="flow__inner detras__inner">
-      <figure class="detras__fig">
-        <div class="detras__photo">
-          <img src="assets/img/nosotros-foto-01-bg.webp" alt="" aria-hidden="true" loading="lazy">
-          <img src="assets/img/nosotros-foto-02-personaje.webp" alt="Susana Ibarra Villena, arquitecta fundadora de Amun Arquitectura" loading="lazy">
+  <!-- ═══════════ BLOQUE SUPERIOR CON FONDO CUADRICULADO CONTINUO ═══════════ -->
+  <div class="about-grid-canvas">
+    <!-- ═══════════ HERO ═══════════ -->
+    <section class="about-hero" aria-label="Sobre Amun">
+      <div class="flow__inner about-hero__inner">
+        <div class="about-hero__copy">
+          <span class="flow__eyebrow">Quiénes somos</span>
+          <h1 class="about-hero__title">
+            <span class="about-hero__line">Personas que</span>
+            <span class="about-hero__line">clarifican lo</span>
+            <span class="about-hero__line accent">complejo.</span>
+          </h1>
+          <p class="about-hero__lead">
+            <strong>Traducción normativa</strong>, <strong>acompañamiento real</strong> y <strong>decisiones claras</strong> para que puedas avanzar con seguridad.
+          </p>
+          <ul class="about-hero__chips" aria-label="Trayectoria y experiencia">
+            <li>Más de 5 años trabajando en el sector municipal</li>
+            <li>Experiencia como arquitecta revisora en la DOM de Temuco</li>
+            <li>Mi experiencia al servicio de tu proyecto</li>
+          </ul>
         </div>
-        <figcaption class="detras__chips">
-          <span>Más de 5 años trabajando en el sector municipal</span>
-          <span>Experiencia como arquitecta revisora en la DOM de Temuco</span>
-          <span>Mi experiencia al servicio de tu proyecto</span>
-        </figcaption>
-      </figure>
-      <div class="detras__copy">
-        <span class="flow__eyebrow">Detrás de Amun</span>
-        <h2 class="flow__title" id="detras-title">Susana Ibarra Villena</h2>
-        <p class="detras__role">Arquitecta y fundadora de Amun Arquitectura</p>
-        <p>Soy Susana Ibarra Villena, arquitecta y fundadora de Amun Arquitectura.</p>
-        <p>Durante más de cinco años trabajé en distintas áreas del sector público, incluyendo la Dirección de Obras Municipales de Temuco, donde me desempeñé como arquitecta revisora de proyectos de edificación. Esta experiencia me permitió conocer de cerca el funcionamiento municipal, los criterios de revisión y las exigencias normativas que deben cumplir los proyectos, una perspectiva que hoy aplico para orientar y desarrollar cada proyecto.</p>
-        <p>Vi cómo muchas personas y empresas enfrentan dificultades al relacionarse con las municipalidades. No siempre saben qué permisos necesitan, cómo interpretar las exigencias normativas o cómo resolver las observaciones que reciben. Muchas veces, lo que necesitan no es solamente alguien que tramite, sino alguien que les explique, oriente y ayude a encontrar el camino correcto.</p>
-        <p class="detras__tagline">Experiencia que hoy ponemos al servicio de tus proyectos.</p>
+        <div class="about-hero__art">
+          <img class="about-hero__layer about-hero__layer--bg" src="assets/img/nosotros-foto-01-bg.webp" alt="" aria-hidden="true">
+          <img class="about-hero__layer about-hero__layer--fig" src="assets/img/nosotros-foto-02-personaje.webp" alt="Susana Ibarra Villena, arquitecta fundadora de Amun Arquitectura">
+        </div>
       </div>
-    </div>
-  </section>
+    </section>
+
+
+    <!-- ═══════════ QUIÉNES SOMOS ═══════════ -->
+    <section class="flow quienes" aria-labelledby="quienes-title">
+      <div class="flow__inner quienes__inner">
+        <div class="quienes__art" data-about-reveal="collage-bloom" aria-hidden="true">
+          <img src="assets/img/nosotros-toon-01-fondo.webp" alt="" loading="lazy">
+          <img src="assets/img/nosotros-toon-01-personaje.webp" alt="" loading="lazy">
+        </div>
+        <div class="quienes__copy" data-about-reveal="copy">
+          <span class="flow__eyebrow">Quiénes somos</span>
+          <h2 class="flow__title" id="quienes-title">Amun Arquitectura</h2>
+          <p class="quienes__quote">«En Amun transformamos la complejidad normativa en soluciones claras, desde la experiencia».</p>
+          <p class="flow__lead">Amun Arquitectura es una consultora especializada en <strong>normativa urbanística y de la construcción</strong>, <strong>permisos y regularizaciones municipales</strong>. Ayudamos a familias, empresas y profesionales a <strong>comprender y resolver</strong> las exigencias normativas que enfrentan sus proyectos.</p>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ═══════════ DETRÁS DE AMUN ═══════════ -->
+    <section class="flow detras" aria-labelledby="detras-title">
+      <div class="flow__inner detras__inner">
+        <figure class="detras__fig">
+          <div class="detras__photo" data-about-reveal="collage-layers">
+            <img src="assets/img/nosotros-frente-01-fondo.webp" alt="" aria-hidden="true" loading="lazy">
+            <img src="assets/img/nosotros-frente-02-figura.webp" alt="Susana Ibarra Villena, arquitecta fundadora de Amun Arquitectura" loading="lazy">
+          </div>
+        </figure>
+        <div class="detras__copy" data-about-reveal="copy">
+          <span class="flow__eyebrow">Detrás de Amun</span>
+          <h2 class="flow__title" id="detras-title">Susana Ibarra Villena</h2>
+          <p class="detras__role">Arquitecta y fundadora de Amun Arquitectura</p>
+          <p>Soy Susana Ibarra Villena, <strong>arquitecta y fundadora</strong> de Amun Arquitectura.</p>
+          <p>Durante más de cinco años trabajé en distintas áreas del sector público, incluyendo la <strong>Dirección de Obras Municipales de Temuco</strong>, donde me desempeñé como <strong>arquitecta revisora de proyectos de edificación</strong>. Esta experiencia me permitió conocer de cerca el <strong>funcionamiento municipal</strong>, los criterios de revisión y las exigencias normativas que deben cumplir los proyectos, una perspectiva que hoy aplico para orientar y desarrollar cada proyecto.</p>
+          <p>Vi cómo muchas personas y empresas enfrentan dificultades al relacionarse con las municipalidades. No siempre saben qué permisos necesitan, cómo interpretar las <strong>exigencias normativas</strong> o cómo resolver las observaciones que reciben. Muchas veces, lo que necesitan no es solamente alguien que tramite, sino alguien que les <strong>explique, oriente y ayude</strong> a encontrar el camino correcto.</p>
+          <p class="detras__tagline">Experiencia que hoy ponemos al servicio de tus proyectos.</p>
+        </div>
+      </div>
+    </section>
+  </div>
 
 
   <!-- ═══════════ ¿POR QUÉ NACE AMUN? ═══════════ -->
   <section class="flow flow--blue porque" aria-labelledby="porque-title">
     <div class="flow__inner porque__inner">
-      <div>
+      <div class="porque__copy" data-about-reveal="copy">
         <span class="flow__eyebrow">Nuestra historia</span>
         <h2 class="flow__title" id="porque-title">¿Por qué nace Amun?</h2>
-        <p class="flow__lead">Conocer de cerca el funcionamiento municipal también me permitió comprender las dificultades que enfrentan quienes necesitan obtener un permiso, regularizar una construcción o resolver una observación. Muchas veces, no saben qué hacer, cómo hacerlo o por dónde empezar.</p>
-        <p class="flow__lead">Amun nace para dar respuesta a esa necesidad: entregar orientación técnica, soluciones claras y acompañamiento real, para que los trámites municipales sean más comprensibles y las personas puedan tomar decisiones informadas y avanzar en sus proyectos.</p>
+        <p class="flow__lead">Conocer de cerca el funcionamiento municipal también me permitió comprender las dificultades que enfrentan quienes necesitan <strong>obtener un permiso</strong>, <strong>regularizar una construcción</strong> o resolver una observación. Muchas veces, no saben qué hacer, cómo hacerlo o por dónde empezar.</p>
+        <p class="flow__lead">Amun nace para dar respuesta a esa necesidad: entregar <strong>orientación técnica, soluciones claras y acompañamiento real</strong>, para que los trámites municipales sean más comprensibles y las personas puedan tomar <strong>decisiones informadas</strong> y avanzar en sus proyectos.</p>
       </div>
-      <blockquote class="porque__quote">Porque detrás de cada trámite, hay un proyecto que necesita avanzar.</blockquote>
+      <blockquote class="porque__quote" data-about-reveal="editorial">Porque detrás de cada trámite, hay un proyecto que necesita avanzar.</blockquote>
     </div>
   </section>
 
@@ -188,26 +159,41 @@
   <!-- ═══════════ ¿QUÉ NOS MUEVE? ═══════════ -->
   <section class="flow flow--sky mueve" aria-labelledby="mueve-title">
     <div class="flow__inner">
-      <span class="flow__eyebrow">¿Qué nos mueve?</span>
-      <h2 class="flow__title" id="mueve-title">Los principios que guían nuestro trabajo</h2>
-      <div class="mueve__grid">
-        <article class="principio"><span class="principio__num">01.</span><h3>Claridad</h3><p>Comunicamos y explicamos la normativa de manera sencilla, para que cada cliente comprenda su situación y pueda tomar decisiones informadas.</p></article>
-        <article class="principio"><span class="principio__num">02.</span><h3>Honestidad</h3><p>Entregamos evaluaciones realistas y alternativas acordes a las posibilidades de cada proyecto.</p></article>
-        <article class="principio"><span class="principio__num">03.</span><h3>Rigor técnico</h3><p>Abordamos cada proyecto con responsabilidad, conocimiento normativo y criterio profesional, analizando sus particularidades para identificar alternativas y desarrollar soluciones técnicamente fundamentadas.</p></article>
-        <article class="principio"><span class="principio__num">04.</span><h3>Compromiso</h3><p>Nos involucramos en cada proyecto, entregando orientación y acompañamiento durante su desarrollo y tramitación.</p></article>
+      <div class="mueve__head" data-about-reveal="copy">
+        <span class="flow__eyebrow">¿Qué nos mueve?</span>
+        <h2 class="flow__title" id="mueve-title">Los principios que guían nuestro trabajo</h2>
+      </div>
+      <div class="mueve__grid" data-about-reveal="cards">
+        <article class="principio" style="--card-i:0"><span class="principio__num">01.</span><h3>Claridad</h3><p>Comunicamos y explicamos la normativa de manera sencilla, para que cada cliente comprenda su situación y pueda tomar decisiones informadas.</p></article>
+        <article class="principio" style="--card-i:1"><span class="principio__num">02.</span><h3>Honestidad</h3><p>Entregamos evaluaciones realistas y alternativas acordes a las posibilidades de cada proyecto.</p></article>
+        <article class="principio" style="--card-i:2"><span class="principio__num">03.</span><h3>Rigor técnico</h3><p>Abordamos cada proyecto con responsabilidad, conocimiento normativo y criterio profesional, analizando sus particularidades para identificar alternativas y desarrollar soluciones técnicamente fundamentadas.</p></article>
+        <article class="principio" style="--card-i:3"><span class="principio__num">04.</span><h3>Compromiso</h3><p>Nos involucramos en cada proyecto, entregando orientación y acompañamiento durante su desarrollo y tramitación.</p></article>
       </div>
     </div>
   </section>
 
 
   <!-- ═══════════ CTA FINAL ═══════════ -->
-  <section class="rep cta" aria-label="Hablemos de tu proyecto">
+  <section class="cta" aria-label="Hablemos de tu proyecto">
     <img class="cta-landscape-bg" src="assets/img/nosotros-footer-paisaje.webp" alt="" aria-hidden="true" loading="lazy">
-    <div class="abs" style="--x:102;--y:32;--w:300">
-      <span class="eyebrow">El primer paso</span>
-      <h2 class="h"><span class="line">Hablemos de</span><span class="line">tu proyecto.</span></h2>
-      <p class="p">Cuéntanos tu caso y veamos cómo ayudarte.</p>
-      <a href="contacto.html" class="btn btn-primary btn-u">Agendar un diagnóstico <span class="site-triangle" aria-hidden="true"></span></a>
+    <div class="flow__inner cta__inner">
+      <div class="cta__card" data-about-reveal="up">
+        <span class="eyebrow">El primer paso</span>
+        <h2 class="cta__title"><span>Hablemos de</span><span>tu proyecto.</span></h2>
+        <p class="p">Cuéntanos tu caso y veamos cómo ayudarte.</p>
+        <a href="contacto.html" class="btn btn-primary btn-u">Agendar un diagnóstico <span class="site-triangle" aria-hidden="true"></span></a>
+      </div>
+      <div class="cta__handwritten" data-about-reveal="handwritten" aria-hidden="true">
+        <p class="cta__script">
+          <span class="cta__script-l1">Proyectos</span>
+          <span class="cta__script-l2">reales,</span>
+          <span class="cta__script-l3">personas reales</span>
+        </p>
+        <svg class="cta__heart" viewBox="0 0 44 48" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M22.8 14.5C20.2 6.8 11.4 4.2 7.4 10.6C3.9 16.2 7.8 25.4 16.5 34.4C19.3 37.3 21.4 40.3 22.4 43.2C24.2 38.7 28.4 33.4 33.1 27.6C38.6 20.8 40.6 13.6 36.2 9.4C31.9 5.3 24.9 8.7 22.1 15.8" fill="none" stroke="currentColor" stroke-width="3.1" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M21.4 16.1C18.9 9.5 12.1 7.6 9.1 12.4C6.5 16.6 9.8 24.1 17.4 32.1C19.7 34.5 21.5 37.3 22.4 39.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" opacity=".68"/>
+        </svg>
+      </div>
     </div>
   </section>
 
@@ -215,27 +201,24 @@
   <!-- ═══════════ FOOTER (crema) ═══════════ -->
   <footer class="site-footer" aria-label="Pie de página">
     <div class="site-footer__inner">
-      <a class="site-brand" href="index.html" aria-label="AMUN Arquitectura, inicio"><span class="site-brand__name">AMUN</span><span class="site-brand__sub">ARQUITECTURA</span></a>
-      <nav class="site-footer__nav" aria-label="Navegación del pie de página">
-        <a class="site-footer__link" href="index.html">Inicio</a>
-        <a class="site-footer__link" href="servicios.html">Servicios</a>
-        <a class="site-footer__link active" href="nosotros.html" aria-current="page">Quiénes somos</a>
-        <a class="site-footer__link" href="asesoria.html">Asesoría online</a>
-        <a class="site-footer__link" href="servicios.html#faq">Preguntas comunes</a>
-        <a class="site-footer__link" href="contacto.html">Contacto</a>
-      </nav>
-      <div class="site-footer__social" aria-label="Instagram, LinkedIn y YouTube">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="18" cy="6" r="1" class="social-dot"/></svg>
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v11M4 4v1M10 20v-11h4v2c.7-1.3 2-2 3.5-2 2.7 0 3.5 1.8 3.5 4.4V20M10 13v-4"/></svg>
-        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="m10 9 5 3-5 3z"/></svg>
+      <div class="site-footer__main">
+        <a class="site-brand" href="index.html" aria-label="AMUN Arquitectura, inicio"><span class="site-brand__name">AMUN</span><span class="site-brand__sub">ARQUITECTURA</span></a>
+        <nav class="site-footer__nav" aria-label="Navegación del pie de página">
+          <a class="site-footer__link" href="index.html">Inicio</a>
+          <a class="site-footer__link" href="servicios.html">Servicios</a>
+          <a class="site-footer__link active" href="nosotros.html" aria-current="page">Quiénes somos</a>
+          <a class="site-footer__link" href="asesoria.html">Asesoría online</a>
+          <a class="site-footer__link" href="servicios.html#faq">Preguntas comunes</a>
+          <a class="site-footer__link" href="contacto.html">Contacto</a>
+        </nav>
+        <p class="site-footer__tagline">Soluciones cercanas<br>para tramitar proyectos</p>
       </div>
-      <p>Soluciones cercanas<br>para tramitar proyectos</p>
+      <p class="site-footer__credit"><svg class="site-footer__heart" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg> Hecho con amor desde Temuco por <a class="site-footer__credit-link" href="https://arqit.eead.cl/" target="_blank" rel="noopener noreferrer"><strong>ARQ<em>it</em>!</strong></a> Diseñado por humanos.</p>
     </div>
   </footer>
   <a class="back-to-top" href="#top" aria-label="Volver arriba"><span class="site-triangle site-triangle--up" aria-hidden="true"></span></a>
 
-  <script src="js/main.js?v=7"></script>
-  <script src="js/animations.js?v=7"></script>
-  <script src="js/interior-hero.js?v=7"></script>
-<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a5c99336fb437d74',t:'MTc5NTAzMjE3MA=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a5c99336fb437d74',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+  <script src="js/main.js?v=8"></script>
+  <script src="js/animations.js?v=10"></script>
+</body>
 </html>

@@ -1,20 +1,27 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="es">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="AMUN Arquitectura: normativa urbanística, permisos y regularizaciones con orientación clara y acompañamiento cercano.">
   <title>AMUN Arquitectura | Especialistas en trámites municipales</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon.ico" sizes="32x32">
+  <link rel="icon" href="/favicon-32x32.png" type="image/png" sizes="32x32">
+  <link rel="icon" href="/favicon-16x16.png" type="image/png" sizes="16x16">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@500;600;700;800;900&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Caveat:wght@500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/reset.css">
-  <link rel="stylesheet" href="css/variables.css">
-  <link rel="stylesheet" href="css/base.css">
-  <link rel="stylesheet" href="css/components.css">
-  <link rel="stylesheet" href="css/home.css?v=19">
+  <link rel="stylesheet" href="css/variables.css?v=3">
+  <link rel="stylesheet" href="css/base.css?v=2">
+  <link rel="stylesheet" href="css/components.css?v=2">
+  <link rel="stylesheet" href="css/home.css?v=27">
+  <link rel="stylesheet" href="css/clients-marquee.css?v=1">
   <script>document.documentElement.classList.add('home-js');setTimeout(function(){if(!window.__homeReady)document.documentElement.classList.remove('home-js')},3000)</script>
-  <link rel="stylesheet" href="css/site-chrome.css?v=2">
+  <link rel="stylesheet" href="css/site-chrome.css?v=6">
 </head>
 <body class="home-page home-js" id="top">
   <header class="site-header" id="navbar">
@@ -24,21 +31,22 @@
         <a class="site-nav-link active" href="index.html" aria-current="page">Inicio</a>
         <a class="site-nav-link" href="servicios.html">Servicios</a>
         <a class="site-nav-link" href="nosotros.html">Quiénes somos</a>
-        <a class="site-nav-link" href="asesoria.html">Asesoría online</a>
         <a class="site-nav-link" href="servicios.html#faq">Preguntas comunes</a>
+        <a class="site-nav-link" href="asesoria.html">Asesoría online</a>
         <a class="site-nav-link" href="contacto.html">Contacto</a>
       </nav>
-      <a class="site-cta" href="https://wa.me/56982827603" target="_blank" rel="noopener">Hablemos de tu proyecto<span class="site-arrow-circle site-arrow-circle--wa"><svg class="site-wa-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.84 9.84 0 0 0 12.04 2Zm.01 18.15h-.01a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.23 8.25-8.23 2.2 0 4.27.86 5.82 2.42a8.18 8.18 0 0 1 2.41 5.82c0 4.54-3.7 8.23-8.23 8.23Zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.12-.16.25-.64.81-.78.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.12-.14.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.14-1.18-.06-.1-.22-.16-.47-.28Z"/></svg></span></a>
-      <button class="site-header__hamburger" id="hamburger" type="button" aria-label="Abrir menú" aria-controls="mobileMenu" aria-expanded="false"><span></span><span></span><span></span></button>
+      <div class="site-header__actions">
+        <a class="site-cta" href="https://wa.me/56982827603" target="_blank" rel="noopener" aria-label="Hablemos de tu proyecto por WhatsApp"><svg class="site-wa-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.84 9.84 0 0 0 12.04 2Zm.01 18.15h-.01a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.23 8.25-8.23 2.2 0 4.27.86 5.82 2.42a8.18 8.18 0 0 1 2.41 5.82c0 4.54-3.7 8.23-8.23 8.23Zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.12-.16.25-.64.81-.78.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.12-.14.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.14-1.18-.06-.1-.22-.16-.47-.28Z"/></svg></a>
+        <button class="site-header__hamburger" id="hamburger" type="button" aria-label="Abrir menú" aria-controls="mobileMenu" aria-expanded="false"><span></span><span></span><span></span></button>
+      </div>
     </div>
     <nav class="site-mobile-menu" id="mobileMenu" aria-label="Navegación móvil">
       <a class="site-nav-link active" href="index.html" aria-current="page">Inicio</a>
-        <a class="site-nav-link" href="servicios.html">Servicios</a>
-        <a class="site-nav-link" href="nosotros.html">Quiénes somos</a>
-        <a class="site-nav-link" href="asesoria.html">Asesoría online</a>
-        <a class="site-nav-link" href="servicios.html#faq">Preguntas comunes</a>
-        <a class="site-nav-link" href="contacto.html">Contacto</a>
-      <a class="site-cta" href="https://wa.me/56982827603" target="_blank" rel="noopener">Hablemos de tu proyecto<span class="site-arrow-circle site-arrow-circle--wa"><svg class="site-wa-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.84 9.84 0 0 0 12.04 2Zm.01 18.15h-.01a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.23 8.25-8.23 2.2 0 4.27.86 5.82 2.42a8.18 8.18 0 0 1 2.41 5.82c0 4.54-3.7 8.23-8.23 8.23Zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.12-.16.25-.64.81-.78.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.12-.14.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.14-1.18-.06-.1-.22-.16-.47-.28Z"/></svg></span></a>
+      <a class="site-nav-link" href="servicios.html">Servicios</a>
+      <a class="site-nav-link" href="nosotros.html">Quiénes somos</a>
+      <a class="site-nav-link" href="servicios.html#faq">Preguntas comunes</a>
+      <a class="site-nav-link" href="asesoria.html">Asesoría online</a>
+      <a class="site-nav-link" href="contacto.html">Contacto</a>
     </nav>
   </header>
 
@@ -61,21 +69,53 @@
                   stroke-linejoin="round"
                   pathLength="1" />
           </mask>
+          <clipPath id="heroClipTreesTL">
+            <rect x="0" y="0" width="900" height="805" />
+          </clipPath>
+          <clipPath id="heroClipTreesTR">
+            <rect x="1780" y="0" width="780" height="440" />
+          </clipPath>
+          <clipPath id="heroClipTreesMR">
+            <polygon points="1960,440 2560,440 2560,1118 1960,1049" />
+          </clipPath>
+          <clipPath id="heroClipWallStatic">
+            <polygon points="0,825.5 2560,1119.2 2560,1440 0,1440" />
+          </clipPath>
         </defs>
+        <rect class="hero-layer hero-layer--blue-fill" x="-500" y="1160" width="3560" height="420" fill="#384D95" />
         <image class="hero-layer hero-layer--bg" href="assets/img/hero-01-bg.webp" x="0" y="0" width="2560" height="1440" preserveAspectRatio="none" />
         <image class="hero-layer hero-layer--city" href="assets/img/hero-02-ciudad.webp" x="0" y="0" width="2560" height="1440" preserveAspectRatio="none" />
-        <image class="hero-layer hero-layer--trees" href="assets/img/hero-03-arboles.webp" x="0" y="0" width="2560" height="1440" preserveAspectRatio="none" />
+        <g class="hero-layer hero-layer--trees">
+          <g class="hero-foliage hero-foliage--tl">
+            <g transform="translate(-8 -8)">
+              <image href="assets/img/hero-03-arboles.webp" x="0" y="0" width="2560" height="1440" preserveAspectRatio="none" clip-path="url(#heroClipTreesTL)" />
+            </g>
+          </g>
+          <g class="hero-foliage hero-foliage--tr">
+            <g transform="translate(8 -8)">
+              <image href="assets/img/hero-03-arboles.webp" x="0" y="0" width="2560" height="1440" preserveAspectRatio="none" clip-path="url(#heroClipTreesTR)" />
+            </g>
+          </g>
+          <g class="hero-foliage hero-foliage--mr">
+            <g transform="translate(8 4)">
+              <image href="assets/img/hero-03-arboles.webp" x="0" y="0" width="2560" height="1440" preserveAspectRatio="none" clip-path="url(#heroClipTreesMR)" />
+            </g>
+          </g>
+        </g>
+        <image class="hero-layer hero-layer--wall" href="assets/img/hero-03-arboles.webp" x="0" y="0" width="2560" height="1440" preserveAspectRatio="none" clip-path="url(#heroClipWallStatic)" />
         <image class="hero-layer hero-layer--portrait" href="assets/img/hero-04-susana.webp" x="0" y="0" width="2560" height="1440" preserveAspectRatio="none" />
         <image class="hero-layer hero-layer--crayon" href="assets/img/hero-05-crayon.webp" x="0" y="0" width="2560" height="1440" mask="url(#heroCrayonMask)" preserveAspectRatio="none" />
       </svg>
       <p class="home-hero__note script-note-rose">Susana Ibarra Villena<br><span>Arquitecta UM</span></p>
       <div class="home-container home-hero__content">
-        <p class="home-eyebrow home-hero__eyebrow reveal">Arquitectura · Permisos · Regularizaciones</p>
-        <h1 class="home-title home-hero__title reveal" id="hero-title">Especialistas<br>en trámites<br><span>municipales.</span></h1>
-        <p class="home-hero__lead reveal">Gestionamos permisos de edificación y regularizaciones en el sur de Chile, con claridad, asesoría técnica, cercanía y acompañamiento real.</p>
-        <div class="home-hero__actions reveal">
-          <a class="home-action home-action--rose" href="asesoria.html">Agendar un diagnóstico<span class="triangle" aria-hidden="true"></span></a>
-          <a class="home-action home-action--blue" href="servicios.html">Ver servicios<span class="triangle" aria-hidden="true"></span></a>
+        <div class="home-hero__box">
+          <p class="home-eyebrow home-hero__eyebrow reveal">Arquitectura · Permisos · Regularizaciones</p>
+          <h1 class="home-title home-hero__title reveal" id="hero-title">Especialistas<br>en trámites<br><span>municipales.</span></h1>
+          <p class="home-hero__lead reveal">Gestionamos permisos de edificación y regularizaciones en el sur de Chile, con claridad, asesoría técnica, cercanía y acompañamiento real.</p>
+          <div class="home-hero__actions reveal">
+            <a class="home-action home-action--rose" href="asesoria.html">Agendar un diagnóstico<span class="triangle" aria-hidden="true"></span></a>
+            <a class="home-action home-action--blue" href="servicios.html">Ver servicios<span class="triangle" aria-hidden="true"></span></a>
+          </div>
         </div>
       </div>
     </section>
@@ -84,66 +124,66 @@
       <div class="home-container home-situations__panel">
         <p class="home-eyebrow reveal">Tu proyecto, en buenas manos</p>
         <h2 class="home-title home-section-title reveal" id="situaciones-title">¿Cuál es tu problema?</h2>
-        <p class="home-section-lead reveal">Cuéntanos qué está pasando. Te ayudamos a entenderlo y encontrar el camino para resolverlo.</p>
+        <p class="home-section-lead reveal">Te ayudamos a entenderlo y encontrar el camino para resolverlo.</p>
         <div class="home-situations__grid">
           <article class="situation reveal">
             <svg class="situation__icon" viewBox="0 0 48 48" aria-hidden="true"><path d="M4 22 24 5l20 17M9 19v24h30V19M19 43V29h10v14"/></svg>
             <h3>Necesito regularizar mi vivienda</h3>
-            <p class="situation__problem">Quiero vender mi propiedad, pero tiene construcciones sin regularizar que dificultan su tasación y compraventa.</p>
-            <p class="situation__answer">Te ayudamos a regularizarla para facilitar su comercialización y aumentar las posibilidades de concretar la venta.</p>
+            <p class="situation__problem">Quiero vender mi propiedad, pero tiene <strong>construcciones sin regularizar</strong>.</p>
+            <p class="situation__answer">Te ayudamos a <strong>regularizarla</strong> para facilitar su comercialización y aumentar las posibilidades de concretar la venta.</p>
             <div class="situation__links">
               <a class="situation__link" href="servicios.html#regularizaciones">Ver servicio<span class="triangle" aria-hidden="true"></span></a>
-              <a class="situation__link situation__link--wa" href="https://wa.me/56982827603?text=Hola%2C%20me%20interesa%20una%20orientaci%C3%B3n%3A%20necesito%20regularizar%20mi%20vivienda." target="_blank" rel="noopener">WhatsApp</a>
+              <a class="situation__link situation__link--wa" href="https://wa.me/56982827603?text=Hola%2C%20me%20interesa%20una%20orientaci%C3%B3n%3A%20necesito%20regularizar%20mi%20vivienda." target="_blank" rel="noopener" aria-label="Consultar por WhatsApp sobre regularización de vivienda"><svg class="situation__wa-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.84 9.84 0 0 0 12.04 2Zm.01 18.15h-.01a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.23 8.25-8.23 2.2 0 4.27.86 5.82 2.42a8.18 8.18 0 0 1 2.41 5.82c0 4.54-3.7 8.23-8.23 8.23Zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.12-.16.25-.64.81-.78.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.12-.14.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.14-1.18-.06-.1-.22-.16-.47-.28Z"/></svg></a>
             </div>
           </article>
           <article class="situation reveal">
             <svg class="situation__icon" viewBox="0 0 48 48" aria-hidden="true"><path d="M6 18h36v25H6zM4 18l5-12h30l5 12M18 43V31h12v12"/></svg>
             <h3>Necesito obtener la patente de mi negocio</h3>
-            <p class="situation__problem">Quiero obtener mi patente comercial, pero me solicitan la recepción definitiva del local.</p>
-            <p class="situation__answer">Te ayudamos a gestionar los permisos y regularizar la construcción para avanzar con tu patente.</p>
+            <p class="situation__problem">Quiero obtener mi <strong>patente comercial</strong>, pero me solicitan la <strong>recepción definitiva</strong> del local.</p>
+            <p class="situation__answer">Te ayudamos a <strong>gestionar los permisos</strong> y regularizar la construcción para avanzar con tu patente.</p>
             <div class="situation__links">
               <a class="situation__link" href="servicios.html#regularizaciones">Ver servicio<span class="triangle" aria-hidden="true"></span></a>
-              <a class="situation__link situation__link--wa" href="https://wa.me/56982827603?text=Hola%2C%20me%20interesa%20una%20orientaci%C3%B3n%3A%20necesito%20obtener%20la%20patente%20de%20mi%20negocio." target="_blank" rel="noopener">WhatsApp</a>
+              <a class="situation__link situation__link--wa" href="https://wa.me/56982827603?text=Hola%2C%20me%20interesa%20una%20orientaci%C3%B3n%3A%20necesito%20obtener%20la%20patente%20de%20mi%20negocio." target="_blank" rel="noopener" aria-label="Consultar por WhatsApp sobre patente de negocio"><svg class="situation__wa-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.84 9.84 0 0 0 12.04 2Zm.01 18.15h-.01a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.23 8.25-8.23 2.2 0 4.27.86 5.82 2.42a8.18 8.18 0 0 1 2.41 5.82c0 4.54-3.7 8.23-8.23 8.23Zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.12-.16.25-.64.81-.78.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.12-.14.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.14-1.18-.06-.1-.22-.16-.47-.28Z"/></svg></a>
             </div>
           </article>
           <article class="situation reveal">
             <svg class="situation__icon" viewBox="0 0 48 48" aria-hidden="true"><path d="M11 4h19l8 8v32H11zM30 4v9h8M17 20h15M17 27h15M17 34h11"/></svg>
-            <h3>Quiero construir, ampliar o modificar mi vivienda o local comercial</h3>
-            <p class="situation__problem">Tengo un proyecto en mente, pero no sé qué puedo hacer, qué requisitos debo cumplir o qué permisos necesito.</p>
-            <p class="situation__answer">Te orientamos para que puedas avanzar de forma segura y correcta.</p>
+            <h3>Quiero construir o modificar mi vivienda o local comercial</h3>
+            <p class="situation__problem">Tengo un proyecto en mente, pero no sé qué puedo hacer, qué <strong>requisitos</strong> debo cumplir.</p>
+            <p class="situation__answer">Te orientamos para que puedas avanzar de forma <strong>segura y correcta</strong>.</p>
             <div class="situation__links">
               <a class="situation__link" href="servicios.html#permisos">Ver servicio<span class="triangle" aria-hidden="true"></span></a>
-              <a class="situation__link situation__link--wa" href="https://wa.me/56982827603?text=Hola%2C%20me%20interesa%20una%20orientaci%C3%B3n%3A%20quiero%20construir%2C%20ampliar%20o%20modificar%20mi%20vivienda%20o%20local%20comercial." target="_blank" rel="noopener">WhatsApp</a>
+              <a class="situation__link situation__link--wa" href="https://wa.me/56982827603?text=Hola%2C%20me%20interesa%20una%20orientaci%C3%B3n%3A%20quiero%20construir%2C%20ampliar%20o%20modificar%20mi%20vivienda%20o%20local%20comercial." target="_blank" rel="noopener" aria-label="Consultar por WhatsApp sobre construcción o modificación"><svg class="situation__wa-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.84 9.84 0 0 0 12.04 2Zm.01 18.15h-.01a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.23 8.25-8.23 2.2 0 4.27.86 5.82 2.42a8.18 8.18 0 0 1 2.41 5.82c0 4.54-3.7 8.23-8.23 8.23Zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.12-.16.25-.64.81-.78.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.12-.14.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.14-1.18-.06-.1-.22-.16-.47-.28Z"/></svg></a>
             </div>
           </article>
           <article class="situation reveal">
             <svg class="situation__icon" viewBox="0 0 48 48" aria-hidden="true"><path d="M5 8h38v32H5zM24 8v32M5 24h19"/></svg>
             <h3>Quiero subdividir, lotear o fusionar mi terreno</h3>
-            <p class="situation__problem">Quiero dividir un terreno, vender lotes, repartir una herencia o unir propiedades.</p>
-            <p class="situation__answer">Evaluamos las condiciones normativas de tu terreno y las alternativas para llevarlo a cabo.</p>
+            <p class="situation__problem">Quiero <strong>dividir un terreno</strong>, vender lotes, repartir una herencia o unir propiedades.</p>
+            <p class="situation__answer">Evaluamos las <strong>condiciones normativas</strong> de tu terreno y las alternativas para llevarlo a cabo.</p>
             <div class="situation__links">
               <a class="situation__link" href="servicios.html#subdivisiones">Ver servicio<span class="triangle" aria-hidden="true"></span></a>
-              <a class="situation__link situation__link--wa" href="https://wa.me/56982827603?text=Hola%2C%20me%20interesa%20una%20orientaci%C3%B3n%3A%20quiero%20subdividir%2C%20lotear%20o%20fusionar%20mi%20terreno." target="_blank" rel="noopener">WhatsApp</a>
+              <a class="situation__link situation__link--wa" href="https://wa.me/56982827603?text=Hola%2C%20me%20interesa%20una%20orientaci%C3%B3n%3A%20quiero%20subdividir%2C%20lotear%20o%20fusionar%20mi%20terreno." target="_blank" rel="noopener" aria-label="Consultar por WhatsApp sobre subdivisión, loteo o fusión de terreno"><svg class="situation__wa-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.84 9.84 0 0 0 12.04 2Zm.01 18.15h-.01a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.23 8.25-8.23 2.2 0 4.27.86 5.82 2.42a8.18 8.18 0 0 1 2.41 5.82c0 4.54-3.7 8.23-8.23 8.23Zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.12-.16.25-.64.81-.78.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.12-.14.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.14-1.18-.06-.1-.22-.16-.47-.28Z"/></svg></a>
             </div>
           </article>
           <article class="situation reveal">
             <svg class="situation__icon" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 5 44 41H4zM24 18v11M24 34v1"/></svg>
             <h3>Me multaron o denunciaron ante la DOM</h3>
-            <p class="situation__problem">Construí sin permiso o no cuento con recepción definitiva y tengo problemas con la municipalidad y/o el juzgado de policía local.</p>
-            <p class="situation__answer">Te asesoramos para evaluar tu situación y buscar una solución normativa.</p>
+            <p class="situation__problem"><strong>Construí sin permiso</strong> o no cuento con <strong>recepción definitiva</strong> y tengo problemas con la municipalidad y/o el juzgado de policía local.</p>
+            <p class="situation__answer">Te asesoramos para evaluar tu situación y buscar una <strong>solución normativa</strong>.</p>
             <div class="situation__links">
               <a class="situation__link" href="servicios.html#regularizaciones">Ver servicio<span class="triangle" aria-hidden="true"></span></a>
-              <a class="situation__link situation__link--wa" href="https://wa.me/56982827603?text=Hola%2C%20me%20interesa%20una%20orientaci%C3%B3n%3A%20me%20multaron%20o%20denunciaron%20ante%20la%20dom." target="_blank" rel="noopener">WhatsApp</a>
+              <a class="situation__link situation__link--wa" href="https://wa.me/56982827603?text=Hola%2C%20me%20interesa%20una%20orientaci%C3%B3n%3A%20me%20multaron%20o%20denunciaron%20ante%20la%20dom." target="_blank" rel="noopener" aria-label="Consultar por WhatsApp sobre multa o denuncia ante la DOM"><svg class="situation__wa-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.84 9.84 0 0 0 12.04 2Zm.01 18.15h-.01a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.23 8.25-8.23 2.2 0 4.27.86 5.82 2.42a8.18 8.18 0 0 1 2.41 5.82c0 4.54-3.7 8.23-8.23 8.23Zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.12-.16.25-.64.81-.78.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.12-.14.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.14-1.18-.06-.1-.22-.16-.47-.28Z"/></svg></a>
             </div>
           </article>
           <article class="situation reveal">
             <svg class="situation__icon" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="13" r="9"/><path d="M8 43v-5c0-8 6-14 14-14h4c8 0 14 6 14 14v5z"/></svg>
             <h3>Soy profesional y necesito apoyo técnico</h3>
-            <p class="situation__problem">Necesito tramitar un proyecto, resolver observaciones de la DOM o preparar documentación técnica.</p>
-            <p class="situation__answer">Te apoyamos en la revisión normativa y gestión municipal para que puedas avanzar con tu proyecto.</p>
+            <p class="situation__problem">Necesito <strong>tramitar un proyecto</strong>, resolver observaciones de la DOM o preparar documentación técnica.</p>
+            <p class="situation__answer">Te apoyamos en la <strong>revisión normativa</strong> y <strong>gestión municipal</strong> para que puedas avanzar con tu proyecto.</p>
             <div class="situation__links">
               <a class="situation__link" href="servicios.html#apoyo-profesionales">Ver servicio<span class="triangle" aria-hidden="true"></span></a>
-              <a class="situation__link situation__link--wa" href="https://wa.me/56982827603?text=Hola%2C%20me%20interesa%20una%20orientaci%C3%B3n%3A%20soy%20profesional%20y%20necesito%20apoyo%20t%C3%A9cnico." target="_blank" rel="noopener">WhatsApp</a>
+              <a class="situation__link situation__link--wa" href="https://wa.me/56982827603?text=Hola%2C%20me%20interesa%20una%20orientaci%C3%B3n%3A%20soy%20profesional%20y%20necesito%20apoyo%20t%C3%A9cnico." target="_blank" rel="noopener" aria-label="Consultar por WhatsApp sobre apoyo técnico a profesionales"><svg class="situation__wa-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.84 9.84 0 0 0 12.04 2Zm.01 18.15h-.01a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.23 8.25-8.23 2.2 0 4.27.86 5.82 2.42a8.18 8.18 0 0 1 2.41 5.82c0 4.54-3.7 8.23-8.23 8.23Zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.12-.16.25-.64.81-.78.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.12-.14.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.14-1.18-.06-.1-.22-.16-.47-.28Z"/></svg></a>
             </div>
           </article>
         </div>
@@ -157,11 +197,63 @@
       </div>
     </section>
 
+    <section class="clients-marquee" id="clientes" aria-labelledby="clients-marquee-title">
+      <div class="home-container clients-marquee__inner">
+        <div class="clients-marquee__header">
+          <h2 class="clients-marquee__title" id="clients-marquee-title">ALGUNOS DE NUESTROS CLIENTES</h2>
+        </div>
+
+        <div class="clients-marquee__viewport" role="region" aria-roledescription="carrusel" aria-label="Logotipos de clientes de AMUN Arquitectura">
+          <div class="clients-marquee__track">
+            <div class="clients-marquee__half clients-marquee__half--primary">
+              <ul class="clients-marquee__group">
+                <li class="clients-marquee__item clients-marquee__item--lacumbre">
+                  <img class="clients-marquee__logo" src="assets/Assets_Corregidos/Logos-Clientes/Logo%20LaCumbre.jpeg" alt="Constructora La Cumbre" width="1600" height="1599" loading="eager" decoding="async">
+                </li>
+                <li class="clients-marquee__item clients-marquee__item--mrsushi clients-marquee__item--desaturate">
+                  <img class="clients-marquee__logo" src="assets/Assets_Corregidos/Logos-Clientes/Logo%20Mr%20Sushi.jpeg" alt="Mr. Sushi" width="800" height="801" loading="eager" decoding="async">
+                </li>
+                <li class="clients-marquee__item clients-marquee__item--rym">
+                  <img class="clients-marquee__logo" src="assets/Assets_Corregidos/Logos-Clientes/Logo%20RyM.jpeg" alt="Constructora RYM" width="1600" height="1599" loading="eager" decoding="async">
+                </li>
+                <li class="clients-marquee__item clients-marquee__item--revesteel clients-marquee__item--desaturate">
+                  <img class="clients-marquee__logo" src="assets/Assets_Corregidos/Logos-Clientes/Logo%20Revesteel.jpeg" alt="Revessteel" width="1600" height="1600" loading="eager" decoding="async">
+                </li>
+                <li class="clients-marquee__item clients-marquee__item--selecta clients-marquee__item--desaturate">
+                  <img class="clients-marquee__logo" src="assets/Assets_Corregidos/Logos-Clientes/Logo%20Selecta.jpeg" alt="Panadería La Selecta Traiguén" width="500" height="500" loading="eager" decoding="async">
+                </li>
+              </ul>
+            </div>
+
+            <div class="clients-marquee__half clients-marquee__half--clone" aria-hidden="true">
+              <ul class="clients-marquee__group">
+                <li class="clients-marquee__item clients-marquee__item--lacumbre">
+                  <img class="clients-marquee__logo" src="assets/Assets_Corregidos/Logos-Clientes/Logo%20LaCumbre.jpeg" alt="" width="1600" height="1599" loading="eager" decoding="async">
+                </li>
+                <li class="clients-marquee__item clients-marquee__item--mrsushi clients-marquee__item--desaturate">
+                  <img class="clients-marquee__logo" src="assets/Assets_Corregidos/Logos-Clientes/Logo%20Mr%20Sushi.jpeg" alt="" width="800" height="801" loading="eager" decoding="async">
+                </li>
+                <li class="clients-marquee__item clients-marquee__item--rym">
+                  <img class="clients-marquee__logo" src="assets/Assets_Corregidos/Logos-Clientes/Logo%20RyM.jpeg" alt="" width="1600" height="1599" loading="eager" decoding="async">
+                </li>
+                <li class="clients-marquee__item clients-marquee__item--revesteel clients-marquee__item--desaturate">
+                  <img class="clients-marquee__logo" src="assets/Assets_Corregidos/Logos-Clientes/Logo%20Revesteel.jpeg" alt="" width="1600" height="1600" loading="eager" decoding="async">
+                </li>
+                <li class="clients-marquee__item clients-marquee__item--selecta clients-marquee__item--desaturate">
+                  <img class="clients-marquee__logo" src="assets/Assets_Corregidos/Logos-Clientes/Logo%20Selecta.jpeg" alt="" width="500" height="500" loading="eager" decoding="async">
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <section class="home-diagnosis dotted" aria-labelledby="diagnostico-title">
       <div class="home-diagnosis__sky" aria-hidden="true"></div>
       <div class="home-container home-diagnosis__layout">
         <div class="home-diagnosis__art art-reveal">
-          <svg class="home-diagnosis__stage" viewBox="0 0 1672 941" preserveAspectRatio="xMidYMax meet" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <svg class="home-diagnosis__stage" viewBox="0 0 1672 941" preserveAspectRatio="xMinYMax meet" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
             <defs>
               <filter id="crayonRoughDiagnosis" x="-5%" y="-5%" width="110%" height="110%">
                 <feTurbulence type="turbulence" baseFrequency="0.015 0.04" numOctaves="4" seed="4" result="noise"/>
@@ -184,10 +276,9 @@
           <p class="home-diagnosis__note script-note-rose">Arquitectura<br>sin complicaciones</p>
         </div>
         <div class="home-diagnosis__copy">
-          <p class="home-diagnosis__kicker reveal"><strong>¿No sabes por dónde empezar?</strong> Cuéntanos tu situación y te ayudamos a identificar qué necesitas.</p>
           <p class="home-eyebrow reveal">Asesoría online personalizada</p>
           <h2 class="home-title home-section-title reveal" id="diagnostico-title">Analicemos</h2>
-          <p class="home-body reveal">Una revisión clara de tu situación actual, los requisitos que aplican y los próximos pasos, con la tranquilidad de saber que vas por buen camino.</p>
+          <p class="home-body reveal">Una revisión clara de tu <strong>situación actual</strong>, los <strong>requisitos que aplican</strong> y los <strong>próximos pasos</strong>, con la tranquilidad de saber que vas por buen camino.</p>
         </div>
         <aside class="home-price reveal" aria-label="Valor del diagnóstico">
           <span class="home-price__tag">Valor desde</span>
@@ -223,25 +314,24 @@
 
   <footer class="site-footer" aria-label="Pie de página">
     <div class="site-footer__inner">
-      <a class="site-brand" href="index.html" aria-label="AMUN Arquitectura, inicio"><span class="site-brand__name">AMUN</span><span class="site-brand__sub">ARQUITECTURA</span></a>
-      <nav class="site-footer__nav" aria-label="Navegación del pie de página">
-        <a class="site-footer__link active" href="index.html" aria-current="page">Inicio</a>
-        <a class="site-footer__link" href="servicios.html">Servicios</a>
-        <a class="site-footer__link" href="nosotros.html">Quiénes somos</a>
-        <a class="site-footer__link" href="asesoria.html">Asesoría online</a>
-        <a class="site-footer__link" href="servicios.html#faq">Preguntas comunes</a>
-        <a class="site-footer__link" href="contacto.html">Contacto</a>
-      </nav>
-      <div class="site-footer__social" aria-label="Instagram, LinkedIn y YouTube">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="18" cy="6" r="1" class="social-dot"/></svg>
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v11M4 4v1M10 20v-11h4v2c.7-1.3 2-2 3.5-2 2.7 0 3.5 1.8 3.5 4.4V20M10 13v-4"/></svg>
-        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="m10 9 5 3-5 3z"/></svg>
+      <div class="site-footer__main">
+        <a class="site-brand" href="index.html" aria-label="AMUN Arquitectura, inicio"><span class="site-brand__name">AMUN</span><span class="site-brand__sub">ARQUITECTURA</span></a>
+        <nav class="site-footer__nav" aria-label="Navegación del pie de página">
+          <a class="site-footer__link active" href="index.html" aria-current="page">Inicio</a>
+          <a class="site-footer__link" href="servicios.html">Servicios</a>
+          <a class="site-footer__link" href="nosotros.html">Quiénes somos</a>
+          <a class="site-footer__link" href="asesoria.html">Asesoría online</a>
+          <a class="site-footer__link" href="servicios.html#faq">Preguntas comunes</a>
+          <a class="site-footer__link" href="contacto.html">Contacto</a>
+        </nav>
+        <p class="site-footer__tagline">Soluciones cercanas<br>para tramitar proyectos</p>
       </div>
-      <p>Soluciones cercanas<br>para tramitar proyectos</p>
+      <p class="site-footer__credit"><svg class="site-footer__heart" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg> Hecho con amor desde Temuco por <a class="site-footer__credit-link" href="https://arqit.eead.cl/" target="_blank" rel="noopener noreferrer"><strong>ARQ<em>it</em>!</strong></a> Diseñado por humanos.</p>
     </div>
   </footer>
   <a class="back-to-top" href="#top" aria-label="Volver arriba"><span class="site-triangle site-triangle--up" aria-hidden="true"></span></a>
-  <script src="js/main.js"></script>
-  <script src="js/home.js?v=16"></script>
-<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a5c993320b76b9b5',t:'MTc5NTAzMjE2OQ=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a5c993320b76b9b5',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+  <script src="js/main.js?v=8"></script>
+  <script src="js/home.js?v=19"></script>
+  <script src="js/clients-marquee.js?v=1"></script>
+</body>
 </html>
