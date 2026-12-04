@@ -1,0 +1,328 @@
+/* ==========================================================================
+   AMÜN ARQUITECTURA — Estados de formularios y contenedor hCaptcha
+   Conectado exclusivamente a los Design Tokens de css/variables.css.
+   ========================================================================== */
+
+/* Honeypot antispam oculto */
+.amun-honeypot {
+  display: none !important;
+}
+
+/* ── Bloque hCaptcha integrado con el lenguaje visual de AMÜN ── */
+.amun-captcha-group {
+  margin: 0 0 18px;
+  padding: 0;
+  border-radius: var(--radius-sm, 6px);
+}
+
+.amun-captcha-group:focus {
+  outline: none;
+}
+
+.amun-captcha-group:focus-visible {
+  outline: var(--focus-ring-rose);
+  outline-offset: var(--focus-offset, 3px);
+}
+
+.amun-captcha-box {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  min-height: 78px;
+  max-width: 100%;
+}
+
+.amun-captcha-group[data-captcha-state="loading"] .amun-captcha-box {
+  position: relative;
+}
+
+.amun-captcha-group[data-captcha-state="loading"] .amun-captcha-box:empty::before {
+  content: "Cargando verificación de seguridad...";
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 10px 14px;
+  border: 1px solid var(--amun-border, #DDE2EA);
+  border-radius: var(--radius-sm, 6px);
+  background: var(--amun-sky-1, #F4FAFF);
+  color: var(--amun-muted, #5C606A);
+  font-family: var(--font-body);
+  font-size: 13.5px;
+  line-height: 1.35;
+}
+
+.amun-captcha-status {
+  margin-top: 8px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  color: var(--amun-rose-dark, #CC2F75);
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+.amun-captcha-status:empty {
+  display: none;
+  margin-top: 0;
+}
+
+.amun-captcha-retry {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 11px;
+  border: 1px solid var(--amun-blue, #384D95);
+  border-radius: var(--radius-sm, 6px);
+  background: var(--amun-white, #FFFFFF);
+  color: var(--amun-blue, #384D95);
+  font-family: var(--font-body);
+  font-size: 12.5px;
+  font-weight: 600;
+  line-height: 1.2;
+  cursor: pointer;
+  transition:
+    background-color var(--dur-fast, 180ms) var(--ease-interactive, ease),
+    color var(--dur-fast, 180ms) var(--ease-interactive, ease);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .amun-captcha-retry:hover {
+    background: var(--amun-blue, #384D95);
+    color: var(--amun-white, #FFFFFF);
+  }
+}
+
+.amun-captcha-retry:focus-visible {
+  outline: var(--focus-ring-rose);
+  outline-offset: 2px;
+}
+
+/* ── Validación accesible por campo ── */
+.amun-field-error {
+  margin: 6px 0 0;
+  color: var(--amun-rose-dark, #CC2F75);
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.38;
+}
+
+.amun-field-error--check {
+  margin: -10px 0 16px;
+}
+
+.f-input.amun-is-invalid,
+.f-select.amun-is-invalid,
+.f-textarea.amun-is-invalid {
+  border-color: var(--amun-rose, #E63E88);
+  box-shadow: var(--focus-halo-rose);
+}
+
+.amun-group-invalid .etapa {
+  border-color: rgba(230, 62, 136, 0.55);
+}
+
+.f-check.amun-group-invalid input {
+  outline: 2px solid var(--amun-rose, #E63E88);
+  outline-offset: 2px;
+}
+
+/* ── Estado Loading en botón de envío (sin alterar geometría) ── */
+.form-card .btn-primary.is-loading,
+.form-card .btn-primary:disabled {
+  cursor: wait;
+  opacity: 0.92;
+  background: var(--amun-rose-dark, #CC2F75);
+  transform: none;
+  box-shadow: var(--shadow-btn-rose);
+}
+
+.amun-btn-spinner {
+  display: inline-block;
+  width: 16px;
+  height: 16px;
+  border: 2px solid rgba(255, 255, 255, 0.35);
+  border-top-color: var(--amun-white, #FFFFFF);
+  border-radius: 50%;
+  flex-shrink: 0;
+  animation: amunSpin 0.75s linear infinite;
+}
+
+@keyframes amunSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ── Contenedor de estado dinámico (Success / Error / Incertidumbre) ── */
+.amun-feedback-slot {
+  margin-top: 16px;
+}
+
+.amun-feedback-slot:empty {
+  display: none;
+  margin-top: 0;
+}
+
+.amun-form-feedback {
+  padding: 16px 18px;
+  border-radius: var(--radius-md, 10px);
+  font-family: var(--font-body);
+  color: var(--amun-ink, #111111);
+  box-shadow: var(--shadow-1);
+}
+
+.amun-form-feedback:focus {
+  outline: none;
+}
+
+.amun-form-feedback:focus-visible {
+  outline: var(--focus-ring-blue);
+  outline-offset: 2px;
+}
+
+.amun-form-feedback--success {
+  background: var(--amun-sky-2, #EAF5FF);
+  border: 1px solid var(--amun-border-water, #D7E7F8);
+  border-left: 4px solid var(--amun-blue, #384D95);
+}
+
+.amun-form-feedback--error,
+.amun-form-feedback--uncertain {
+  background: var(--amun-rose-wash, #FDF1F7);
+  border: 1px solid rgba(230, 62, 136, 0.24);
+  border-left: 4px solid var(--amun-rose, #E63E88);
+}
+
+.amun-form-feedback__head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 6px;
+}
+
+.amun-form-feedback__icon {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+}
+
+.amun-form-feedback--success .amun-form-feedback__icon {
+  color: var(--amun-blue, #384D95);
+}
+
+.amun-form-feedback--error .amun-form-feedback__icon,
+.amun-form-feedback--uncertain .amun-form-feedback__icon {
+  color: var(--amun-rose-dark, #CC2F75);
+}
+
+.amun-form-feedback__title {
+  font-family: var(--font-heading);
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  color: var(--amun-ink, #111111);
+}
+
+.amun-form-feedback__body {
+  margin: 0;
+  font-size: 14.5px;
+  line-height: 1.5;
+  color: var(--amun-body-strong, rgba(17, 17, 17, 0.86));
+}
+
+.amun-form-feedback__hint {
+  margin: 8px 0 0;
+  font-size: 13.5px;
+  line-height: 1.45;
+  color: var(--amun-muted, #5C606A);
+}
+
+.amun-form-feedback__actions {
+  margin-top: 12px;
+}
+
+.amun-form-feedback__wa {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 8px 14px;
+  border: 1.5px solid var(--amun-blue, #384D95);
+  border-radius: var(--radius-sm, 6px);
+  background: var(--amun-white, #FFFFFF);
+  color: var(--amun-blue, #384D95);
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.2;
+  text-decoration: none;
+  transition:
+    background-color var(--dur-hover, 220ms) var(--ease-interactive, ease),
+    color var(--dur-hover, 220ms) var(--ease-interactive, ease),
+    transform var(--dur-hover, 220ms) var(--ease-interactive, ease);
+}
+
+.amun-form-feedback__wa svg {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .amun-form-feedback__wa:hover {
+    background: var(--amun-blue, #384D95);
+    color: var(--amun-white, #FFFFFF);
+    transform: translateY(-1px);
+  }
+}
+
+.amun-form-feedback__wa:focus-visible {
+  outline: var(--focus-ring-rose);
+  outline-offset: var(--focus-offset, 3px);
+}
+
+/* ── Responsive móvil y pantallas estrechas ── */
+@media (max-width: 600px) {
+  .amun-captcha-group {
+    margin-bottom: 16px;
+  }
+
+  .amun-form-feedback {
+    padding: 14px 15px;
+  }
+
+  .amun-form-feedback__title {
+    font-size: 17px;
+  }
+
+  .amun-form-feedback__body {
+    font-size: 14px;
+  }
+
+  .amun-form-feedback__wa {
+    width: 100%;
+    justify-content: center;
+    min-height: 44px;
+  }
+}
+
+/* ── Movimiento reducido ── */
+@media (prefers-reduced-motion: reduce) {
+  .amun-btn-spinner {
+    animation: none;
+    border-color: rgba(255, 255, 255, 0.75);
+  }
+
+  .amun-form-feedback__wa,
+  .amun-captcha-retry {
+    transition: none;
+  }
+
+  .amun-form-feedback__wa:hover {
+    transform: none;
+  }
+}
