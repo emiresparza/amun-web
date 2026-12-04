@@ -5,7 +5,6 @@
 
 document.addEventListener('DOMContentLoaded', () => {
   initMobileMenu();
-  initFormInteractions();
   initBackToTop();
 });
 
@@ -69,26 +68,4 @@ function initBackToTop() {
     window.scrollTo({ top: 0, behavior: prefersReduced ? 'auto' : 'smooth' });
   });
   update();
-}
-
-/**
- * Manejo de formulario de contacto
- */
-function initFormInteractions() {
-  const form = document.getElementById('contactForm');
-  const successBox = document.getElementById('formSuccess');
-  if (!form) return;
-
-  form.addEventListener('submit', (e) => {
-    e.preventDefault();
-    if (!form.checkValidity()) {
-      form.reportValidity();
-      return;
-    }
-
-    if (successBox) {
-      successBox.style.display = 'block';
-      successBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-    }
-  });
 }

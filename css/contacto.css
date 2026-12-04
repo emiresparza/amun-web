@@ -440,18 +440,6 @@ html:not(.js-ready) .contact-page .crayon-mask-path {
   height: 11px;
 }
 
-.contact-layout #formSuccess {
-  display: none;
-  margin-top: 16px;
-  padding: 14px 16px;
-  background: var(--bg-water);
-  border-left: 4px solid var(--midnight);
-  border-radius: 4px;
-  font-size: 14px;
-  line-height: 1.45;
-  color: #222;
-}
-
 /* Tarjetas laterales compactas */
 .contact-layout .contact-aside {
   display: flex;
