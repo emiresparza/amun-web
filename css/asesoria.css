@@ -81,61 +81,14 @@
   z-index: 1;
 }
 
-/* D04: 6 tarjetas paso a paso + microinteracción hover accesible */
-.pasos6 { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:18px; margin-top:30px; list-style:none; }
-.pasos6 li {
-  padding:22px;
-  border-radius:var(--radius-lg, 12px);
-  background:var(--amun-rose-soft, #FDEFF6);
-  transition: transform var(--dur-hover, 220ms) var(--ease-interactive, ease),
-              box-shadow var(--dur-hover, 220ms) var(--ease-interactive, ease),
-              background-color var(--dur-hover, 220ms) var(--ease-interactive, ease);
-}
-.pasos6 span {
-  display:inline-grid;
-  place-items:center;
-  width:40px;
-  height:40px;
-  border-radius:50%;
-  background:var(--amun-rose, #E63E88);
-  color:#fff;
-  font:700 16px/1 'League Spartan',Arial,sans-serif;
-  transition: transform var(--dur-hover, 220ms) var(--ease-interactive, ease),
-              box-shadow var(--dur-hover, 220ms) var(--ease-interactive, ease);
-}
-.pasos6 h3 { margin:12px 0 6px; font:700 20px/1.1 'League Spartan',Arial,sans-serif; }
-.pasos6 p { color:var(--amun-body, rgba(17,17,17,.78)); font-size:15px; line-height:1.45; }
-@media (hover: hover) and (pointer: fine) {
-  .pasos6 li:hover,
-  .js-ready .asesoria-page [data-reveal="stagger"].is-revealed .pasos6 li:hover {
-    transform: translateY(var(--hover-lift-card, -3px));
-    background-color: var(--amun-rose-soft-hover, #FCE2F0);
-    box-shadow: var(--shadow-2);
-    transition-duration: var(--dur-hover, 220ms);
-    transition-delay: 0ms;
-  }
-  .pasos6 li:hover span {
-    transform: scale(1.05);
-    box-shadow: var(--shadow-btn-rose);
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .pasos6 li,
-  .pasos6 span {
-    transition: none !important;
-  }
-  .pasos6 li:hover,
-  .pasos6 li:hover span {
-    transform: none !important;
-  }
-}
 .mail { color:var(--amun-rose, #E63E88); font-weight:600; text-decoration:underline; text-underline-offset:3px; border-radius:var(--radius-xs, 4px); transition:color var(--dur-fast, 180ms) var(--ease-interactive, ease); }
 @media (hover: hover) and (pointer: fine) {
   .mail:hover { color:var(--amun-blue, #384D95); }
 }
 .mail:focus-visible { outline:var(--focus-ring-rose); outline-offset:var(--focus-offset); }
-.docs { margin-top:16px; padding-left:20px; list-style:disc; }
-.docs li { margin-bottom:8px; color:var(--amun-body, rgba(17,17,17,.78)); font:400 16px/1.45 'DM Sans',Arial,sans-serif; }
+.docs { margin-top:22px; padding:0; list-style:none; counter-reset:doc; }
+.docs li { position:relative; counter-increment:doc; min-height:34px; margin-bottom:14px; padding-left:50px; color:var(--amun-body, rgba(17,17,17,.78)); font:400 16px/1.45 'DM Sans',Arial,sans-serif; }
+.docs li::before { content:counter(doc, decimal-leading-zero); position:absolute; top:-5px; left:0; display:grid; place-items:center; width:34px; height:34px; border-radius:50%; background:var(--amun-rose, #E63E88); color:#fff; font:700 14px/1 'League Spartan',Arial,sans-serif; }
 .docs em { color:var(--amun-muted, #5C606A); }
 .documentos__aside { display:flex; flex-direction:column; gap:18px; }
 .empresa { padding:18px 24px; border:1px solid var(--amun-border-subtle, rgba(56,77,149,.12)); border-radius:var(--radius-lg, 12px); background:#fff; box-shadow:var(--shadow-1); }
@@ -268,15 +221,10 @@
   .asesoria-page .incluye::after { background:linear-gradient(180deg, rgba(255,255,255,.58) 0%, rgba(255,255,255,.68) 100%); }
   .incluye__inner, .documentos__inner { grid-template-columns:1fr; gap:30px; }
   .tarifas { grid-template-columns:1fr; }
-  .pasos6 { grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; }
   .asesoria-page .asesoria-form { padding:24px 22px; }
 }
 @media (max-width:600px) {
   .asesoria-page .incluye { padding:96px 0 46px; }
-  .pasos6 { grid-template-columns:1fr; gap:12px; }
-  .pasos6 li { display:grid; grid-template-columns:40px 1fr; column-gap:14px; padding:16px; }
-  .pasos6 span { grid-row:1 / span 2; }
-  .pasos6 h3 { margin-top:4px; }
   .tarifa-unica { padding:16px 18px; }
   .tarifa-unica__precio { font-size:30px; }
   .asesoria-page .agendar { padding-bottom:32px; }

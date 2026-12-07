@@ -96,6 +96,10 @@
 .detras__role { margin:8px 0 16px; color:var(--f-rose); font:600 16px/1.3 'DM Sans',Arial,sans-serif; }
 .detras__copy p:not(.detras__role):not(.detras__tagline) { color:var(--f-body); font-size:16.5px; line-height:1.55; }
 .detras__copy p + p { margin-top:12px; }
+.about-page .detras__copy p.detras__quote { margin-top:20px; color:var(--f-blue); font-size:17.5px; font-style:italic; }
+.about-page .detras__copy p.detras__quote strong { color:var(--f-blue); }
+.quienes__chips { display:flex; flex-direction:column; align-items:flex-start; gap:9px; margin-top:22px; padding:0; list-style:none; }
+.quienes__chips li { padding:7px 14px; border-radius:999px; background:var(--f-rose); color:#fff; font:600 13px/1.25 'DM Sans',Arial,sans-serif; }
 .detras__tagline { margin-top:18px !important; padding-left:14px; border-left:3px solid var(--f-rose); font:700 20px/1.25 'League Spartan',Arial,sans-serif; color:var(--f-blue); }
 .porque__inner { display:grid; grid-template-columns:1.3fr 1fr; gap:56px; align-items:center; }
 .porque__quote { margin:0; font:700 clamp(28px,2.8vw,40px)/1.12 'League Spartan',Arial,sans-serif; letter-spacing:-.02em; color:#fff; }
@@ -113,6 +117,15 @@
 .linea__num { margin-top:12px; color:var(--f-rose); font:700 15px/1 'League Spartan',Arial,sans-serif; }
 .linea__step h3 { margin:6px 0 8px; font:700 19px/1.1 'League Spartan',Arial,sans-serif; }
 .linea__step p { color:var(--f-body); font-size:14.5px; line-height:1.45; }
+/* Variante de 6 pasos (asesoría): el relleno azul pasa al último círculo */
+@media (min-width:1000px) {
+  .linea--6 { grid-template-columns:repeat(6,minmax(0,1fr)); gap:16px; }
+  .linea--6::before { left:8%; right:8%; }
+}
+.linea--6 .linea__step:nth-child(5) .linea__node { background:#fff; }
+.linea--6 .linea__step:nth-child(5) .linea__node svg { stroke:var(--f-blue); }
+.linea--6 .linea__step:nth-child(6) .linea__node { background:var(--f-blue); }
+.linea--6 .linea__step:nth-child(6) .linea__node svg { stroke:#fff; }
 .como__cta { margin-top:36px; text-align:center; }
 .mueve__grid { display:grid; grid-template-columns:repeat(4,1fr); gap:18px; margin-top:32px; }
 .principio { padding:22px; border-radius:12px; background:#fff; }

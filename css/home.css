@@ -243,7 +243,7 @@
 .home-page .home-hero__eyebrow { margin-bottom:16px; }
 .home-page .home-hero__title { max-width:100%; font-size:72px; line-height:.95; color:var(--home-blue); }
 .home-page .home-hero__title span { color:var(--home-rose); border-bottom:2px solid currentColor; }
-.home-page .home-hero__lead { max-width:100%; margin:20px 0 26px; color:rgba(0,0,0,.88); font-size:19.5px; line-height:1.4; }
+.home-page .home-hero__lead { max-width:100%; margin:20px 0 26px; color:rgba(0,0,0,.88); font-size:19.5px; font-weight:700; line-height:1.4; text-align:justify; hyphens:auto; }
 .home-page .home-hero__actions { display:flex; flex-direction:column; gap:14px; width:100%; max-width:410px; }
 .home-page .home-hero__actions .home-action { width:100%; min-height:55px; text-transform:uppercase; font-size:15px; }
 
@@ -466,7 +466,6 @@
     font-size:15px;
     line-height:1.45;
     margin:14px 0 18px;
-    text-align:left;
     color:rgba(0,0,0,.86);
     padding:0;
   }
@@ -692,7 +691,7 @@ html:not(.home-js) .diagnosis-crayon-path {
   font-size:23px; line-height:1.1; color:var(--home-blue); text-align:center;
   margin:0 0 16px; align-self:start;
 }
-.home-page .situation p { max-width:none; font-size:15.5px; line-height:1.45; text-align:left; }
+.home-page .situation p { max-width:none; font-size:15.5px; line-height:1.45; text-align:justify; hyphens:auto; }
 .home-page .situation p strong { font-weight:700; color:#000; }
 .home-page .situation__problem { color:rgba(0,0,0,.78); font-style:normal; margin:0 0 12px; align-self:start; }
 .home-page .situation__answer { margin:0; color:rgba(0,0,0,.86); font-weight:400; align-self:start; }

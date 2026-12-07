@@ -117,8 +117,15 @@
 }
 
 /* ═══════════ AMUN ARQUITECTURA + DETRÁS DE AMUN (SOBRE CUADRÍCULA) ═══════════ */
+/* Primera sección de la página: el padding superior libra el header fijo */
 .about-page .quienes {
-  padding: clamp(44px, 4.5vw, 64px) 0;
+  padding: clamp(148px, 11.5vw, 174px) 0 clamp(44px, 4.5vw, 64px);
+}
+@media (max-width: 1199px) {
+  .about-page .quienes { padding-top: 112px; }
+}
+@media (max-width: 600px) {
+  .about-page .quienes { padding-top: 92px; }
 }
 .about-page .detras {
   padding: clamp(44px, 4.5vw, 64px) 0 clamp(64px, 6vw, 92px);
