@@ -691,7 +691,7 @@ html:not(.home-js) .diagnosis-crayon-path {
 }
 .home-page .situation h3 {
   font-size:23px; line-height:1.1; color:var(--home-blue); text-align:center;
-  margin:0 0 16px; align-self:start;
+  margin:0 0 16px; align-self:start; text-wrap:balance;
 }
 .home-page .situation p { max-width:none; font-size:15.5px; line-height:1.45; text-align:left; }
 .home-page .situation p strong { font-weight:700; color:#000; }
