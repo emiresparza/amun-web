@@ -121,7 +121,16 @@
 @media (min-width:1000px) {
   .linea--6 { grid-template-columns:repeat(6,minmax(0,1fr)); gap:16px; }
   .linea--6::before { left:8%; right:8%; }
+  .linea--6 .linea__step h3 { margin:8px 0 14px; }
+  .linea--6 .linea__step p { text-wrap:balance; }
+  .linea--6 .linea__step:nth-child(4) p { text-wrap:pretty; }
 }
+/* El paso 4 es el más largo: usa todo el ancho; los demás se angostan para ganar altura */
+@media (min-width:1200px) {
+  .linea--6 .linea__step p { padding:0 18px; }
+  .linea--6 .linea__step:nth-child(4) p { margin:0 -7px; padding:0; }
+}
+@media (max-width:999px) { .linea--6 h3 br { display:none; } }
 .linea--6 .linea__step:nth-child(5) .linea__node { background:#fff; }
 .linea--6 .linea__step:nth-child(5) .linea__node svg { stroke:var(--f-blue); }
 .linea--6 .linea__step:nth-child(6) .linea__node { background:var(--f-blue); }
