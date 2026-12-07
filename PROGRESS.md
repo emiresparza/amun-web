@@ -85,3 +85,10 @@ Servidor local: `python3 -m http.server 8765 --bind 127.0.0.1` (desde `amun-web/
 - Recepción real de casos/adjuntos = backend aparte, a cotizar.
 - 2026-11-27 ajuste: cuadro «¿Tu situación es diferente…?» → fondo blanco + sombra (home.css?v=19)
 - [x] Ajuste cuadro desplegado: commit 5aa9dd3, deploy e40e9529; producción sirve home.css?v=19 con la sombra.
+
+## Revisión 2 de la clienta (pptx `Descargas/revision de pagina web (1).pptx`) — 2026-12-07
+- [x] Diapos 1–8 aplicadas, salvo el cambio de foto de portada (diapos 4 y 5), excluido por Franco.
+- [x] Justificado de tarjetas con `js/justify.js` (sin cortar palabras). Franco descartó el corte por sílabas.
+- [x] Asesoría: 6 pasos en esquema de línea (el boceto de la clienta traía 5: se mantuvo «visita a terreno»).
+- Pendiente: foto «del sur» en la portada (hay que recomponer las capas y el contorno rosado).
+- Probado solo en Chrome; falta mirar en iPhone.

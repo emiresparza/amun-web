@@ -746,7 +746,7 @@ html:not(.home-js) .diagnosis-crayon-path {
     padding:22px 18px 20px; border:0;
   }
   .home-page .situation__icon { width:48px; height:48px; margin:0 auto 12px; }
-  .home-page .situation h3 { font-size:21px; margin:0 0 12px; }
+  .home-page .situation h3 { font-size:21px; margin:0 0 12px; align-self:stretch; }
   .home-page .situation__links { padding-top:18px; margin-top:auto; align-self:stretch; }
   .home-page .situation-other { padding:18px; }
   .home-page .situation-other__actions { flex-direction:column; width:100%; }
